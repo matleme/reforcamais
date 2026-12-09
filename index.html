@@ -1033,53 +1033,7 @@
         ];
 
         // Mensagens iniciais do Mural de Interação Acadêmica (1ª versão restaurada)
-        const MENSAGENS_INICIAIS = [
-            {
-                id: 101,
-                area: 'matematica',
-                areaLabel: 'Matemática',
-                autor: 'Mariana Souza (Lic. em Matemática)',
-                texto: 'A aula de Pré-Cálculo ajudou muito a revisar domínio de funções antes de iniciar Introdução ao Cálculo!',
-                horario: 'Hoje, 14:20',
-                isTutor: false
-            },
-            {
-                id: 102,
-                area: 'matematica',
-                areaLabel: 'Matemática',
-                autor: 'Reforço de Matemática',
-                texto: 'Olá turma! Já disponibilizamos o material de apoio em PDF de Estatística e Probabilidade.',
-                horario: 'Hoje, 15:10',
-                isTutor: true
-            },
-            {
-                id: 201,
-                area: 'fisica',
-                areaLabel: 'Física',
-                autor: 'Lucas Mendes (Lic. em Física)',
-                texto: 'Alguém tem alguma dica extra para montar o diagrama de corpo livre na aula de Mecânica Clássica?',
-                horario: 'Hoje, 16:05',
-                isTutor: false
-            },
-            {
-                id: 202,
-                area: 'fisica',
-                areaLabel: 'Física',
-                autor: 'Reforço de Física',
-                texto: 'Oi Lucas! Sempre comece desenhando o vetor Peso verticalmente para baixo e depois decomponha nos eixos do plano.',
-                horario: 'Hoje, 16:18',
-                isTutor: true
-            },
-            {
-                id: 301,
-                area: 'quimica',
-                areaLabel: 'Química',
-                autor: 'Ana Clara (Lic. em Química)',
-                texto: 'Muito clara a explicação de Lei de Hess na aula de Físico-Química! Recomendo assistir.',
-                horario: 'Hoje, 17:02',
-                isTutor: false
-            }
-        ];
+        const MENSAGENS_INICIAIS = [ ];
 
         // Estado da Aplicação
         let estado = {
@@ -1468,24 +1422,37 @@
         /**
          * 6. PERSISTÊNCIA E AUXILIARES DO CHAT
          */
-        function obterMensagensChat() {
+        let mensagensNuvemCache = [];
+
+        async function carregarMensagensDaNuvem() {
+            const container = document.getElementById('listaMensagensChat');
+            if (mensagensNuvemCache.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-xs text-slate-400">
+                        Carregando mensagens da turma...
+                    </div>
+                `;
+            }
+
             try {
-                const salvas = localStorage.getItem('reforcamais_chat_mensagens');
-                if (salvas) {
-                    return JSON.parse(salvas);
+                const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim());
+                const dados = await resposta.json();
+                if (Array.isArray(dados)) {
+                    mensagensNuvemCache = dados;
                 }
-            } catch (e) {}
-            return [...MENSAGENS_INICIAIS];
+            } catch (e) {
+                console.warn('Erro ao buscar mensagens da planilha:', e);
+            }
+
+            renderizarChatComunidade();
         }
 
-        function salvarMensagensChat(lista) {
-            try {
-                localStorage.setItem('reforcamais_chat_mensagens', JSON.stringify(lista));
-            } catch (e) {}
+        function obterMensagensChat() {
+            return mensagensNuvemCache;
         }
 
         function gerarIniciais(nomeCompleto) {
-            const limpo = nomeCompleto.split(' (')[0].trim();
+            const limpo = String(nomeCompleto).split(' (')[0].trim();
             const partes = limpo.split(/\s+/);
             if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
             return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
@@ -1517,6 +1484,7 @@
 
             renderizarChatComunidade();
         }
+
         function filtrarChatDisciplina(filtro) {
             if (estado.trilhaAtiva) {
                 estado.filtroChat = estado.trilhaAtiva;
@@ -1571,33 +1539,28 @@
 
                 return `
                 <div class="p-4 rounded-xl bg-white border ${msg.isTutor ? 'border-sky-200 shadow-sm' : 'border-uni-border'} flex items-start gap-3.5 transition-all hover:border-sky-300">
-                    <!-- Avatar com Iniciais -->
                     <div class="w-9 h-9 rounded-full ${avatarStyle} flex items-center justify-center font-display font-bold text-xs shrink-0 mt-0.5">
                         ${escaparHTML(iniciais)}
                     </div>
-
-                    <!-- Conteúdo da Mensagem -->
                     <div class="flex-1 min-w-0 space-y-1.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-bold text-xs sm:text-sm text-slate-800">
-                                    ${escaparHTML(msg.autor)}
+                                    ${escaparHTML(String(msg.autor))}
                                 </span>
                                 ${msg.isTutor ? '<span class="px-2 py-0.5 bg-uni-dark text-white text-[10px] font-bold rounded-md uppercase">Monitoria</span>' : ''}
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${infoArea.badgeClass}">
                                     ${infoArea.label}
                                 </span>
                             </div>
-                            <span class="text-[11px] text-slate-400">${msg.horario}</span>
+                            <span class="text-[11px] text-slate-400">${escaparHTML(String(msg.horario))}</span>
                         </div>
-
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
-                            ${escaparHTML(msg.texto)}
+                            ${escaparHTML(String(msg.texto))}
                         </p>
-
                         <div class="pt-1">
                             <button 
-                                onclick="responderMensagem('${escaparHTML(msg.autor)}', '${msg.area}')" 
+                                onclick="responderMensagem('${escaparHTML(String(msg.autor))}', '${msg.area}')" 
                                 class="text-xs font-semibold text-uni-medium hover:text-uni-dark inline-flex items-center gap-1 transition-colors"
                             >
                                 <i class="ph-bold ph-arrow-bend-up-left"></i>
@@ -1612,7 +1575,7 @@
             container.scrollTop = container.scrollHeight;
         }
 
-        function enviarMensagemChat(event) {
+        async function enviarMensagemChat(event) {
             event.preventDefault();
             const inputNome = document.getElementById('chatInputNome');
             const selectDisciplina = document.getElementById('chatSelectDisciplina');
@@ -1625,29 +1588,36 @@
             if (!autor || !texto) return;
 
             const agora = new Date();
-            const horaFormatada = `Hoje, ${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
+            const dataCurta = agora.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+            const horaCurta = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
 
             const novaMensagem = {
+                tipo: 'chat',
                 id: Date.now(),
                 area: area,
-                areaLabel: NOMES_TRILHAS[area].label,
                 autor: autor,
                 texto: texto,
-                horario: horaFormatada,
+                horario: `${dataCurta} às ${horaCurta}`,
                 isTutor: false
             };
 
-            const mensagens = obterMensagensChat();
-            mensagens.push(novaMensagem);
-            salvarMensagensChat(mensagens);
-
+            // Atualiza imediatamente na tela do aluno
+            mensagensNuvemCache.push(novaMensagem);
             inputTexto.value = '';
-            if (!estado.trilhaAtiva && estado.filtroChat !== 'todas' && estado.filtroChat !== area) {
-                filtrarChatDisciplina(area);
-            } else {
-                renderizarChatComunidade();
+            renderizarChatComunidade();
+
+            // Grava na aba "Chat" da Planilha Google
+            try {
+                await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(novaMensagem)
+                });
+                mostrarToast(`Mensagem salva no chat de ${NOMES_TRILHAS[area].label}!`);
+            } catch (e) {
+                mostrarToast('Erro ao sincronizar mensagem com a nuvem.');
             }
-            mostrarToast(`Sua mensagem foi publicada no chat de ${NOMES_TRILHAS[area].label}!`);
         }
 
         function responderMensagem(autor, area) {
@@ -1939,8 +1909,10 @@
         window.addEventListener('DOMContentLoaded', () => {
             atualizarBadgeAlunoHeader();
             preencherAutorChatSeIdentificado();
-            renderizarChatComunidade();
+            carregarMensagensDaNuvem();
+            setInterval(carregarMensagensDaNuvem, 15000);
         });
+        
     </script>
 </body>
 </html>
