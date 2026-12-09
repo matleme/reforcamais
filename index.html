@@ -906,7 +906,7 @@
          * =====================================================================
          */
         // Cole abaixo a URL do Web App gerada no Google Apps Script da sua planilha:
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby3YPGZLMb_e4edRYfRbmuUaZ1OWTKRuu_gj9n_5mYN8EED5jkWnw5cwqgXH9XcXpzT-A/exec";
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbygPFQMtF95Ch4UKrr9oWKDUs39NG-LtSvUO2R6Fnyah6LSVT1HGY1BGe7AL-8D_O1zqQ/exec";
 
         // Senha administrativa para acessar o Painel Restrito de Acessos:
         const ADMIN_PASSWORD = "NCEGunicesumar2026";
@@ -1683,7 +1683,7 @@
                     await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
                         method: 'POST',
                         mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(payload)
                     });
                     statusSheets = 'Enviado (Sheets)';
