@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reforça+ | UniCesumar - Trilhas de Reforço Acadêmico</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter para estética moderna e limpa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons para ícones minimalistas e acadêmicos -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Configuração de Cores Institucionais UniCesumar / Studeo -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        uni: {
+                            dark: '#003B66',      /* Azul institucional escuro (Navbar/Headers) */
+                            medium: '#005A9C',    /* Azul médio institucional */
+                            vibrant: '#0077CC',   /* Azul vibrante (Destaques e gradientes) */
+                            light: '#E6F2FA',     /* Azul bem claro para badges/estados ativos */
+                            bg: '#F4F7FA',        /* Fundo claro gelo padrão Studeo */
+                            border: '#E2E8F0',    /* Bordas sutis */
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 59, 102, 0.06)',
+                        'card-hover': '0 12px 28px -4px rgba(0, 90, 156, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-uni-bg text-slate-800 antialiased selection:bg-uni-vibrant selection:text-white flex flex-col min-h-screen">
+
+    <!-- =====================================================================
+         1. CABEÇALHO INSTITUCIONAL MINIMALISTA (Estilo Studeo UniCesumar)
+    ====================================================================== -->
+    <header class="bg-uni-dark text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                
+                <!-- Identidade / Logo (Volta para a seleção inicial de cursos; clique triplo abre painel restrito) -->
+                <div id="logoPortal" class="flex items-center gap-3 shrink-0 cursor-pointer select-none" onclick="lidarCliqueLogo()">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-uni-vibrant to-sky-400 flex items-center justify-center shadow-inner">
+                        <i class="ph-bold ph-graduation-cap text-xl text-white"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-lg tracking-tight text-white">REFORÇA<span class="text-sky-300">+</span></span>
+                            <span class="text-white/30 font-light">|</span>
+                            <span class="text-xs sm:text-sm font-medium text-sky-100 tracking-wide">UniCesumar</span>
+                        </div>
+                        <span class="text-[10px] text-sky-200/80 hidden sm:block leading-none">Reforce os seus conhecimentos</span>
+                    </div>
+                </div>
+
+                <!-- Barra de Busca Rápida Sempre Visível no Painel Superior -->
+                <div id="containerBuscaDesktop" class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-200 text-lg"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            oninput="filtrarConteudos()"
+                            placeholder="Buscar por reforço ou disciplina" 
+                            class="w-full bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-slate-900 placeholder-sky-200/75 focus:placeholder-slate-400 text-sm rounded-xl pl-10 pr-8 py-2 outline-none border border-white/15 focus:border-sky-300 transition-all"
+                        >
+                        <button 
+                            id="btnLimparBuscaTop"
+                            onclick="limparBuscaGlobal()" 
+                            title="Limpar busca"
+                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        >
+                            <i class="ph-bold ph-x text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu de Navegação Rápida entre Cursos -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="voltarParaInicio()" data-nav="inicio" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-white/15 text-white transition-colors">
+                        Início
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('matematica')" data-nav="matematica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
+                        Matemática
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('fisica')" data-nav="fisica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
+                        Física
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('quimica')" data-nav="quimica" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors">
+                        Química
+                    </button>
+                </nav>
+
+                <!-- Ações Direitas: Badge do Aluno Identificado (Sem botão público de Painel de Acessos) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Badge do Aluno (aparece após identificação) -->
+                    <div id="badgeAlunoLogado" class="hidden items-center gap-2 bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl text-xs">
+                        <div class="w-6 h-6 rounded-full bg-sky-400/20 text-sky-200 flex items-center justify-center font-bold">
+                            <i class="ph-bold ph-user"></i>
+                        </div>
+                        <div class="hidden sm:flex flex-col leading-tight">
+                            <span id="headerNomeAluno" class="font-semibold text-white truncate max-w-[120px]">Aluno</span>
+                            <span id="headerRaAluno" class="text-[10px] text-sky-200">RA: 000000</span>
+                        </div>
+                        <button onclick="trocarAluno()" title="Trocar Aluno / Sair" class="ml-1 text-sky-200 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors">
+                            <i class="ph-bold ph-sign-out text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Busca Mobile (Sempre disponível em telas menores) -->
+            <div id="containerBuscaMobile" class="pb-3 md:hidden">
+                <div class="relative w-full">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-200 text-base"></i>
+                    <input 
+                        type="text" 
+                        id="searchInputMobile"
+                        oninput="sincronizarBusca(this.value)"
+                        placeholder="Buscar tema ou disciplina..." 
+                        class="w-full bg-white/10 focus:bg-white text-white focus:text-slate-900 placeholder-sky-200/75 text-sm rounded-xl pl-9 pr-4 py-2 outline-none border border-white/15 transition-all"
+                    >
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         CONTEÚDO PRINCIPAL
+    ====================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+
+        <!-- =================================================================
+             TELA 1: SELEÇÃO INICIAL DE CURSOS + RESULTADOS DE BUSCA RÁPIDA
+        ================================================================== -->
+        <div id="telaInicialCursos" class="space-y-8 animate-[fadeIn_0.25s_ease-out]">
+            
+            <!-- Banner Institucional Compacto -->
+            <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-uni-dark via-uni-medium to-uni-vibrant text-white p-6 sm:p-10 shadow-soft">
+                <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+                <div class="absolute right-24 -bottom-16 w-48 h-48 rounded-full bg-sky-300/10 blur-xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-medium text-sky-100">
+                        <i class="ph-fill ph-sparkle text-sky-300"></i>
+                        <span>Projeto Institucional de Apoio Discente</span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-white">
+                        Material de Reforço Acadêmico
+                    </h1>
+                    <p class="text-sm sm:text-base text-sky-100/90 leading-relaxed">
+                        Selecione abaixo a área correspondente ao seu curso para se identificar e acessar exclusivamente os materiais do <span class="font-display font-bold text-lg tracking-tight text-white">REFORÇA<span class="text-sky-300">+</span></span>.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Painel de Resultados da Busca Global (Aparece apenas quando o aluno digita algo na busca na tela inicial) -->
+            <section id="secaoResultadosBuscaInicial" class="hidden bg-white rounded-2xl p-6 border border-uni-border shadow-soft space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-uni-border pb-3">
+                    <div class="flex items-center gap-2">
+                        <i class="ph-bold ph-magnifying-glass text-uni-vibrant text-xl"></i>
+                        <h2 class="font-display font-bold text-base sm:text-lg text-uni-dark">
+                            Resultados encontrados para "<span id="termoBuscaInicialLabel" class="text-uni-vibrant"></span>"
+                        </h2>
+                    </div>
+                    <button onclick="limparBuscaGlobal()" class="text-xs font-semibold text-slate-500 hover:text-uni-dark flex items-center gap-1">
+                        <i class="ph-bold ph-x"></i> Fechar pesquisa
+                    </button>
+                </div>
+                <div id="gridResultadosBuscaInicial" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Preenchido via JS com indicação do curso e acesso protegido -->
+                </div>
+            </section>
+
+            <!-- Seletor Minimalista dos 3 Cursos -->
+            <section aria-label="Escolha o curso para acessar os materiais" class="space-y-5">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-uni-dark flex items-center gap-2">
+                        <i class="ph-bold ph-compass text-uni-vibrant text-2xl"></i>
+                        <span>Selecione o seu Curso</span>
+                    </h2>
+                    <span class="text-xs text-slate-500 hidden sm:inline">Identificação necessária antes do acesso aos conteúdos</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- CARD 1: MATEMÁTICA -->
+                    <button 
+                        onclick="iniciarAcessoTrilha('matematica')"
+                        class="group text-left relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#005A9C] to-[#0077CC] text-white p-8 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1.5 focus:outline-none focus:ring-4 focus:ring-sky-300 min-h-[210px] flex flex-col justify-between"
+                    >
+                        <div class="absolute right-0 bottom-0 opacity-10 group-hover:scale-110 transition-transform duration-500 pointer-events-none">
+                            <i class="ph-fill ph-function text-[140px] -mr-6 -mb-6"></i>
+                        </div>
+                        
+                        <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-inner">
+                            <i class="ph-bold ph-function text-3xl text-white"></i>
+                        </div>
+
+                        <div class="relative z-10 space-y-3 pt-6">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                                Matemática
+                            </h3>
+                            <div class="flex items-center text-sm font-semibold text-sky-200 group-hover:text-white transition-colors">
+                                <span>Acessar materiais</span>
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- CARD 2: FÍSICA -->
+                    <button 
+                        onclick="iniciarAcessoTrilha('fisica')"
+                        class="group text-left relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#003B66] to-[#005A9C] text-white p-8 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1.5 focus:outline-none focus:ring-4 focus:ring-sky-300 min-h-[210px] flex flex-col justify-between"
+                    >
+                        <div class="absolute right-0 bottom-0 opacity-10 group-hover:scale-110 transition-transform duration-500 pointer-events-none">
+                            <i class="ph-fill ph-atom text-[140px] -mr-6 -mb-6"></i>
+                        </div>
+                        
+                        <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-inner">
+                            <i class="ph-bold ph-atom text-3xl text-white"></i>
+                        </div>
+
+                        <div class="relative z-10 space-y-3 pt-6">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                                Física
+                            </h3>
+                            <div class="flex items-center text-sm font-semibold text-sky-200 group-hover:text-white transition-colors">
+                                <span>Acessar materiais</span>
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- CARD 3: QUÍMICA -->
+                    <button 
+                        onclick="iniciarAcessoTrilha('quimica')"
+                        class="group text-left relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#004A80] to-[#0284C7] text-white p-8 shadow-soft hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1.5 focus:outline-none focus:ring-4 focus:ring-sky-300 min-h-[210px] flex flex-col justify-between"
+                    >
+                        <div class="absolute right-0 bottom-0 opacity-10 group-hover:scale-110 transition-transform duration-500 pointer-events-none">
+                            <i class="ph-fill ph-flask text-[140px] -mr-6 -mb-6"></i>
+                        </div>
+                        
+                        <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-inner">
+                            <i class="ph-bold ph-flask text-3xl text-white"></i>
+                        </div>
+
+                        <div class="relative z-10 space-y-3 pt-6">
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                                Química
+                            </h3>
+                            <div class="flex items-center text-sm font-semibold text-sky-200 group-hover:text-white transition-colors">
+                                <span>Acessar materiais</span>
+                                <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </button>
+
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             TELA 2: AMBIENTE DA TRILHA SELECIONADA (Liberado após identificação)
+        ================================================================== -->
+        <div id="telaConteudoCurso" class="hidden space-y-6 animate-[fadeIn_0.25s_ease-out]">
+            
+            <!-- Barra Superior de Navegação da Trilha -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-soft border border-uni-border flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <button 
+                        onclick="voltarParaInicio()" 
+                        class="px-3.5 py-2 rounded-xl bg-uni-bg hover:bg-uni-light text-uni-dark text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors border border-uni-border shrink-0"
+                    >
+                        <i class="ph-bold ph-arrow-left"></i>
+                        <span>Voltar para escolha de cursos</span>
+                    </button>
+                    <div class="h-6 w-px bg-uni-border hidden sm:block"></div>
+                    <div class="flex items-center gap-2">
+                        <span id="badgeTrilhaAtual" class="px-2.5 py-1 rounded-lg bg-uni-medium text-white text-xs font-bold uppercase tracking-wider">
+                            Matemática
+                        </span>
+                        <span id="contadorResultados" class="text-xs text-slate-500 font-medium hidden sm:inline">
+                            (3 videoaulas)
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Alternador Rápido entre os 3 Cursos -->
+                <div class="flex items-center gap-1.5 bg-uni-bg p-1 rounded-xl self-start md:self-auto">
+                    <button onclick="iniciarAcessoTrilha('matematica')" data-switch="matematica" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                        Matemática
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('fisica')" data-switch="fisica" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                        Física
+                    </button>
+                    <button onclick="iniciarAcessoTrilha('quimica')" data-switch="quimica" class="switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all">
+                        Química
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIDEOAULAS EXCLUSIVAS DO CURSO -->
+            <section class="space-y-5" aria-label="Videoaulas da disciplina selecionada">
+                <div>
+                    <h2 id="tituloSecaoVideos" class="font-display text-xl sm:text-2xl font-bold text-uni-dark">
+                        Disciplinas e Videoaulas — Matemática
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        Clique em qualquer aula abaixo para assistir ao vídeo e acessar o material de apoio.
+                    </p>
+                </div>
+
+                <!-- Grid de Cards de Videoaulas (Sem níveis Básico/Intermediário) -->
+                <div id="gridVideos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Renderizado via JS exclusivamente para o curso selecionado -->
+                </div>
+
+                <!-- Estado Vazio (Busca sem resultados dentro do curso) -->
+                <div id="emptyStateVideos" class="hidden bg-white rounded-2xl p-10 text-center border border-uni-border shadow-soft">
+                    <div class="w-14 h-14 rounded-full bg-uni-light text-uni-medium flex items-center justify-center mx-auto mb-3">
+                        <i class="ph-bold ph-magnifying-glass text-2xl"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-800 text-base">Nenhuma aula encontrada</h3>
+                    <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+                        Não encontramos videoaulas com esse termo dentro desta trilha.
+                    </p>
+                    <button onclick="limparBuscaGlobal()" class="mt-4 px-4 py-2 bg-uni-medium hover:bg-uni-dark text-white text-xs font-semibold rounded-xl transition-colors">
+                        Mostrar todas as aulas do curso
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             SEÇÃO RESTAURADA DA 1ª VERSÃO: FÓRUM / CHAT DE INTERAÇÃO ENTRE ALUNOS
+             (Com filtro de abas, avatares com iniciais, badges e resposta rápida)
+        ================================================================== -->
+        <section id="secaoChatComunidade" aria-label="Fórum de interação entre estudantes" class="bg-white rounded-2xl shadow-soft border border-uni-border overflow-hidden">
+            
+            <!-- Cabeçalho Rico do Fórum -->
+            <div class="bg-gradient-to-r from-uni-dark to-uni-medium text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-chats-circle text-2xl text-sky-200"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h2 id="chatTituloPrincipal" class="font-display font-bold text-lg sm:text-xl text-white">
+                                Mural e Chat de Interação Acadêmica
+                            </h2>
+                            <span id="chatContadorMensagens" class="px-2.5 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">
+                                5 mensagens
+                            </span>
+                        </div>
+                        <p id="chatSubtituloPrincipal" class="text-xs sm:text-sm text-sky-100/90 mt-0.5 flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                            <span id="chatTextoSubtitulo"> Chat de interação para tirar dúvidas com seus colegas</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Abas de Filtro por Disciplina (Visíveis na Tela Inicial; ocultadas dentro de um curso específico) -->
+                <div id="chatContainerAbasFiltro" class="flex flex-wrap items-center gap-1.5 bg-black/20 p-1.5 rounded-xl self-start md:self-auto">
+                    <button onclick="filtrarChatDisciplina('todas')" data-chat-tab="todas" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-uni-dark shadow-sm transition-all">
+                        Todas
+                    </button>
+                    <button onclick="filtrarChatDisciplina('matematica')" data-chat-tab="matematica" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                        Matemática
+                    </button>
+                    <button onclick="filtrarChatDisciplina('fisica')" data-chat-tab="fisica" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                        Física
+                    </button>
+                    <button onclick="filtrarChatDisciplina('quimica')" data-chat-tab="quimica" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                        Química
+                    </button>
+                </div>
+            </div>
+
+            <!-- Corpo Dividido: Feed de Mensagens (Esquerda) + Formulário de Envio Rápido (Direita) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- Feed de Mensagens -->
+                <div id="listaMensagensChat" class="lg:col-span-8 p-5 sm:p-6 space-y-4 max-h-[440px] overflow-y-auto bg-slate-50/70 border-b lg:border-b-0 lg:border-r border-uni-border">
+                    <!-- Mensagens renderizadas via JavaScript com avatares, badges e botão Responder -->
+                </div>
+
+                <!-- Formulário de Envio Rápido -->
+                <div class="lg:col-span-4 p-5 sm:p-6 bg-white flex flex-col justify-between">
+                    <form onsubmit="enviarMensagemChat(event)" class="space-y-4">
+                        <div class="flex items-center gap-2 text-uni-dark">
+                            <i class="ph-bold ph-pencil-simple-line text-lg text-uni-vibrant"></i>
+                            <h3 class="font-display font-bold text-sm sm:text-base">Participar da Discussão</h3>
+                        </div>
+
+                        <!-- Nome do Participante (Preenchido automaticamente se identificado, mas editável) -->
+                        <div class="space-y-1">
+                            <label for="chatInputNome" class="block text-xs font-semibold text-slate-600">
+                                Seu Nome / Curso
+                            </label>
+                            <input 
+                                type="text" 
+                                id="chatInputNome" 
+                                required
+                                placeholder="Ex: Ana Clara (Lic. em Química)"
+                                class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none transition-all"
+                            >
+                        </div>
+
+                        <!-- Seleção da Disciplina (Editável na tela inicial; travada no curso quando dentro de uma trilha) -->
+                        <div id="chatContainerSelectDisciplina" class="space-y-1">
+                            <label for="chatSelectDisciplina" class="block text-xs font-semibold text-slate-600">
+                                Área da Dúvida
+                            </label>
+                            <select 
+                                id="chatSelectDisciplina"
+                                class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none font-medium text-slate-700 transition-all"
+                            >
+                                <option value="matematica">Matemática</option>
+                                <option value="fisica">Física</option>
+                                <option value="quimica">Química</option>
+                            </select>
+                        </div>
+
+                        <!-- Mensagem -->
+                        <div class="space-y-1">
+                            <label for="chatTextoMensagem" class="block text-xs font-semibold text-slate-600">
+                                Mensagem ou Dúvida
+                            </label>
+                            <textarea 
+                                id="chatTextoMensagem" 
+                                rows="3"
+                                required
+                                placeholder="Escreva sua dúvida, compartilhe dicas de estudo ou responda a um colega..." 
+                                class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl p-3.5 outline-none resize-none transition-all"
+                            ></textarea>
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            class="w-full bg-uni-medium hover:bg-uni-dark text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.99]"
+                        >
+                            <i class="ph-bold ph-paper-plane-right text-base"></i>
+                            <span>Publicar no Mural</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         RODAPÉ INSTITUCIONAL MINIMALISTA (Com cadeado discreto para equipe)
+    ====================================================================== -->
+    <footer class="bg-white border-t border-uni-border mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-uni-dark text-sm">Reforça+</span>
+                <span>•</span>
+                <span>Projeto Interno de Apoio Acadêmico — UniCesumar</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span>Matemática • Física • Química</span>
+                <!-- Ícone discreto de cadeado no canto inferior direito para acesso administrativo -->
+                <button 
+                    onclick="abrirModalLoginAdmin()" 
+                    title="Acesso Restrito — Coordenação / Mediação"
+                    aria-label="Acesso administrativo"
+                    class="p-1.5 rounded-lg text-slate-300 hover:text-uni-medium hover:bg-uni-bg transition-colors"
+                >
+                    <i class="ph-bold ph-lock-key text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL 1: IDENTIFICAÇÃO OBRIGATÓRIA DO ALUNO (Antes de liberar o curso)
+    ====================================================================== -->
+    <div id="modalIdentificacao" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
+            
+            <!-- Cabeçalho Institucional -->
+            <div class="bg-gradient-to-r from-uni-dark to-uni-medium text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
+                        <i class="ph-bold ph-identification-card text-xl text-sky-200"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg leading-tight">
+                            Identificação do Estudante
+                        </h3>
+                        <p class="text-xs text-sky-200 mt-0.5">
+                            Acesso ao REFORÇO de <strong id="modalIdNomeTrilha" class="text-white underline">Matemática</strong>
+                        </p>
+                    </div>
+                </div>
+                <button onclick="fecharModalIdentificacao()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="ph-bold ph-x text-base"></i>
+                </button>
+            </div>
+
+            <!-- Formulário de Identificação -->
+            <form onsubmit="confirmarIdentificacao(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Preencha seus dados acadêmicos abaixo para liberar os materiais de reforço e registrar seu acesso no projeto.
+                </p>
+
+                <!-- Campo 1: Nome Completo -->
+                <div class="space-y-1.5">
+                    <label for="inputIdNome" class="block text-xs font-bold text-uni-dark">
+                        Nome Completo <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <i class="ph ph-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                        <input 
+                            type="text" 
+                            id="inputIdNome" 
+                            required
+                            minlength="3"
+                            placeholder="Ex: João Pedro da Silva"
+                            class="w-full text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl pl-10 pr-4 py-2.5 outline-none transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Campo 2: RA (Registro Acadêmico) -->
+                <div class="space-y-1.5">
+                    <label for="inputIdRa" class="block text-xs font-bold text-uni-dark">
+                        RA (Registro Acadêmico) <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <i class="ph ph-hash absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                        <input 
+                            type="text" 
+                            id="inputIdRa" 
+                            required
+                            pattern="[0-9\-]{4,15}"
+                            title="Informe seu RA utilizando números e hífen (ex: 21045892-5)"
+                            placeholder="Ex: 21045892-5"
+                            class="w-full text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl pl-10 pr-4 py-2.5 outline-none transition-all"
+                        >
+                    </div>
+                </div>
+
+                <!-- Campo 3: Curso do Aluno -->
+                <div class="space-y-1.5">
+                    <label for="selectIdCurso" class="block text-xs font-bold text-uni-dark">
+                        Curso do Aluno <span class="text-red-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <i class="ph ph-graduation-cap absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                        <select 
+                            id="selectIdCurso" 
+                            required
+                            class="w-full text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl pl-10 pr-4 py-2.5 outline-none text-slate-800 font-medium transition-all"
+                        >
+                            <option value="Licenciatura em Matemática">Licenciatura em Matemática</option>
+                            <option value="Licenciatura em Física">Licenciatura em Física</option>
+                            <option value="Licenciatura em Química">Licenciatura em Química</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-uni-border">
+                    <button 
+                        type="button" 
+                        onclick="fecharModalIdentificacao()" 
+                        class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                    >
+                        Cancelar
+                    </button>
+                    <button 
+                        type="submit" 
+                        class="px-5 py-2.5 rounded-xl bg-uni-medium hover:bg-uni-dark text-white text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2 transition-all active:scale-95"
+                    >
+                        <span>Acessar Conteúdos</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: PLAYER DE VIDEOAULA (YouTube Embed + Material PDF)
+    ====================================================================== -->
+    <div id="modalVideo" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
+            
+            <!-- Topo do Modal -->
+            <div class="bg-uni-dark text-white px-5 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="modalBadgeDisciplina" class="px-2.5 py-0.5 rounded-md bg-uni-vibrant text-[11px] font-bold uppercase tracking-wider">
+                        Pré-Cálculo
+                    </span>
+                    <h3 id="modalTituloVideo" class="font-display font-bold text-sm sm:text-base truncate max-w-md sm:max-w-xl">
+                        Título da Videoaula
+                    </h3>
+                </div>
+                <button onclick="fecharModalVideo()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Container Responsivo 16:9 do Vídeo -->
+            <div class="relative w-full pt-[56.25%] bg-black">
+                <iframe 
+                    id="iframeYoutube"
+                    class="absolute inset-0 w-full h-full"
+                    src="" 
+                    title="Player de Videoaula Reforça+"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <!-- Rodapé do Modal com Descrição e Material -->
+            <div class="p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-3 text-xs text-slate-500 font-medium">
+                        <span id="modalProfessor"><i class="ph-fill ph-chalkboard-teacher text-uni-medium mr-1"></i>Monitoria Acadêmica</span>
+                        <span>•</span>
+                        <span id="modalDuracao"><i class="ph-fill ph-clock text-uni-medium mr-1"></i>18 min</span>
+                    </div>
+                    <p id="modalDescricaoVideo" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Descrição detalhada do conteúdo abordado nesta aula de reforço.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="baixarMaterialSimulado()" class="px-4 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center gap-2 transition-colors">
+                        <i class="ph-bold ph-file-pdf text-base text-uni-medium"></i>
+                        <span>Material de Apoio (PDF)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: LOGIN ADMINISTRATIVO (Proteção do Painel de Acessos)
+    ====================================================================== -->
+    <div id="modalLoginAdmin" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
+            <div class="bg-uni-dark text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="ph-bold ph-shield-check text-xl text-sky-300"></i>
+                    <h3 class="font-display font-bold text-sm sm:text-base">Acesso Restrito — Coordenação</h3>
+                </div>
+                <button onclick="fecharModalLoginAdmin()" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="ph-bold ph-x text-sm"></i>
+                </button>
+            </div>
+
+            <form onsubmit="validarLoginAdmin(event)" class="p-5 space-y-4">
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Área exclusiva para mediadores e coordenação do projeto <strong>Reforça+</strong>. Insira a senha administrativa para visualizar os relatórios e configurar a planilha.
+                </p>
+
+                <div class="space-y-1.5">
+                    <label for="inputSenhaAdmin" class="block text-xs font-bold text-uni-dark">
+                        Senha Administrativa
+                    </label>
+                    <input 
+                        type="password" 
+                        id="inputSenhaAdmin" 
+                        required
+                        placeholder="Digite a senha de acesso..."
+                        class="w-full text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none transition-all"
+                    >
+                    <p id="erroSenhaAdmin" class="hidden text-[11px] text-red-600 font-semibold">
+                        Senha incorreta. Tente novamente.
+                    </p>
+                    <p class="text-[11px] text-slate-400 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                        ACESSO RESTRITO: <code class="font-mono font-bold text-uni-medium">xxxx</code>
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="fecharModalLoginAdmin()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-uni-medium hover:bg-uni-dark text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="ph-bold ph-lock-open"></i>
+                        <span>Entrar no Painel</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: PAINEL RESTRITO DE ACESSOS & CONFIGURAÇÃO GOOGLE SHEETS
+    ====================================================================== -->
+    <div id="modalAnalytics" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
+            
+            <!-- Cabeçalho -->
+            <div class="bg-uni-dark text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-uni-vibrant flex items-center justify-center">
+                        <i class="ph-bold ph-chart-bar text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg">
+                            Painel Restrito — Quantificação & Google Sheets
+                        </h3>
+                        <p class="text-xs text-sky-200">
+                            Acompanhamento de acessos e integração centralizada na nuvem
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Abas Internas do Painel Restrito -->
+                <div class="flex items-center gap-2">
+                    <div class="flex bg-white/10 p-1 rounded-xl text-xs">
+                        <button onclick="alternarAbaAdmin('relatorio')" id="tabAdminRelatorio" class="px-3 py-1.5 rounded-lg font-bold bg-white text-uni-dark transition-all">
+                            Relatório de Acessos
+                        </button>
+                        <button onclick="alternarAbaAdmin('sheets')" id="tabAdminSheets" class="px-3 py-1.5 rounded-lg font-semibold text-sky-100 hover:bg-white/10 transition-all">
+                            Configurar Planilha Google
+                        </button>
+                    </div>
+                    <button onclick="fecharModalAnalytics()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors ml-1">
+                        <i class="ph-bold ph-x text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ABA 1: RELATÓRIO DE ACESSOS -->
+            <div id="conteudoAbaRelatorio" class="p-6 overflow-y-auto space-y-6 flex-1">
+                
+                <!-- Status da Conexão Google Sheets -->
+                <div id="bannerStatusSheets" class="p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <!-- Cards de Métricas Totais por Trilha -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-uni-bg p-4 rounded-xl border border-uni-border">
+                        <span class="text-[11px] font-bold uppercase text-slate-500">Total Geral</span>
+                        <p id="statTotalAcessos" class="font-display text-2xl sm:text-3xl font-extrabold text-uni-dark mt-1">0</p>
+                        <span class="text-[11px] text-slate-400">acessos registrados</span>
+                    </div>
+                    <div class="bg-sky-50/70 p-4 rounded-xl border border-sky-200">
+                        <span class="text-[11px] font-bold uppercase text-uni-medium">Matemática</span>
+                        <p id="statAcessosMat" class="font-display text-2xl sm:text-3xl font-extrabold text-uni-medium mt-1">0</p>
+                        <span id="statPercMat" class="text-[11px] text-sky-700">0% do total</span>
+                    </div>
+                    <div class="bg-indigo-50/70 p-4 rounded-xl border border-indigo-200">
+                        <span class="text-[11px] font-bold uppercase text-indigo-700">Física</span>
+                        <p id="statAcessosFis" class="font-display text-2xl sm:text-3xl font-extrabold text-indigo-700 mt-1">0</p>
+                        <span id="statPercFis" class="text-[11px] text-indigo-600">0% do total</span>
+                    </div>
+                    <div class="bg-teal-50/70 p-4 rounded-xl border border-teal-200">
+                        <span class="text-[11px] font-bold uppercase text-teal-700">Química</span>
+                        <p id="statAcessosQui" class="font-display text-2xl sm:text-3xl font-extrabold text-teal-700 mt-1">0</p>
+                        <span id="statPercQui" class="text-[11px] text-teal-600">0% do total</span>
+                    </div>
+                </div>
+
+                <!-- Barra Visual de Distribuição -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs font-semibold text-slate-600">
+                        <span>Distribuição Proporcional por Trilha</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex">
+                        <div id="barraMat" class="bg-uni-vibrant h-full transition-all duration-500" style="width: 0%"></div>
+                        <div id="barraFis" class="bg-indigo-600 h-full transition-all duration-500" style="width: 0%"></div>
+                        <div id="barraQui" class="bg-teal-500 h-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Tabela Detalhada de Registros -->
+                <div class="border border-uni-border rounded-xl overflow-hidden">
+                    <div class="overflow-x-auto max-h-64">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-uni-bg text-uni-dark font-bold uppercase border-b border-uni-border sticky top-0">
+                                <tr>
+                                    <th class="py-3 px-4">Data / Hora</th>
+                                    <th class="py-3 px-4">Nome do Aluno</th>
+                                    <th class="py-3 px-4">RA</th>
+                                    <th class="py-3 px-4">Curso do Aluno</th>
+                                    <th class="py-3 px-4">Trilha Acessada</th>
+                                    <th class="py-3 px-4">Google Sheets</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaCorpoAcessos" class="divide-y divide-uni-border bg-white">
+                                <!-- Linhas preenchidas via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA 2: CONFIGURAÇÃO DA PLANILHA GOOGLE (APPS SCRIPT) -->
+            <div id="conteudoAbaSheets" class="hidden p-6 overflow-y-auto space-y-5 flex-1">
+                <div class="bg-uni-light/60 border border-sky-200 rounded-xl p-4 space-y-2">
+                    <h4 class="font-display font-bold text-sm text-uni-dark flex items-center gap-2">
+                        <i class="ph-bold ph-google-logo text-uni-medium text-lg"></i>
+                        <span>Como centralizar todos os acessos em uma Planilha Google gratuita</span>
+                    </h4>
+                    <ol class="list-decimal list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                        <li>Acesse <strong>sheets.google.com</strong> na sua conta institucional e crie uma nova planilha (ex.: <em>Acessos Reforça+ UniCesumar</em>).</li>
+                        <li>Na primeira linha, crie os cabeçalhos: <code>Data/Hora</code>, <code>Nome</code>, <code>RA</code>, <code>Curso</code> e <code>Trilha Clicada</code>.</li>
+                        <li>No menu superior da planilha, clique em <strong>Extensões &gt; Apps Script</strong>, apague o código existente e cole o script abaixo.</li>
+                        <li>Clique em <strong>Implantar &gt; Nova implantação &gt; App da Web</strong>, selecione <em>Executar como: Eu</em> e <em>Quem pode acessar: Qualquer pessoa</em>.</li>
+                        <li>Copie a <strong>URL do App da Web</strong> gerada e cole na constante <code>GOOGLE_SHEETS_WEBHOOK_URL</code> no início do <code>&lt;script&gt;</code> deste arquivo HTML.</li>
+                    </ol>
+                </div>
+
+                <!-- Bloco de Código do Apps Script com Botão Copiar -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-uni-dark">Código pronto para colar no Google Apps Script:</span>
+                        <button 
+                            onclick="copiarCodigoAppsScript()" 
+                            class="px-3.5 py-1.5 rounded-lg bg-uni-medium hover:bg-uni-dark text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
+                        >
+                            <i class="ph-bold ph-copy"></i>
+                            <span>Copiar Código Apps Script</span>
+                        </button>
+                    </div>
+                    <pre id="codigoAppsScriptTexto" class="bg-slate-900 text-sky-100 text-[11px] font-mono p-4 rounded-xl overflow-x-auto leading-relaxed select-all">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var dados = JSON.parse(e.postData.contents);
+  
+  sheet.appendRow([
+    dados.dataHora || new Date().toLocaleString("pt-BR"),
+    dados.nome || "",
+    dados.ra || "",
+    dados.curso || "",
+    dados.trilhaClicada || ""
+  ]);
+  
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "sucesso" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                </div>
+            </div>
+
+            <!-- Rodapé do Modal de Analytics (Exportar CSV e Limpar) -->
+            <div class="px-6 py-4 bg-uni-bg border-t border-uni-border flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <button 
+                    onclick="limparRegistrosAcessos()" 
+                    class="px-3.5 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 border border-red-200 flex items-center gap-1.5 transition-colors"
+                >
+                    <i class="ph-bold ph-trash"></i>
+                    <span>Limpar Registros Locais</span>
+                </button>
+
+                <div class="flex items-center gap-2">
+                    <button 
+                        onclick="exportarAcessosCSV()" 
+                        class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-colors"
+                    >
+                        <i class="ph-bold ph-microsoft-excel-logo text-base"></i>
+                        <span>Exportar CSV (Excel)</span>
+                    </button>
+                    <button 
+                        onclick="fecharModalAnalytics()" 
+                        class="px-4 py-2 rounded-xl bg-uni-dark hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
+                    >
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST DE NOTIFICAÇÃO
+    ====================================================================== -->
+    <div id="toastNotificacao" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-uni-dark text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-xs sm:text-sm border border-white/10">
+        <i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>
+        <span id="toastTexto">Ação concluída com sucesso!</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: DADOS, BUSCA, IDENTIFICAÇÃO, GOOGLE SHEETS E CHAT COMPLETO
+    ====================================================================== -->
+    <script>
+        /**
+         * =====================================================================
+         * CONFIGURAÇÕES INSTITUCIONAIS (EDITE AQUI QUANDO NECESSÁRIO)
+         * =====================================================================
+         */
+        // Cole abaixo a URL do Web App gerada no Google Apps Script da sua planilha:
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby3YPGZLMb_e4edRYfRbmuUaZ1OWTKRuu_gj9n_5mYN8EED5jkWnw5cwqgXH9XcXpzT-A/exec";
+
+        // Senha administrativa para acessar o Painel Restrito de Acessos:
+        const ADMIN_PASSWORD = "NCEGunicesumar2026";
+
+        /**
+         * 1. BANCO DE DADOS DAS VIDEOAULAS POR CURSO (Sem níveis Básico/Intermediário)
+         */
+        const VIDEOAULAS = [
+            // --- CURSO: MATEMÁTICA ---
+            {
+                id: 1,
+                area: 'matematica',
+                areaLabel: 'Matemática',
+                disciplina: 'MATEMÁTICA',
+                titulo: 'Estruturas Algébricas',
+                descricao: 'Módulo 52/2026',
+                duracao: '50 min',
+                professor: 'Prof. Luciano Azevedo',
+                youtubeId: 'HRq2XmUwZaY'
+            },
+            {
+                id: 2,
+                area: 'matematica',
+                areaLabel: 'Matemática',
+                disciplina: 'MATEMÁTICA',
+                titulo: 'Introdução ao Cálculo',
+                descricao: 'Módulo 53/2026.',
+                duracao: '50 min',
+                professor: 'Prof. Luciano Azevedo',
+                youtubeId: 'dQw4w9WgXcQ'
+            },
+            {
+                id: 3,
+                area: 'matematica',
+                areaLabel: 'Matemática',
+                disciplina: 'MATEMÁTICA',
+                titulo: 'Cálculo III',
+                descricao: 'Módulo 54/2026.',
+                duracao: '50 min',
+                professor: 'Prof. Ricardo Cardoso',
+                youtubeId: 'dQw4w9WgXcQ'
+            },
+
+            // --- CURSO: FÍSICA ---
+            {
+                id: 4,
+                area: 'fisica',
+                areaLabel: 'Física',
+                disciplina: 'Mecânica Clássica',
+                titulo: 'Leis de Newton, Diagrama de Corpo Livre e Conservação',
+                descricao: 'Análise vetorial de forças, planos inclinados, atrito e conservação da energia mecânica.',
+                duracao: '22 min',
+                professor: 'Reforço de Física',
+                youtubeId: 'dQw4w9WgXcQ'
+            },
+            {
+                id: 5,
+                area: 'fisica',
+                areaLabel: 'Física',
+                disciplina: 'Eletromagnetismo',
+                titulo: 'Campo Elétrico, Lei de Gauss e Circuitos Básicos',
+                descricao: 'Interação entre cargas elétricas, potencial elétrico e análise de circuitos em série e paralelo.',
+                duracao: '25 min',
+                professor: 'Reforço de Física',
+                youtubeId: 'dQw4w9WgXcQ'
+            },
+            {
+                id: 6,
+                area: 'fisica',
+                areaLabel: 'Física',
+                disciplina: 'Termodinâmica',
+                titulo: 'Leis da Termodinâmica, Calorimetria e Máquinas Térmicas',
+                descricao: 'Transformações gasosas, trabalho termodinâmico, entropia e rendimento de ciclos térmicos.',
+                duracao: '20 min',
+                professor: 'Prof. Apoio Exatas',
+                youtubeId: 'dQw4w9WgXcQ'
+            },
+
+            // --- CURSO: QUÍMICA ---
+            {
+                id: 7,
+                area: 'quimica',
+                areaLabel: 'Química',
+                disciplina: 'Química Geral',
+                titulo: 'Estequiometria, Ligações Químicas e Reações Inorgânicas',
+                descricao: 'Balanceamento de equações, cálculo de reagente limitante, pureza e rendimento reacional.',
+                duracao: '21 min',
+                professor: 'Reforço de Química',
+                youtubeId: 'dQw4w9WgXcQ'
+            },
+            {
+                id: 8,
+                area: 'quimica',
+                areaLabel: 'Química',
+                disciplina: 'Físico-Química',
+                titulo: 'Termoquímica, Cinética Química e Equilíbrio Iônico',
+                descricao: 'Entalpia de reação, Lei de Hess, velocidade das reações e cálculo de pH e pOH.',
+                duracao: '26 min',
+                professor: 'Reforço de Química',
+                youtubeId: 'dQw4w9WgXcQ'
+            },
+            {
+                id: 9,
+                area: 'quimica',
+                areaLabel: 'Química',
+                disciplina: 'Química Orgânica',
+                titulo: 'Funções Orgânicas, Nomenclatura IUPAC e Isomeria',
+                descricao: 'Identificação de cadeias carbônicas, principais grupos funcionais e isomeria plana e espacial.',
+                duracao: '23 min',
+                professor: 'Prof. Apoio Exatas',
+                youtubeId: 'dQw4w9WgXcQ'
+            }
+        ];
+
+        // Mensagens iniciais do Mural de Interação Acadêmica (1ª versão restaurada)
+        const MENSAGENS_INICIAIS = [
+            {
+                id: 101,
+                area: 'matematica',
+                areaLabel: 'Matemática',
+                autor: 'Mariana Souza (Lic. em Matemática)',
+                texto: 'A aula de Pré-Cálculo ajudou muito a revisar domínio de funções antes de iniciar Introdução ao Cálculo!',
+                horario: 'Hoje, 14:20',
+                isTutor: false
+            },
+            {
+                id: 102,
+                area: 'matematica',
+                areaLabel: 'Matemática',
+                autor: 'Reforço de Matemática',
+                texto: 'Olá turma! Já disponibilizamos o material de apoio em PDF de Estatística e Probabilidade.',
+                horario: 'Hoje, 15:10',
+                isTutor: true
+            },
+            {
+                id: 201,
+                area: 'fisica',
+                areaLabel: 'Física',
+                autor: 'Lucas Mendes (Lic. em Física)',
+                texto: 'Alguém tem alguma dica extra para montar o diagrama de corpo livre na aula de Mecânica Clássica?',
+                horario: 'Hoje, 16:05',
+                isTutor: false
+            },
+            {
+                id: 202,
+                area: 'fisica',
+                areaLabel: 'Física',
+                autor: 'Reforço de Física',
+                texto: 'Oi Lucas! Sempre comece desenhando o vetor Peso verticalmente para baixo e depois decomponha nos eixos do plano.',
+                horario: 'Hoje, 16:18',
+                isTutor: true
+            },
+            {
+                id: 301,
+                area: 'quimica',
+                areaLabel: 'Química',
+                autor: 'Ana Clara (Lic. em Química)',
+                texto: 'Muito clara a explicação de Lei de Hess na aula de Físico-Química! Recomendo assistir.',
+                horario: 'Hoje, 17:02',
+                isTutor: false
+            }
+        ];
+
+        // Estado da Aplicação
+        let estado = {
+            trilhaAtiva: null,        // null (tela inicial) | 'matematica' | 'fisica' | 'quimica'
+            trilhaPendente: null,     // trilha clicada aguardando modal de identificação
+            busca: '',
+            filtroChat: 'todas',      // 'todas' | 'matematica' | 'fisica' | 'quimica'
+            alunoAtual: null          // { nome, ra, curso } salvo em sessionStorage
+        };
+
+        const NOMES_TRILHAS = {
+            matematica: { label: 'Matemática', cursoPadrao: 'Licenciatura em Matemática', icon: 'ph-function', badgeClass: 'bg-sky-100 text-uni-medium' },
+            fisica: { label: 'Física', cursoPadrao: 'Licenciatura em Física', icon: 'ph-atom', badgeClass: 'bg-indigo-100 text-indigo-700' },
+            quimica: { label: 'Química', cursoPadrao: 'Licenciatura em Química', icon: 'ph-flask', badgeClass: 'bg-teal-100 text-teal-700' }
+        };
+
+        /**
+         * 2. CLIQUE TRIPLO NO LOGOTIPO PARA ACESSO ADMINISTRATIVO DISCRETO
+         */
+        let cliquesLogo = 0;
+        let timerCliquesLogo = null;
+        function lidarCliqueLogo() {
+            cliquesLogo++;
+            clearTimeout(timerCliquesLogo);
+            if (cliquesLogo >= 3) {
+                cliquesLogo = 0;
+                abrirModalLoginAdmin();
+                return;
+            }
+            timerCliquesLogo = setTimeout(() => {
+                if (cliquesLogo > 0) {
+                    voltarParaInicio();
+                }
+                cliquesLogo = 0;
+            }, 320);
+        }
+
+        /**
+         * 3. FLUXO DE IDENTIFICAÇÃO E ENVIO PARA GOOGLE SHEETS
+         */
+        function iniciarAcessoTrilha(trilha) {
+            const alunoSessao = obterAlunoSessao();
+            if (alunoSessao) {
+                registrarAcessoAnalytics(alunoSessao.nome, alunoSessao.ra, alunoSessao.curso, NOMES_TRILHAS[trilha].label);
+                liberarTrilha(trilha);
+                return;
+            }
+
+            estado.trilhaPendente = trilha;
+            const infoTrilha = NOMES_TRILHAS[trilha];
+
+            document.getElementById('modalIdNomeTrilha').textContent = infoTrilha.label;
+            document.getElementById('selectIdCurso').value = infoTrilha.cursoPadrao;
+
+            const modal = document.getElementById('modalIdentificacao');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('inputIdNome').focus(), 100);
+        }
+
+        function fecharModalIdentificacao() {
+            const modal = document.getElementById('modalIdentificacao');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            estado.trilhaPendente = null;
+        }
+
+        function confirmarIdentificacao(event) {
+            event.preventDefault();
+            const nome = document.getElementById('inputIdNome').value.trim();
+            const ra = document.getElementById('inputIdRa').value.trim();
+            const curso = document.getElementById('selectIdCurso').value;
+            const trilha = estado.trilhaPendente || 'matematica';
+
+            if (!nome || !ra || !curso) return;
+
+            const dadosAluno = { nome, ra, curso };
+            
+            try {
+                sessionStorage.setItem('reforcamais_aluno_sessao', JSON.stringify(dadosAluno));
+            } catch (e) {}
+            estado.alunoAtual = dadosAluno;
+
+            // Registra localmente e dispara envio para Google Sheets
+            registrarAcessoAnalytics(nome, ra, curso, NOMES_TRILHAS[trilha].label);
+
+            fecharModalIdentificacao();
+            atualizarBadgeAlunoHeader();
+            preencherAutorChatSeIdentificado();
+            liberarTrilha(trilha);
+            mostrarToast(`Bem-vindo(a), ${nome.split(' ')[0]}! Materiais de ${NOMES_TRILHAS[trilha].label} liberados.`);
+        }
+
+        function obterAlunoSessao() {
+            if (estado.alunoAtual) return estado.alunoAtual;
+            try {
+                const salvo = sessionStorage.getItem('reforcamais_aluno_sessao');
+                if (salvo) {
+                    estado.alunoAtual = JSON.parse(salvo);
+                    return estado.alunoAtual;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function trocarAluno() {
+            try {
+                sessionStorage.removeItem('reforcamais_aluno_sessao');
+            } catch (e) {}
+            estado.alunoAtual = null;
+            document.getElementById('inputIdNome').value = '';
+            document.getElementById('inputIdRa').value = '';
+            document.getElementById('chatInputNome').value = '';
+            atualizarBadgeAlunoHeader();
+            voltarParaInicio();
+            mostrarToast('Sessão encerrada. Selecione um curso para nova identificação.');
+        }
+
+        function atualizarBadgeAlunoHeader() {
+            const aluno = obterAlunoSessao();
+            const badge = document.getElementById('badgeAlunoLogado');
+            if (aluno) {
+                document.getElementById('headerNomeAluno').textContent = aluno.nome;
+                document.getElementById('headerRaAluno').textContent = `RA: ${aluno.ra}`;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+
+        function preencherAutorChatSeIdentificado() {
+            const aluno = obterAlunoSessao();
+            const inputChatNome = document.getElementById('chatInputNome');
+            if (aluno && inputChatNome) {
+                inputChatNome.value = `${aluno.nome} (${aluno.curso.replace('Licenciatura em ', 'Lic. ')})`;
+            }
+            if (estado.trilhaAtiva) {
+                document.getElementById('chatSelectDisciplina').value = estado.trilhaAtiva;
+            }
+        }
+
+        /**
+         * 4. ISOLAMENTO DOS MATERIAIS POR CURSO E BUSCA GLOBAL NO TOPO
+         */
+        function liberarTrilha(trilha) {
+            estado.trilhaAtiva = trilha;
+
+            // Oculta tela inicial e exibe ambiente exclusivo do curso
+            document.getElementById('telaInicialCursos').classList.add('hidden');
+            document.getElementById('telaConteudoCurso').classList.remove('hidden');
+
+            const info = NOMES_TRILHAS[trilha];
+            document.getElementById('badgeTrilhaAtual').textContent = info.label;
+            document.getElementById('tituloSecaoVideos').textContent = `Disciplinas e Videoaulas — ${info.label}`;
+
+            atualizarNavegacaoAtiva(trilha);
+            renderizarVideosExclusivos();
+            atualizarContextoChatPorCurso();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function voltarParaInicio() {
+            estado.trilhaAtiva = null;
+            document.getElementById('telaConteudoCurso').classList.add('hidden');
+            document.getElementById('telaInicialCursos').classList.remove('hidden');
+
+            atualizarNavegacaoAtiva('inicio');
+            atualizarResultadosBuscaTelaInicial();
+            atualizarContextoChatPorCurso();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function atualizarNavegacaoAtiva(itemAtivo) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === itemAtivo) {
+                    btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-white/15 text-white transition-colors';
+                } else {
+                    btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-medium text-sky-100 hover:bg-white/10 hover:text-white transition-colors';
+                }
+            });
+
+            document.querySelectorAll('.switch-curso-btn').forEach(btn => {
+                if (btn.dataset.switch === itemAtivo) {
+                    btn.className = 'switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-uni-medium text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white transition-all';
+                }
+            });
+        }
+
+        function filtrarConteudos() {
+            const termo = document.getElementById('searchInput').value;
+            estado.busca = termo.trim().toLowerCase();
+
+            const mobileInput = document.getElementById('searchInputMobile');
+            if (mobileInput && mobileInput.value !== termo) {
+                mobileInput.value = termo;
+            }
+
+            const btnLimpar = document.getElementById('btnLimparBuscaTop');
+            if (btnLimpar) {
+                if (estado.busca.length > 0) {
+                    btnLimpar.classList.remove('hidden');
+                } else {
+                    btnLimpar.classList.add('hidden');
+                }
+            }
+
+            if (estado.trilhaAtiva) {
+                renderizarVideosExclusivos();
+            } else {
+                atualizarResultadosBuscaTelaInicial();
+            }
+        }
+
+        function sincronizarBusca(valor) {
+            document.getElementById('searchInput').value = valor;
+            filtrarConteudos();
+        }
+
+        function limparBuscaGlobal() {
+            document.getElementById('searchInput').value = '';
+            const mobileInput = document.getElementById('searchInputMobile');
+            if (mobileInput) mobileInput.value = '';
+            filtrarConteudos();
+        }
+
+        function atualizarResultadosBuscaTelaInicial() {
+            const secao = document.getElementById('secaoResultadosBuscaInicial');
+            const grid = document.getElementById('gridResultadosBuscaInicial');
+            const label = document.getElementById('termoBuscaInicialLabel');
+
+            if (!estado.busca) {
+                secao.classList.add('hidden');
+                return;
+            }
+
+            label.textContent = document.getElementById('searchInput').value.trim();
+            const encontrados = VIDEOAULAS.filter(v =>
+                v.titulo.toLowerCase().includes(estado.busca) ||
+                v.disciplina.toLowerCase().includes(estado.busca) ||
+                v.descricao.toLowerCase().includes(estado.busca) ||
+                v.areaLabel.toLowerCase().includes(estado.busca)
+            );
+
+            secao.classList.remove('hidden');
+
+            if (encontrados.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-6 text-xs text-slate-500">
+                        Nenhuma videoaula ou disciplina encontrada com esse termo.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = encontrados.map(video => {
+                const infoArea = NOMES_TRILHAS[video.area] || NOMES_TRILHAS.matematica;
+                return `
+                <div onclick="iniciarAcessoTrilha('${video.area}')" class="cursor-pointer p-4 rounded-xl bg-uni-bg hover:bg-uni-light/50 border border-uni-border hover:border-uni-vibrant transition-all flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${infoArea.badgeClass}">
+                                ${infoArea.label}
+                            </span>
+                            <span class="text-[11px] text-slate-400 font-medium">${escaparHTML(video.duracao)}</span>
+                        </div>
+                        <p class="text-xs font-bold text-uni-medium">${escaparHTML(video.disciplina)}</p>
+                        <h4 class="font-display font-bold text-sm text-uni-dark line-clamp-2">${escaparHTML(video.titulo)}</h4>
+                    </div>
+                    <div class="text-xs font-semibold text-uni-vibrant flex items-center gap-1">
+                        <span>Acessar trilha de ${infoArea.label}</span>
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function renderizarVideosExclusivos() {
+            const grid = document.getElementById('gridVideos');
+            const emptyState = document.getElementById('emptyStateVideos');
+            const contador = document.getElementById('contadorResultados');
+
+            const aulasDoCurso = VIDEOAULAS.filter(v => {
+                if (v.area !== estado.trilhaAtiva) return false;
+                if (!estado.busca) return true;
+                return (
+                    v.titulo.toLowerCase().includes(estado.busca) ||
+                    v.disciplina.toLowerCase().includes(estado.busca) ||
+                    v.descricao.toLowerCase().includes(estado.busca)
+                );
+            });
+
+            contador.textContent = `(${aulasDoCurso.length} ${aulasDoCurso.length === 1 ? 'videoaula' : 'videoaulas'})`;
+
+            if (aulasDoCurso.length === 0) {
+                grid.innerHTML = '';
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            grid.innerHTML = aulasDoCurso.map(video => `
+                <article onclick="abrirModalVideo(${video.id})" class="group cursor-pointer bg-white rounded-2xl border border-uni-border shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <!-- Thumbnail Estilizada -->
+                        <div class="relative h-40 bg-gradient-to-br from-uni-dark via-uni-medium to-uni-vibrant p-5 flex flex-col justify-between text-white overflow-hidden">
+                            <div class="flex items-center justify-between gap-2 relative z-10">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-sm text-[11px] font-bold tracking-wide">
+                                    ${escaparHTML(video.disciplina)}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-md bg-black/30 text-[11px] font-medium flex items-center gap-1">
+                                    <i class="ph-fill ph-clock"></i> ${escaparHTML(video.duracao)}
+                                </span>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-white/20 group-hover:bg-white group-hover:text-uni-dark text-white flex items-center justify-center self-center backdrop-blur-sm transition-all duration-300 shadow-md relative z-10">
+                                <i class="ph-fill ph-play text-xl ml-0.5"></i>
+                            </div>
+                            <i class="ph-fill ph-video-camera text-8xl text-white/5 absolute -right-3 -bottom-3 pointer-events-none"></i>
+                        </div>
+
+                        <!-- Conteúdo do Card -->
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-display font-bold text-base text-uni-dark group-hover:text-uni-vibrant transition-colors line-clamp-2">
+                                ${escaparHTML(video.titulo)}
+                            </h3>
+                            <p class="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                                ${escaparHTML(video.descricao)}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 py-3.5 bg-uni-bg/60 border-t border-uni-border flex items-center justify-between text-xs">
+                        <span class="text-slate-500 font-medium flex items-center gap-1.5">
+                            <i class="ph-fill ph-chalkboard-teacher text-uni-medium"></i>
+                            ${escaparHTML(video.professor)}
+                        </span>
+                        <span class="font-bold text-uni-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                            Assistir <i class="ph-bold ph-arrow-right"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /**
+         * 5. PLAYER DE VIDEOAULA EM MODAL
+         */
+        function abrirModalVideo(videoId) {
+            const video = VIDEOAULAS.find(v => v.id === videoId);
+            if (!video) return;
+
+            document.getElementById('modalBadgeDisciplina').textContent = video.disciplina;
+            document.getElementById('modalTituloVideo').textContent = video.titulo;
+            document.getElementById('modalProfessor').innerHTML = `<i class="ph-fill ph-chalkboard-teacher text-uni-medium mr-1"></i>${escaparHTML(video.professor)}`;
+            document.getElementById('modalDuracao').innerHTML = `<i class="ph-fill ph-clock text-uni-medium mr-1"></i>${escaparHTML(video.duracao)}`;
+            document.getElementById('modalDescricaoVideo').textContent = video.descricao;
+            document.getElementById('iframeYoutube').src = `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`;
+
+            const modal = document.getElementById('modalVideo');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModalVideo() {
+            const modal = document.getElementById('modalVideo');
+            document.getElementById('iframeYoutube').src = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('modalVideo').addEventListener('click', function(e) {
+            if (e.target === this) fecharModalVideo();
+        });
+
+        function baixarMaterialSimulado() {
+            mostrarToast('Download do material de apoio (PDF) iniciado!');
+        }
+
+        /**
+         * 6. PERSISTÊNCIA E AUXILIARES DO CHAT
+         */
+        function obterMensagensChat() {
+            try {
+                const salvas = localStorage.getItem('reforcamais_chat_mensagens');
+                if (salvas) {
+                    return JSON.parse(salvas);
+                }
+            } catch (e) {}
+            return [...MENSAGENS_INICIAIS];
+        }
+
+        function salvarMensagensChat(lista) {
+            try {
+                localStorage.setItem('reforcamais_chat_mensagens', JSON.stringify(lista));
+            } catch (e) {}
+        }
+
+        function gerarIniciais(nomeCompleto) {
+            const limpo = nomeCompleto.split(' (')[0].trim();
+            const partes = limpo.split(/\s+/);
+            if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+            return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+        }
+
+        function atualizarContextoChatPorCurso() {
+            const tituloChat = document.getElementById('chatTituloPrincipal');
+            const subtituloChat = document.getElementById('chatTextoSubtitulo');
+            const containerAbas = document.getElementById('chatContainerAbasFiltro');
+            const containerSelect = document.getElementById('chatContainerSelectDisciplina');
+            const selectDisciplina = document.getElementById('chatSelectDisciplina');
+
+            if (estado.trilhaAtiva) {
+                const info = NOMES_TRILHAS[estado.trilhaAtiva];
+                tituloChat.textContent = `Chat — ${info.label}`;
+                subtituloChat.textContent = `Espaço exclusivo de interação entre estudantes e monitores de ${info.label}`;
+                containerAbas.classList.add('hidden');
+                containerSelect.classList.add('hidden');
+                selectDisciplina.value = estado.trilhaAtiva;
+                estado.filtroChat = estado.trilhaAtiva;
+            } else {
+                tituloChat.textContent = 'Mural e Chat de Interação Acadêmica';
+                subtituloChat.textContent = 'Tire dúvidas com colegas e monitores de Matemática, Física e Química';
+                containerAbas.classList.remove('hidden');
+                containerSelect.classList.remove('hidden');
+                filtrarChatDisciplina('todas');
+                return;
+            }
+
+            renderizarChatComunidade();
+        }
+        function filtrarChatDisciplina(filtro) {
+            if (estado.trilhaAtiva) {
+                estado.filtroChat = estado.trilhaAtiva;
+                renderizarChatComunidade();
+                return;
+            }
+
+            estado.filtroChat = filtro;
+
+            document.querySelectorAll('.chat-tab-btn').forEach(btn => {
+                if (btn.dataset.chatTab === filtro) {
+                    btn.className = 'chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-uni-dark shadow-sm transition-all';
+                } else {
+                    btn.className = 'chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-100 hover:bg-white/10 transition-all';
+                }
+            });
+
+            if (filtro !== 'todas') {
+                document.getElementById('chatSelectDisciplina').value = filtro;
+            }
+
+            renderizarChatComunidade();
+        }
+
+        function renderizarChatComunidade() {
+            const container = document.getElementById('listaMensagensChat');
+            const contador = document.getElementById('chatContadorMensagens');
+            const todas = obterMensagensChat();
+
+            const areaAtiva = estado.trilhaAtiva ? estado.trilhaAtiva : estado.filtroChat;
+            const filtradas = areaAtiva === 'todas'
+                ? todas
+                : todas.filter(m => m.area === areaAtiva);
+
+            contador.textContent = `${filtradas.length} ${filtradas.length === 1 ? 'mensagem' : 'mensagens'}`;
+
+            if (filtradas.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-xs text-slate-400">
+                        Nenhuma mensagem nesta categoria ainda. Seja o primeiro a iniciar a conversa!
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtradas.map(msg => {
+                const infoArea = NOMES_TRILHAS[msg.area] || NOMES_TRILHAS.matematica;
+                const iniciais = gerarIniciais(msg.autor);
+                const avatarStyle = msg.isTutor
+                    ? 'bg-uni-dark text-white ring-2 ring-sky-300'
+                    : 'bg-uni-light text-uni-medium';
+
+                return `
+                <div class="p-4 rounded-xl bg-white border ${msg.isTutor ? 'border-sky-200 shadow-sm' : 'border-uni-border'} flex items-start gap-3.5 transition-all hover:border-sky-300">
+                    <!-- Avatar com Iniciais -->
+                    <div class="w-9 h-9 rounded-full ${avatarStyle} flex items-center justify-center font-display font-bold text-xs shrink-0 mt-0.5">
+                        ${escaparHTML(iniciais)}
+                    </div>
+
+                    <!-- Conteúdo da Mensagem -->
+                    <div class="flex-1 min-w-0 space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-xs sm:text-sm text-slate-800">
+                                    ${escaparHTML(msg.autor)}
+                                </span>
+                                ${msg.isTutor ? '<span class="px-2 py-0.5 bg-uni-dark text-white text-[10px] font-bold rounded-md uppercase">Monitoria</span>' : ''}
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${infoArea.badgeClass}">
+                                    ${infoArea.label}
+                                </span>
+                            </div>
+                            <span class="text-[11px] text-slate-400">${msg.horario}</span>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
+                            ${escaparHTML(msg.texto)}
+                        </p>
+
+                        <div class="pt-1">
+                            <button 
+                                onclick="responderMensagem('${escaparHTML(msg.autor)}', '${msg.area}')" 
+                                class="text-xs font-semibold text-uni-medium hover:text-uni-dark inline-flex items-center gap-1 transition-colors"
+                            >
+                                <i class="ph-bold ph-arrow-bend-up-left"></i>
+                                <span>Responder</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function enviarMensagemChat(event) {
+            event.preventDefault();
+            const inputNome = document.getElementById('chatInputNome');
+            const selectDisciplina = document.getElementById('chatSelectDisciplina');
+            const inputTexto = document.getElementById('chatTextoMensagem');
+
+            const autor = inputNome.value.trim();
+            const area = estado.trilhaAtiva ? estado.trilhaAtiva : selectDisciplina.value;
+            const texto = inputTexto.value.trim();
+
+            if (!autor || !texto) return;
+
+            const agora = new Date();
+            const horaFormatada = `Hoje, ${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
+
+            const novaMensagem = {
+                id: Date.now(),
+                area: area,
+                areaLabel: NOMES_TRILHAS[area].label,
+                autor: autor,
+                texto: texto,
+                horario: horaFormatada,
+                isTutor: false
+            };
+
+            const mensagens = obterMensagensChat();
+            mensagens.push(novaMensagem);
+            salvarMensagensChat(mensagens);
+
+            inputTexto.value = '';
+            if (!estado.trilhaAtiva && estado.filtroChat !== 'todas' && estado.filtroChat !== area) {
+                filtrarChatDisciplina(area);
+            } else {
+                renderizarChatComunidade();
+            }
+            mostrarToast(`Sua mensagem foi publicada no chat de ${NOMES_TRILHAS[area].label}!`);
+        }
+
+        function responderMensagem(autor, area) {
+            const inputTexto = document.getElementById('chatTextoMensagem');
+            const selectDisciplina = document.getElementById('chatSelectDisciplina');
+            if (!estado.trilhaAtiva && area) {
+                selectDisciplina.value = area;
+            }
+            inputTexto.value = `@${autor.split(' (')[0]} `;
+            inputTexto.focus();
+            inputTexto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /**
+         * 7. QUANTIFICAÇÃO DE ACESSOS + INTEGRAÇÃO COM GOOGLE SHEETS
+         */
+        function obterRegistrosAcessos() {
+            try {
+                const dados = localStorage.getItem('reforcamais_acessos');
+                return dados ? JSON.parse(dados) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        async function registrarAcessoAnalytics(nome, ra, curso, trilhaClicada) {
+            const registros = obterRegistrosAcessos();
+            const agora = new Date();
+            const dataHora = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+            const payload = {
+                dataHora,
+                nome,
+                ra,
+                curso,
+                trilhaClicada
+            };
+
+            let statusSheets = 'Apenas Local';
+
+            // Envia para o Google Sheets caso a URL do Apps Script esteja configurada
+            if (GOOGLE_SHEETS_WEBHOOK_URL && GOOGLE_SHEETS_WEBHOOK_URL.trim().startsWith('http')) {
+                try {
+                    await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    statusSheets = 'Enviado (Sheets)';
+                } catch (err) {
+                    console.warn('Falha ao enviar ao Google Sheets:', err);
+                    statusSheets = 'Erro no Envio';
+                }
+            }
+
+            registros.unshift({
+                id: Date.now(),
+                dataHora,
+                nome,
+                ra,
+                curso,
+                trilha: trilhaClicada,
+                statusSheets
+            });
+
+            try {
+                localStorage.setItem('reforcamais_acessos', JSON.stringify(registros));
+            } catch (e) {}
+        }
+
+        /**
+         * 8. CONTROLE DE LOGIN ADMINISTRATIVO & PAINEL RESTRITO
+         */
+        function abrirModalLoginAdmin() {
+            document.getElementById('inputSenhaAdmin').value = '';
+            document.getElementById('erroSenhaAdmin').classList.add('hidden');
+            const modal = document.getElementById('modalLoginAdmin');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('inputSenhaAdmin').focus(), 100);
+        }
+
+        function fecharModalLoginAdmin() {
+            const modal = document.getElementById('modalLoginAdmin');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function validarLoginAdmin(event) {
+            event.preventDefault();
+            const senhaDigitada = document.getElementById('inputSenhaAdmin').value;
+            if (senhaDigitada === ADMIN_PASSWORD) {
+                fecharModalLoginAdmin();
+                abrirModalAnalytics();
+            } else {
+                document.getElementById('erroSenhaAdmin').classList.remove('hidden');
+                document.getElementById('inputSenhaAdmin').focus();
+            }
+        }
+
+        function abrirModalAnalytics() {
+            alternarAbaAdmin('relatorio');
+            atualizarDadosModalAnalytics();
+            const modal = document.getElementById('modalAnalytics');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModalAnalytics() {
+            const modal = document.getElementById('modalAnalytics');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('modalAnalytics').addEventListener('click', function(e) {
+            if (e.target === this) fecharModalAnalytics();
+        });
+
+        function alternarAbaAdmin(aba) {
+            const tabRel = document.getElementById('tabAdminRelatorio');
+            const tabShe = document.getElementById('tabAdminSheets');
+            const contRel = document.getElementById('conteudoAbaRelatorio');
+            const contShe = document.getElementById('conteudoAbaSheets');
+
+            if (aba === 'relatorio') {
+                tabRel.className = 'px-3 py-1.5 rounded-lg font-bold bg-white text-uni-dark transition-all';
+                tabShe.className = 'px-3 py-1.5 rounded-lg font-semibold text-sky-100 hover:bg-white/10 transition-all';
+                contRel.classList.remove('hidden');
+                contShe.classList.add('hidden');
+            } else {
+                tabShe.className = 'px-3 py-1.5 rounded-lg font-bold bg-white text-uni-dark transition-all';
+                tabRel.className = 'px-3 py-1.5 rounded-lg font-semibold text-sky-100 hover:bg-white/10 transition-all';
+                contShe.classList.remove('hidden');
+                contRel.classList.add('hidden');
+            }
+        }
+
+        function atualizarDadosModalAnalytics() {
+            // Atualiza banner de status do Google Sheets
+            const banner = document.getElementById('bannerStatusSheets');
+            const conectado = GOOGLE_SHEETS_WEBHOOK_URL && GOOGLE_SHEETS_WEBHOOK_URL.trim().startsWith('http');
+            if (conectado) {
+                banner.className = 'p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+                banner.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i class="ph-fill ph-check-circle text-emerald-600 text-lg"></i>
+                        <span><strong>Google Sheets Conectado:</strong> Os novos acessos estão sendo enviados automaticamente para sua planilha.</span>
+                    </div>
+                `;
+            } else {
+                banner.className = 'p-3.5 rounded-xl border border-amber-200 bg-amber-50/80 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+                banner.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i class="ph-fill ph-warning-circle text-amber-600 text-lg"></i>
+                        <span><strong>Modo Local Ativo:</strong> Configure a URL do Google Apps Script para receber os acessos de todos os alunos em uma única planilha.</span>
+                    </div>
+                    <button onclick="alternarAbaAdmin('sheets')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0">
+                        Configurar Agora
+                    </button>
+                `;
+            }
+
+            const registros = obterRegistrosAcessos();
+            const total = registros.length;
+
+            const qtdMat = registros.filter(r => r.trilha === 'Matemática').length;
+            const qtdFis = registros.filter(r => r.trilha === 'Física').length;
+            const qtdQui = registros.filter(r => r.trilha === 'Química').length;
+
+            const percMat = total ? Math.round((qtdMat / total) * 100) : 0;
+            const percFis = total ? Math.round((qtdFis / total) * 100) : 0;
+            const percQui = total ? Math.round((qtdQui / total) * 100) : 0;
+
+            document.getElementById('statTotalAcessos').textContent = total;
+            document.getElementById('statAcessosMat').textContent = qtdMat;
+            document.getElementById('statAcessosFis').textContent = qtdFis;
+            document.getElementById('statAcessosQui').textContent = qtdQui;
+
+            document.getElementById('statPercMat').textContent = `${percMat}% do total`;
+            document.getElementById('statPercFis').textContent = `${percFis}% do total`;
+            document.getElementById('statPercQui').textContent = `${percQui}% do total`;
+
+            document.getElementById('barraMat').style.width = `${percMat}%`;
+            document.getElementById('barraFis').style.width = `${percFis}%`;
+            document.getElementById('barraQui').style.width = `${percQui}%`;
+
+            const tbody = document.getElementById('tabelaCorpoAcessos');
+            if (total === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400">
+                            Nenhum acesso registrado até o momento.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = registros.map(reg => `
+                <tr class="hover:bg-slate-50 transition-colors">
+                    <td class="py-2.5 px-4 text-slate-500 whitespace-nowrap">${escaparHTML(reg.dataHora)}</td>
+                    <td class="py-2.5 px-4 font-semibold text-slate-800">${escaparHTML(reg.nome)}</td>
+                    <td class="py-2.5 px-4 text-slate-600 font-mono">${escaparHTML(reg.ra)}</td>
+                    <td class="py-2.5 px-4 text-slate-600">${escaparHTML(reg.curso)}</td>
+                    <td class="py-2.5 px-4">
+                        <span class="px-2 py-0.5 rounded-md bg-uni-light text-uni-dark font-bold text-[11px]">
+                            ${escaparHTML(reg.trilha)}
+                        </span>
+                    </td>
+                    <td class="py-2.5 px-4 text-[11px] font-medium ${reg.statusSheets === 'Enviado (Sheets)' ? 'text-emerald-600' : 'text-slate-400'}">
+                        ${escaparHTML(reg.statusSheets || 'Apenas Local')}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function copiarCodigoAppsScript() {
+            const texto = document.getElementById('codigoAppsScriptTexto').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = texto;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            mostrarToast('Código do Google Apps Script copiado para a área de transferência!');
+        }
+
+        function exportarAcessosCSV() {
+            const registros = obterRegistrosAcessos();
+            if (registros.length === 0) {
+                mostrarToast('Não há registros de acesso para exportar.');
+                return;
+            }
+
+            const cabecalho = ['Data/Hora', 'Nome do Aluno', 'RA', 'Curso do Aluno', 'Trilha Acessada', 'Status Google Sheets'];
+            const linhas = registros.map(r => [
+                `"${r.dataHora}"`,
+                `"${r.nome.replace(/"/g, '""')}"`,
+                `"${r.ra}"`,
+                `"${r.curso}"`,
+                `"${r.trilha}"`,
+                `"${r.statusSheets || 'Apenas Local'}"`
+            ].join(';'));
+
+            const csvConteudo = '\uFEFF' + [cabecalho.join(';'), ...linhas].join('\n');
+            const blob = new Blob([csvConteudo], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `relatorio_acessos_reforcamais_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            mostrarToast('Arquivo CSV exportado com sucesso!');
+        }
+
+        function limparRegistrosAcessos() {
+            localStorage.removeItem('reforcamais_acessos');
+            atualizarDadosModalAnalytics();
+            mostrarToast('Registros locais removidos.');
+        }
+
+        /**
+         * 9. UTILITÁRIOS (Segurança XSS e Toast)
+         */
+        function escaparHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        let toastTimeout;
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById('toastNotificacao');
+            document.getElementById('toastTexto').textContent = mensagem;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        // Inicialização
+        window.addEventListener('DOMContentLoaded', () => {
+            atualizarBadgeAlunoHeader();
+            preencherAutorChatSeIdentificado();
+            renderizarChatComunidade();
+        });
+    </script>
+</body>
+</html>
