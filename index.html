@@ -1873,7 +1873,7 @@
             fecharModalLoginEquipe();
             atualizarInterfaceEquipeChat();
             atualizarBadgeAlunoHeader();
-            ;
+            renderizarChatComunidade();
             mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})! Acesso total liberado.`);
         }
 
@@ -1892,7 +1892,7 @@
             atualizarInterfaceEquipeChat();
             atualizarBadgeAlunoHeader();
             preencherAutorChatSeIdentificado();
-            ;
+            renderizarChatComunidade();
             voltarParaInicio();
             mostrarToast('Sessão docente encerrada.');
         }
@@ -1970,7 +1970,7 @@
 
         async function carregarDadosDaPlanilha() {
             const container = document.getElementById('listaMensagensChat');
-            if (mensagensNuvemCache.length === 0) {
+            if (mensagensNuvemCache.length === 0 && container) {
                 container.innerHTML = `
                     <div class="text-center py-10 text-xs text-slate-400">
                         Carregando mensagens da turma...
@@ -1979,7 +1979,8 @@
             }
 
             try {
-                const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim());
+                const urlComCacheBust = `${GOOGLE_SHEETS_WEBHOOK_URL.trim()}?t=${Date.now()}`;
+                const resposta = await fetch(urlComCacheBust);
                 const dados = await resposta.json();
 
                 if (Array.isArray(dados)) {
@@ -2014,9 +2015,9 @@
                 }
             } catch (e) {
                 console.warn('Erro ao sincronizar com a planilha:', e);
+            } finally {
+                renderizarChatComunidade();
             }
-
-            ;
         }
 
         function extrairYoutubeId(valor) {
@@ -2060,13 +2061,13 @@
                 return;
             }
 
-            ;
+            renderizarChatComunidade();
         }
 
         function filtrarChatDisciplina(filtro) {
             if (estado.trilhaAtiva) {
                 estado.filtroChat = estado.trilhaAtiva;
-                ;
+                renderizarChatComunidade();
                 return;
             }
 
@@ -2084,7 +2085,7 @@
                 document.getElementById('chatSelectDisciplina').value = filtro;
             }
 
-            ;
+            renderizarChatComunidade();
         }
 
         function renderizarChatComunidade() {
