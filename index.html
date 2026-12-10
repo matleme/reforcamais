@@ -1033,7 +1033,7 @@
          * CONFIGURAÇÕES INSTITUCIONAIS
          * =====================================================================
          */
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyIZQCb5wlCYupj5GZyLggwPVAK5dYkysikg4S2ybV-OPNFOYf0WqQsq5aYZvYdajDD5w/exec";
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwFDuC-bvqpz9XOW75bs8Yr3U3QxsbO7pMNnsOCqnWcYCfFy3H0BlSGGt2L8KFs2LLBiA/exec";
         const ADMIN_PASSWORD = "NCEGunicesumar2026";
 
         // Contas rápidas da Equipe Docente e Coordenação
@@ -2279,12 +2279,11 @@
         function verificarMensagemDirecionadaAMim(msg) {
             const meuClientId = obterClientId();
 
-            // 1. Verifica se a resposta carrega diretamente o clientId deste navegador/dispositivo
+            // 1. Verifica pelo ID único do dispositivo/navegador
             if (msg.replyToClientId && String(msg.replyToClientId) === meuClientId) {
                 return true;
             }
 
-            // 2. Verifica se a resposta aponta para o ID de alguma mensagem enviada por este navegador/dispositivo
             if (msg.replyToId) {
                 const msgOriginal = mensagensNuvemCache.find(m => String(m.id) === String(msg.replyToId));
                 if (msgOriginal && String(msgOriginal.clientId) === meuClientId) {
@@ -2292,7 +2291,29 @@
                 }
             }
 
-            return false;
+            // 2. Fallback por menção (@Nome) caso a planilha ainda não retorne clientId ou em testes na mesma sessão
+            const textoLower = String(msg.texto || '').toLowerCase();
+            const nomesParaVerificar = [];
+
+            const inputNome = document.getElementById('chatInputNome');
+            if (inputNome && inputNome.value.trim()) {
+                nomesParaVerificar.push(inputNome.value.trim().split(' (')[0].toLowerCase());
+            }
+            if (estado.alunoAtual && estado.alunoAtual.nome) {
+                nomesParaVerificar.push(estado.alunoAtual.nome.trim().toLowerCase());
+            }
+            if (estado.equipeAtual && estado.equipeAtual.nome) {
+                nomesParaVerificar.push(estado.equipeAtual.nome.trim().toLowerCase());
+            }
+
+            return nomesParaVerificar.some(nome => {
+                if (nome.length < 2) return false;
+                // Evita destacar a própria mensagem que o usuário acabou de enviar
+                const autorMsg = String(msg.autor || '').split(' (')[0].trim().toLowerCase();
+                if (autorMsg === nome) return false;
+
+                return textoLower.includes(`@${nome}`);
+            });
         }
 
         function renderizarChatComunidade() {
