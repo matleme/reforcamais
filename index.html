@@ -1005,7 +1005,7 @@
          * CONFIGURAÇÕES INSTITUCIONAIS
          * =====================================================================
          */
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwpYsAScPmINFXeiSeTMHw5TuKBbtIUhHutVDXxQ6VCoh829Zb-PahiRQe5SYB3AKvMeA/exec";
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyIZQCb5wlCYupj5GZyLggwPVAK5dYkysikg4S2ybV-OPNFOYf0WqQsq5aYZvYdajDD5w/exec";
         const ADMIN_PASSWORD = "NCEGunicesumar2026";
 
         // Contas rápidas da Equipe Docente e Coordenação
@@ -1873,6 +1873,7 @@
             fecharModalLoginEquipe();
             atualizarInterfaceEquipeChat();
             atualizarBadgeAlunoHeader();
+            renderizarChatComunidade();
             mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})! Acesso total liberado.`);
         }
 
@@ -1891,6 +1892,7 @@
             atualizarInterfaceEquipeChat();
             atualizarBadgeAlunoHeader();
             preencherAutorChatSeIdentificado();
+            renderizarChatComunidade();
             voltarParaInicio();
             mostrarToast('Sessão docente encerrada.');
         }
@@ -1956,7 +1958,6 @@
             textarea.value = textoAtual.substring(0, inicio) + simbolo + textoAtual.substring(fim);
             textarea.focus();
 
-            // Se inseriu template de fração LaTeX, posiciona cursor dentro das chaves do numerador
             if (simbolo === '$\\frac{}{}$') {
                 textarea.selectionStart = textarea.selectionEnd = inicio + 7;
             } else {
@@ -1965,6 +1966,7 @@
         }
 
         let mensagensNuvemCache = [];
+        let idsMensagensExcluidas = new Set();
 
         async function carregarDadosDaPlanilha() {
             const container = document.getElementById('listaMensagensChat');
@@ -1981,10 +1983,10 @@
                 const dados = await resposta.json();
 
                 if (Array.isArray(dados)) {
-                    mensagensNuvemCache = dados;
+                    mensagensNuvemCache = dados.filter(m => !idsMensagensExcluidas.has(String(m.id)));
                 } else if (dados && typeof dados === 'object') {
                     if (Array.isArray(dados.chat)) {
-                        mensagensNuvemCache = dados.chat;
+                        mensagensNuvemCache = dados.chat.filter(m => !idsMensagensExcluidas.has(String(m.id)));
                     }
                     if (Array.isArray(dados.aulas) && dados.aulas.length > 0) {
                         const aulasPlanilha = dados.aulas.map((a, idx) => ({
@@ -2106,6 +2108,8 @@
                 return;
             }
 
+            const podeModerar = Boolean(estado.equipeAtual);
+
             container.innerHTML = filtradas.map(msg => {
                 const infoArea = NOMES_TRILHAS[msg.area] || NOMES_TRILHAS.matematica;
                 const iniciais = gerarIniciais(msg.autor);
@@ -2136,7 +2140,18 @@
                                     ${infoArea.label}
                                 </span>
                             </div>
-                            <span class="text-[11px] text-slate-400">${escaparHTML(String(msg.horario))}</span>
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] text-slate-400">${escaparHTML(String(msg.horario))}</span>
+                                ${podeModerar ? `
+                                <button 
+                                    type="button"
+                                    onclick="excluirMensagemChat('${escaparHTML(String(msg.id))}')" 
+                                    title="Apagar mensagem (Moderação Docente)"
+                                    class="p-1 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                                >
+                                    <i class="ph-bold ph-trash text-sm"></i>
+                                </button>` : ''}
+                            </div>
                         </div>
                         <p class="mensagem-texto-latex text-xs sm:text-sm text-slate-600 leading-relaxed break-words whitespace-pre-line">${escaparHTML(String(msg.texto))}</p>
                         <div class="pt-1">
@@ -2169,6 +2184,32 @@
             container.scrollTop = container.scrollHeight;
         }
 
+        async function excluirMensagemChat(idMensagem) {
+            if (!estado.equipeAtual) return;
+            if (!confirm('Deseja realmente apagar esta mensagem do mural?')) return;
+
+            const idStr = String(idMensagem);
+            idsMensagensExcluidas.add(idStr);
+            mensagensNuvemCache = mensagensNuvemCache.filter(m => String(m.id) !== idStr);
+            renderizarChatComunidade();
+
+            try {
+                await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        tipo: 'excluir_chat',
+                        id: idStr,
+                        moderador: estado.equipeAtual.nome
+                    })
+                });
+                mostrarToast('Mensagem removida pela moderação.');
+            } catch (e) {
+                mostrarToast('Mensagem removida localmente, mas houve falha ao sincronizar.');
+            }
+        }
+
         // Lista de termos bloqueados no chat acadêmico (em minúsculo e sem acentos)
         const PALAVRAS_PROIBIDAS = [
             'porra', 'caralho', 'puta', 'puto', 'merda', 'bosta', 'foda', 'foder', 'fodase',
@@ -2180,7 +2221,6 @@
         ];
 
         function contemLinguagemInadequada(texto) {
-            // Remove acentos, converte para minúsculo e substitui símbolos comuns de burla (@, 4, 3, 1, 0)
             const normalizado = texto
                 .toLowerCase()
                 .normalize('NFD')
@@ -2209,7 +2249,6 @@
 
             if (!autor || !texto) return;
 
-            // Bloqueio de palavras de baixo calão ou ofensas
             if (contemLinguagemInadequada(texto) || contemLinguagemInadequada(autor)) {
                 mostrarToast('Mensagem bloqueada: mantenha o respeito e a linguagem acadêmica no mural.');
                 inputTexto.focus();
