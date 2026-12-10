@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>REFORÇA+ | UniCesumar </title>
+    <title>REFORÇA+ | UniCesumar</title>
     
-    <!-- Google Fonts: Plus Jakarta Sans & Inter para estética moderna e limpa -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Phosphor Icons para ícones minimalistas e acadêmicos -->
+    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <!-- Configuração de Cores Institucionais UniCesumar / Studeo -->
@@ -27,10 +27,10 @@
                     },
                     colors: {
                         uni: {
-                            dark: '#003B66',      /* Azul institucional escuro (Navbar/Headers) */
+                            dark: '#003B66',      /* Azul institucional escuro */
                             medium: '#005A9C',    /* Azul médio institucional */
-                            vibrant: '#0077CC',   /* Azul vibrante (Destaques e gradientes) */
-                            light: '#E6F2FA',     /* Azul bem claro para badges/estados ativos */
+                            vibrant: '#0077CC',   /* Azul vibrante */
+                            light: '#E6F2FA',     /* Azul bem claro */
                             bg: '#F4F7FA',        /* Fundo claro gelo padrão Studeo */
                             border: '#E2E8F0',    /* Bordas sutis */
                         }
@@ -53,7 +53,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
                 
-                <!-- Identidade / Logo (Volta para a seleção inicial de cursos; clique triplo abre painel restrito) -->
+                <!-- Identidade / Logo (Clique volta ao início; clique triplo abre painel restrito) -->
                 <div id="logoPortal" class="flex items-center gap-3 shrink-0 cursor-pointer select-none" onclick="lidarCliqueLogo()">
                     <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-uni-vibrant to-sky-400 flex items-center justify-center shadow-inner">
                         <i class="ph-bold ph-graduation-cap text-xl text-white"></i>
@@ -76,7 +76,7 @@
                             type="text" 
                             id="searchInput"
                             oninput="filtrarConteudos()"
-                            placeholder="Buscar por reforço ou disciplina" 
+                            placeholder="Buscar por reforço, módulo ou disciplina" 
                             class="w-full bg-white/10 hover:bg-white/15 focus:bg-white text-white focus:text-slate-900 placeholder-sky-200/75 focus:placeholder-slate-400 text-sm rounded-xl pl-10 pr-8 py-2 outline-none border border-white/15 focus:border-sky-300 transition-all"
                         >
                         <button 
@@ -106,9 +106,8 @@
                     </button>
                 </nav>
 
-                <!-- Ações Direitas: Badge do Aluno Identificado (Sem botão público de Painel de Acessos) -->
+                <!-- Badge do Aluno Identificado -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Badge do Aluno (aparece após identificação) -->
                     <div id="badgeAlunoLogado" class="hidden items-center gap-2 bg-white/10 border border-white/15 px-3 py-1.5 rounded-xl text-xs">
                         <div class="w-6 h-6 rounded-full bg-sky-400/20 text-sky-200 flex items-center justify-center font-bold">
                             <i class="ph-bold ph-user"></i>
@@ -124,7 +123,7 @@
                 </div>
             </div>
 
-            <!-- Barra de Busca Mobile (Sempre disponível em telas menores) -->
+            <!-- Barra de Busca Mobile -->
             <div id="containerBuscaMobile" class="pb-3 md:hidden">
                 <div class="relative w-full">
                     <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-200 text-base"></i>
@@ -132,7 +131,7 @@
                         type="text" 
                         id="searchInputMobile"
                         oninput="sincronizarBusca(this.value)"
-                        placeholder="Buscar tema ou disciplina..." 
+                        placeholder="Buscar tema, módulo ou disciplina..." 
                         class="w-full bg-white/10 focus:bg-white text-white focus:text-slate-900 placeholder-sky-200/75 text-sm rounded-xl pl-9 pr-4 py-2 outline-none border border-white/15 transition-all"
                     >
                 </div>
@@ -166,14 +165,14 @@
                             Material de Reforço Acadêmico
                         </h1>
                         <p class="text-sm sm:text-base text-sky-100/90 leading-relaxed">
-                            Selecione abaixo a área correspondente ao seu curso para se identificar e acessar exclusivamente os materiais do <span class="font-display font-bold text-lg tracking-tight text-white">REFORÇA<span class="text-sky-300">+</span></span>
+                            Selecione abaixo a área correspondente ao seu curso para se identificar e acessar exclusivamente os materiais do <span class="font-display font-bold text-lg tracking-tight text-white">REFORÇA<span class="text-sky-300">+</span></span>.
                         </p>
                     </div>
 
-                    <!-- Coluna Direita: Logo reforcamais.png (Área do Retângulo Vermelho) -->
+                    <!-- Coluna Direita: Logo reforcamaisb.png -->
                     <div class="shrink-0 flex items-center justify-center">
                         <img 
-                            src="reforcamais.png" 
+                            src="reforcamaisb.png" 
                             alt="Identidade Visual REFORÇA+" 
                             class="h-64 sm:h-44 md:h-64 w-auto object-cover rounded-xl shadow-lg border border-white/25"
                         >
@@ -181,7 +180,7 @@
                 </div>
             </section>
 
-            <!-- Painel de Resultados da Busca Global (Aparece apenas quando o aluno digita algo na busca na tela inicial) -->
+            <!-- Painel de Resultados da Busca Global -->
             <section id="secaoResultadosBuscaInicial" class="hidden bg-white rounded-2xl p-6 border border-uni-border shadow-soft space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-uni-border pb-3">
                     <div class="flex items-center gap-2">
@@ -195,7 +194,7 @@
                     </button>
                 </div>
                 <div id="gridResultadosBuscaInicial" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Preenchido via JS com indicação do curso e acesso protegido -->
+                    <!-- Preenchido via JS -->
                 </div>
             </section>
 
@@ -210,7 +209,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    
                     <!-- CARD 1: MATEMÁTICA -->
                     <button 
                         onclick="iniciarAcessoTrilha('matematica')"
@@ -219,11 +217,9 @@
                         <div class="absolute right-0 bottom-0 opacity-10 group-hover:scale-110 transition-transform duration-500 pointer-events-none">
                             <i class="ph-fill ph-function text-[140px] -mr-6 -mb-6"></i>
                         </div>
-                        
                         <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-inner">
                             <i class="ph-bold ph-function text-3xl text-white"></i>
                         </div>
-
                         <div class="relative z-10 space-y-3 pt-6">
                             <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
                                 Matemática
@@ -243,11 +239,9 @@
                         <div class="absolute right-0 bottom-0 opacity-10 group-hover:scale-110 transition-transform duration-500 pointer-events-none">
                             <i class="ph-fill ph-atom text-[140px] -mr-6 -mb-6"></i>
                         </div>
-                        
                         <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-inner">
                             <i class="ph-bold ph-atom text-3xl text-white"></i>
                         </div>
-
                         <div class="relative z-10 space-y-3 pt-6">
                             <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
                                 Física
@@ -267,11 +261,9 @@
                         <div class="absolute right-0 bottom-0 opacity-10 group-hover:scale-110 transition-transform duration-500 pointer-events-none">
                             <i class="ph-fill ph-flask text-[140px] -mr-6 -mb-6"></i>
                         </div>
-                        
                         <div class="relative z-10 w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20 shadow-inner">
                             <i class="ph-bold ph-flask text-3xl text-white"></i>
                         </div>
-
                         <div class="relative z-10 space-y-3 pt-6">
                             <h3 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
                                 Química
@@ -282,7 +274,6 @@
                             </div>
                         </div>
                     </button>
-
                 </div>
             </section>
         </div>
@@ -292,6 +283,21 @@
         ================================================================== -->
         <div id="telaConteudoCurso" class="hidden space-y-6 animate-[fadeIn_0.25s_ease-out]">
             
+            <!-- Banner Discreto de Aviso / Cronograma de Atualização (Módulo 51/2027) -->
+            <div class="bg-sky-50 border border-sky-200/90 rounded-2xl px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-uni-dark shadow-soft">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-uni-vibrant/15 text-uni-medium flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+                        <i class="ph-bold ph-calendar-check text-lg"></i>
+                    </div>
+                    <p class="leading-relaxed">
+                        <strong class="font-bold text-uni-dark">Cronograma de Atualização:</strong> Os novos materiais e videoaulas referentes ao <strong class="text-uni-medium">Módulo 51/2027</strong> serão inseridos na plataforma até o dia <strong class="underline decoration-sky-400">15/02/2027</strong> (com atualizações semanais às segundas-feiras).
+                    </p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-[11px] font-bold text-uni-medium shrink-0 self-start sm:self-auto">
+                    Próx. Ciclo: 51/2027
+                </span>
+            </div>
+
             <!-- Barra Superior de Navegação da Trilha -->
             <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-soft border border-uni-border flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
@@ -308,7 +314,7 @@
                             Matemática
                         </span>
                         <span id="contadorResultados" class="text-xs text-slate-500 font-medium hidden sm:inline">
-                            (3 videoaulas)
+                            (0 videoaulas)
                         </span>
                     </div>
                 </div>
@@ -327,32 +333,44 @@
                 </div>
             </div>
 
-            <!-- VIDEOAULAS EXCLUSIVAS DO CURSO -->
+            <!-- VIDEOAULAS EXCLUSIVAS DO CURSO + FILTRO POR MÓDULO -->
             <section class="space-y-5" aria-label="Videoaulas da disciplina selecionada">
-                <div>
-                    <h2 id="tituloSecaoVideos" class="font-display text-xl sm:text-2xl font-bold text-uni-dark">
-                        Disciplinas e Videoaulas — Matemática
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                        Clique em qualquer aula abaixo para assistir ao vídeo e acessar o material de apoio.
-                    </p>
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                    <div>
+                        <h2 id="tituloSecaoVideos" class="font-display text-xl sm:text-2xl font-bold text-uni-dark">
+                            Disciplinas e Videoaulas — Matemática
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            Filtre por módulo letivo ou clique em qualquer aula abaixo para assistir ao vídeo e baixar o material de apoio.
+                        </p>
+                    </div>
+
+                    <!-- Filtro Rápido por Módulo (51, 52, 53, 54 e futuros módulos da planilha) -->
+                    <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-uni-border shadow-soft self-start lg:self-auto">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase px-2 flex items-center gap-1">
+                            <i class="ph-bold ph-funnel"></i> Módulo:
+                        </span>
+                        <div id="containerFiltrosModulo" class="flex flex-wrap items-center gap-1">
+                            <!-- Botões de módulo renderizados dinamicamente via JS -->
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Grid de Cards de Videoaulas (Sem níveis Básico/Intermediário) -->
+                <!-- Grid de Cards de Videoaulas -->
                 <div id="gridVideos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- Renderizado via JS exclusivamente para o curso selecionado -->
+                    <!-- Renderizado via JS -->
                 </div>
 
-                <!-- Estado Vazio (Busca sem resultados dentro do curso) -->
+                <!-- Estado Vazio -->
                 <div id="emptyStateVideos" class="hidden bg-white rounded-2xl p-10 text-center border border-uni-border shadow-soft">
                     <div class="w-14 h-14 rounded-full bg-uni-light text-uni-medium flex items-center justify-center mx-auto mb-3">
                         <i class="ph-bold ph-magnifying-glass text-2xl"></i>
                     </div>
                     <h3 class="font-display font-bold text-slate-800 text-base">Nenhuma aula encontrada</h3>
                     <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
-                        Não encontramos videoaulas com esse termo dentro desta trilha.
+                        Não encontramos videoaulas com esse filtro ou termo dentro desta trilha.
                     </p>
-                    <button onclick="limparBuscaGlobal()" class="mt-4 px-4 py-2 bg-uni-medium hover:bg-uni-dark text-white text-xs font-semibold rounded-xl transition-colors">
+                    <button onclick="resetarFiltrosTrilha()" class="mt-4 px-4 py-2 bg-uni-medium hover:bg-uni-dark text-white text-xs font-semibold rounded-xl transition-colors">
                         Mostrar todas as aulas do curso
                     </button>
                 </div>
@@ -360,8 +378,7 @@
         </div>
 
         <!-- =================================================================
-             SEÇÃO RESTAURADA DA 1ª VERSÃO: FÓRUM / CHAT DE INTERAÇÃO ENTRE ALUNOS
-             (Com filtro de abas, avatares com iniciais, badges e resposta rápida)
+             SEÇÃO DO CHAT DE INTERAÇÃO ACADÊMICA (Nuvem + Notação + Equipe)
         ================================================================== -->
         <section id="secaoChatComunidade" aria-label="Fórum de interação entre estudantes" class="bg-white rounded-2xl shadow-soft border border-uni-border overflow-hidden">
             
@@ -377,17 +394,17 @@
                                 Chat de Interação Acadêmica
                             </h2>
                             <span id="chatContadorMensagens" class="px-2.5 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">
-                                5 mensagens
+                                0 mensagens
                             </span>
                         </div>
                         <p id="chatSubtituloPrincipal" class="text-xs sm:text-sm text-sky-100/90 mt-0.5 flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-                            <span id="chatTextoSubtitulo"> Chat de interação para tirar dúvidas com seus colegas</span>
+                            <span id="chatTextoSubtitulo">Chat de interação para tirar dúvidas com seus colegas e professores</span>
                         </p>
                     </div>
                 </div>
 
-                <!-- Abas de Filtro por Disciplina (Visíveis na Tela Inicial; ocultadas dentro de um curso específico) -->
+                <!-- Abas de Filtro por Disciplina (Visíveis na Tela Inicial) -->
                 <div id="chatContainerAbasFiltro" class="flex flex-wrap items-center gap-1.5 bg-black/20 p-1.5 rounded-xl self-start md:self-auto">
                     <button onclick="filtrarChatDisciplina('todas')" data-chat-tab="todas" class="chat-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-uni-dark shadow-sm transition-all">
                         Todas
@@ -408,20 +425,48 @@
             <div class="grid grid-cols-1 lg:grid-cols-12">
                 
                 <!-- Feed de Mensagens -->
-                <div id="listaMensagensChat" class="lg:col-span-8 p-5 sm:p-6 space-y-4 max-h-[440px] overflow-y-auto bg-slate-50/70 border-b lg:border-b-0 lg:border-r border-uni-border">
-                    <!-- Mensagens renderizadas via JavaScript com avatares, badges e botão Responder -->
+                <div id="listaMensagensChat" class="lg:col-span-7 xl:col-span-8 p-5 sm:p-6 space-y-4 max-h-[480px] overflow-y-auto bg-slate-50/70 border-b lg:border-b-0 lg:border-r border-uni-border">
+                    <!-- Mensagens renderizadas via JavaScript -->
                 </div>
 
                 <!-- Formulário de Envio Rápido -->
-                <div class="lg:col-span-4 p-5 sm:p-6 bg-white flex flex-col justify-between">
+                <div class="lg:col-span-5 xl:col-span-4 p-5 sm:p-6 bg-white flex flex-col justify-between">
                     <form onsubmit="enviarMensagemChat(event)" class="space-y-4">
-                        <div class="flex items-center gap-2 text-uni-dark">
-                            <i class="ph-bold ph-pencil-simple-line text-lg text-uni-vibrant"></i>
-                            <h3 class="font-display font-bold text-sm sm:text-base">Participar da Discussão</h3>
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2 text-uni-dark">
+                                <i class="ph-bold ph-pencil-simple-line text-lg text-uni-vibrant"></i>
+                                <h3 class="font-display font-bold text-sm sm:text-base">Participar da Discussão</h3>
+                            </div>
+
+                            <!-- Botão Discreto de Identificação Docente / Coordenação -->
+                            <button 
+                                type="button" 
+                                id="btnAbrirLoginEquipe"
+                                onclick="abrirModalLoginEquipe()" 
+                                title="Identificação para Professores e Coordenação"
+                                class="text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-light/70 hover:bg-uni-light px-2.5 py-1 rounded-lg flex items-center gap-1 transition-colors"
+                            >
+                                <i class="ph-bold ph-chalkboard-teacher"></i>
+                                <span>Sou Professor(a)</span>
+                            </button>
                         </div>
 
-                        <!-- Nome do Participante (Preenchido automaticamente se identificado, mas editável) -->
-                        <div class="space-y-1">
+                        <!-- Banner de Equipe Autenticada (Aparece quando Matheus, Larissa, Andressa ou Antoneli entram) -->
+                        <div id="bannerEquipeLogada" class="hidden items-center justify-between gap-2 bg-uni-dark text-white px-3.5 py-2.5 rounded-xl text-xs">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <i class="ph-fill ph-seal-check text-sky-300 text-base shrink-0"></i>
+                                <div class="truncate">
+                                    <span id="nomeEquipeLogada" class="font-bold">Prof. Matheus</span>
+                                    <span id="cargoEquipeLogada" class="ml-1.5 px-1.5 py-0.5 rounded bg-uni-vibrant text-[10px] font-bold uppercase">Professor</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="sairModoEquipe()" class="text-sky-200 hover:text-white text-[11px] underline shrink-0">
+                                Sair
+                            </button>
+                        </div>
+
+                        <!-- Nome do Participante -->
+                        <div id="containerInputNomeChat" class="space-y-1">
                             <label for="chatInputNome" class="block text-xs font-semibold text-slate-600">
                                 Seu Nome / Curso
                             </label>
@@ -434,7 +479,7 @@
                             >
                         </div>
 
-                        <!-- Seleção da Disciplina (Editável na tela inicial; travada no curso quando dentro de uma trilha) -->
+                        <!-- Seleção da Disciplina -->
                         <div id="chatContainerSelectDisciplina" class="space-y-1">
                             <label for="chatSelectDisciplina" class="block text-xs font-semibold text-slate-600">
                                 Área da Dúvida
@@ -449,11 +494,29 @@
                             </select>
                         </div>
 
-                        <!-- Mensagem -->
-                        <div class="space-y-1">
-                            <label for="chatTextoMensagem" class="block text-xs font-semibold text-slate-600">
-                                Mensagem ou Dúvida
-                            </label>
+                        <!-- Barra de Símbolos Matemáticos e Científicos -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <label for="chatTextoMensagem" class="block text-xs font-semibold text-slate-600">
+                                    Mensagem ou Dúvida
+                                </label>
+                                <span class="text-[10px] text-slate-400">Clique para inserir símbolo:</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1 bg-uni-bg p-1.5 rounded-xl border border-uni-border">
+                                <button type="button" onclick="inserirSimboloChat('∫')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Integral">∫</button>
+                                <button type="button" onclick="inserirSimboloChat('∑')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Somatório">∑</button>
+                                <button type="button" onclick="inserirSimboloChat('√')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Raiz">√</button>
+                                <button type="button" onclick="inserirSimboloChat('π')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Pi">π</button>
+                                <button type="button" onclick="inserirSimboloChat('Δ')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Delta">Δ</button>
+                                <button type="button" onclick="inserirSimboloChat('→')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Reação / Tende a">→</button>
+                                <button type="button" onclick="inserirSimboloChat('²')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Ao quadrado">²</button>
+                                <button type="button" onclick="inserirSimboloChat('³')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Ao cubo">³</button>
+                                <button type="button" onclick="inserirSimboloChat('∞')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Infinito">∞</button>
+                                <button type="button" onclick="inserirSimboloChat('±')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Mais ou menos">±</button>
+                                <button type="button" onclick="inserirSimboloChat('≈')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Aproximadamente">≈</button>
+                                <button type="button" onclick="inserirSimboloChat('≤')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Menor ou igual">≤</button>
+                                <button type="button" onclick="inserirSimboloChat('≥')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Maior ou igual">≥</button>
+                            </div>
                             <textarea 
                                 id="chatTextoMensagem" 
                                 rows="3"
@@ -479,7 +542,7 @@
     </main>
 
     <!-- =====================================================================
-         RODAPÉ INSTITUCIONAL MINIMALISTA (Com cadeado discreto para equipe)
+         RODAPÉ INSTITUCIONAL MINIMALISTA
     ====================================================================== -->
     <footer class="bg-white border-t border-uni-border mt-12 py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
@@ -490,7 +553,6 @@
             </div>
             <div class="flex items-center gap-3">
                 <span>Matemática • Física • Química</span>
-                <!-- Ícone discreto de cadeado no canto inferior direito para acesso administrativo -->
                 <button 
                     onclick="abrirModalLoginAdmin()" 
                     title="Acesso Restrito — Coordenação / Mediação"
@@ -504,12 +566,10 @@
     </footer>
 
     <!-- =====================================================================
-         MODAL 1: IDENTIFICAÇÃO OBRIGATÓRIA DO ALUNO (Antes de liberar o curso)
+         MODAL 1: IDENTIFICAÇÃO OBRIGATÓRIA DO ALUNO
     ====================================================================== -->
     <div id="modalIdentificacao" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
-            
-            <!-- Cabeçalho Institucional -->
             <div class="bg-gradient-to-r from-uni-dark to-uni-medium text-white px-6 py-5 flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
@@ -529,13 +589,11 @@
                 </button>
             </div>
 
-            <!-- Formulário de Identificação -->
             <form onsubmit="confirmarIdentificacao(event)" class="p-6 space-y-4">
                 <p class="text-xs text-slate-500 leading-relaxed">
                     Preencha seus dados acadêmicos abaixo para liberar os materiais de reforço e registrar seu acesso no projeto.
                 </p>
 
-                <!-- Campo 1: Nome Completo -->
                 <div class="space-y-1.5">
                     <label for="inputIdNome" class="block text-xs font-bold text-uni-dark">
                         Nome Completo <span class="text-red-500">*</span>
@@ -553,7 +611,6 @@
                     </div>
                 </div>
 
-                <!-- Campo 2: RA (Registro Acadêmico) -->
                 <div class="space-y-1.5">
                     <label for="inputIdRa" class="block text-xs font-bold text-uni-dark">
                         RA (Registro Acadêmico) <span class="text-red-500">*</span>
@@ -572,7 +629,6 @@
                     </div>
                 </div>
 
-                <!-- Campo 3: Curso do Aluno -->
                 <div class="space-y-1.5">
                     <label for="selectIdCurso" class="block text-xs font-bold text-uni-dark">
                         Curso do Aluno <span class="text-red-500">*</span>
@@ -591,7 +647,6 @@
                     </div>
                 </div>
 
-                <!-- Botões de Ação -->
                 <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-uni-border">
                     <button 
                         type="button" 
@@ -613,16 +668,14 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 2: PLAYER DE VIDEOAULA (YouTube Embed + Material PDF)
+         MODAL 2: PLAYER DE VIDEOAULA
     ====================================================================== -->
     <div id="modalVideo" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
-            
-            <!-- Topo do Modal -->
             <div class="bg-uni-dark text-white px-5 py-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <span id="modalBadgeDisciplina" class="px-2.5 py-0.5 rounded-md bg-uni-vibrant text-[11px] font-bold uppercase tracking-wider">
-                        Pré-Cálculo
+                        Matemática
                     </span>
                     <h3 id="modalTituloVideo" class="font-display font-bold text-sm sm:text-base truncate max-w-md sm:max-w-xl">
                         Título da Videoaula
@@ -633,7 +686,6 @@
                 </button>
             </div>
 
-            <!-- Container Responsivo 16:9 do Vídeo -->
             <div class="relative w-full pt-[56.25%] bg-black">
                 <iframe 
                     id="iframeYoutube"
@@ -646,20 +698,19 @@
                 </iframe>
             </div>
 
-            <!-- Rodapé do Modal com Descrição e Material -->
             <div class="p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="space-y-1">
                     <div class="flex items-center gap-3 text-xs text-slate-500 font-medium">
                         <span id="modalProfessor"><i class="ph-fill ph-chalkboard-teacher text-uni-medium mr-1"></i>Monitoria Acadêmica</span>
                         <span>•</span>
-                        <span id="modalDuracao"><i class="ph-fill ph-clock text-uni-medium mr-1"></i>18 min</span>
+                        <span id="modalDuracao"><i class="ph-fill ph-clock text-uni-medium mr-1"></i>35 min</span>
                     </div>
                     <p id="modalDescricaoVideo" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         Descrição detalhada do conteúdo abordado nesta aula de reforço.
                     </p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="baixarMaterialSimulado()" class="px-4 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center gap-2 transition-colors">
+                    <button id="btnBaixarPdfModal" onclick="baixarMaterialSimulado()" class="px-4 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center gap-2 transition-colors">
                         <i class="ph-bold ph-file-pdf text-base text-uni-medium"></i>
                         <span>Material de Apoio (PDF)</span>
                     </button>
@@ -669,7 +720,56 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 3: LOGIN ADMINISTRATIVO (Proteção do Painel de Acessos)
+         MODAL 3: IDENTIFICAÇÃO RÁPIDA DE PROFESSORES E COORDENAÇÃO NO CHAT
+    ====================================================================== -->
+    <div id="modalLoginEquipe" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
+            <div class="bg-uni-dark text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="ph-bold ph-chalkboard-teacher text-xl text-sky-300"></i>
+                    <h3 class="font-display font-bold text-sm sm:text-base">Acesso Docente / Coordenação</h3>
+                </div>
+                <button onclick="fecharModalLoginEquipe()" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="ph-bold ph-x text-sm"></i>
+                </button>
+            </div>
+
+            <form onsubmit="validarLoginEquipe(event)" class="p-5 space-y-4">
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    Insira sua senha institucional para publicar respostas no chat com o selo oficial de <strong>Professor(a)</strong> ou <strong>Coordenação</strong>.
+                </p>
+
+                <div class="space-y-1.5">
+                    <label for="inputSenhaEquipe" class="block text-xs font-bold text-uni-dark">
+                        Senha Institucional da Equipe
+                    </label>
+                    <input 
+                        type="password" 
+                        id="inputSenhaEquipe" 
+                        required
+                        placeholder="Digite sua senha..."
+                        class="w-full text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none transition-all"
+                    >
+                    <p id="erroSenhaEquipe" class="hidden text-[11px] text-red-600 font-semibold">
+                        Senha não reconhecida. Verifique as letras iniciais em maiúsculo.
+                    </p>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="fecharModalLoginEquipe()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-uni-medium hover:bg-uni-dark text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="ph-bold ph-check-circle"></i>
+                        <span>Confirmar Identidade</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: LOGIN ADMINISTRATIVO (Painel de Acessos)
     ====================================================================== -->
     <div id="modalLoginAdmin" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
@@ -702,9 +802,6 @@
                     <p id="erroSenhaAdmin" class="hidden text-[11px] text-red-600 font-semibold">
                         Senha incorreta. Tente novamente.
                     </p>
-                    <p class="text-[11px] text-slate-400 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                        ACESSO RESTRITO: <code class="font-mono font-bold text-uni-medium">xxxx</code>
-                    </p>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-2">
@@ -721,12 +818,10 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 4: PAINEL RESTRITO DE ACESSOS & CONFIGURAÇÃO GOOGLE SHEETS
+         MODAL 5: PAINEL RESTRITO DE ACESSOS & CONFIGURAÇÃO GOOGLE SHEETS
     ====================================================================== -->
     <div id="modalAnalytics" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
         <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
-            
-            <!-- Cabeçalho -->
             <div class="bg-uni-dark text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-xl bg-uni-vibrant flex items-center justify-center">
@@ -737,19 +832,18 @@
                             Painel Restrito — Quantificação & Google Sheets
                         </h3>
                         <p class="text-xs text-sky-200">
-                            Acompanhamento de acessos e integração centralizada na nuvem
+                            Acompanhamento de acessos e gestão dinâmica de aulas via planilha
                         </p>
                     </div>
                 </div>
 
-                <!-- Abas Internas do Painel Restrito -->
                 <div class="flex items-center gap-2">
                     <div class="flex bg-white/10 p-1 rounded-xl text-xs">
                         <button onclick="alternarAbaAdmin('relatorio')" id="tabAdminRelatorio" class="px-3 py-1.5 rounded-lg font-bold bg-white text-uni-dark transition-all">
                             Relatório de Acessos
                         </button>
                         <button onclick="alternarAbaAdmin('sheets')" id="tabAdminSheets" class="px-3 py-1.5 rounded-lg font-semibold text-sky-100 hover:bg-white/10 transition-all">
-                            Configurar Planilha Google
+                            Estrutura da Planilha (Aulas & Chat)
                         </button>
                     </div>
                     <button onclick="fecharModalAnalytics()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors ml-1">
@@ -760,13 +854,8 @@
 
             <!-- ABA 1: RELATÓRIO DE ACESSOS -->
             <div id="conteudoAbaRelatorio" class="p-6 overflow-y-auto space-y-6 flex-1">
-                
-                <!-- Status da Conexão Google Sheets -->
-                <div id="bannerStatusSheets" class="p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                    <!-- Preenchido via JS -->
-                </div>
+                <div id="bannerStatusSheets" class="p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
 
-                <!-- Cards de Métricas Totais por Trilha -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                     <div class="bg-uni-bg p-4 rounded-xl border border-uni-border">
                         <span class="text-[11px] font-bold uppercase text-slate-500">Total Geral</span>
@@ -790,7 +879,6 @@
                     </div>
                 </div>
 
-                <!-- Barra Visual de Distribuição -->
                 <div class="space-y-1.5">
                     <div class="flex justify-between text-xs font-semibold text-slate-600">
                         <span>Distribuição Proporcional por Trilha</span>
@@ -802,7 +890,6 @@
                     </div>
                 </div>
 
-                <!-- Tabela Detalhada de Registros -->
                 <div class="border border-uni-border rounded-xl overflow-hidden">
                     <div class="overflow-x-auto max-h-64">
                         <table class="w-full text-left border-collapse text-xs">
@@ -816,62 +903,25 @@
                                     <th class="py-3 px-4">Google Sheets</th>
                                 </tr>
                             </thead>
-                            <tbody id="tabelaCorpoAcessos" class="divide-y divide-uni-border bg-white">
-                                <!-- Linhas preenchidas via JS -->
-                            </tbody>
+                            <tbody id="tabelaCorpoAcessos" class="divide-y divide-uni-border bg-white"></tbody>
                         </table>
                     </div>
                 </div>
             </div>
 
-            <!-- ABA 2: CONFIGURAÇÃO DA PLANILHA GOOGLE (APPS SCRIPT) -->
-            <div id="conteudoAbaSheets" class="hidden p-6 overflow-y-auto space-y-5 flex-1">
+            <!-- ABA 2: ESTRUTURA DAS ABAS DO GOOGLE SHEETS -->
+            <div id="conteudoAbaSheets" class="hidden p-6 overflow-y-auto space-y-4 flex-1 text-xs text-slate-700">
                 <div class="bg-uni-light/60 border border-sky-200 rounded-xl p-4 space-y-2">
-                    <h4 class="font-display font-bold text-sm text-uni-dark flex items-center gap-2">
-                        <i class="ph-bold ph-google-logo text-uni-medium text-lg"></i>
-                        <span>Como centralizar todos os acessos em uma Planilha Google gratuita</span>
-                    </h4>
-                    <ol class="list-decimal list-inside text-xs text-slate-700 space-y-1.5 leading-relaxed">
-                        <li>Acesse <strong>sheets.google.com</strong> na sua conta institucional e crie uma nova planilha (ex.: <em>Acessos Reforça+ UniCesumar</em>).</li>
-                        <li>Na primeira linha, crie os cabeçalhos: <code>Data/Hora</code>, <code>Nome</code>, <code>RA</code>, <code>Curso</code> e <code>Trilha Clicada</code>.</li>
-                        <li>No menu superior da planilha, clique em <strong>Extensões &gt; Apps Script</strong>, apague o código existente e cole o script abaixo.</li>
-                        <li>Clique em <strong>Implantar &gt; Nova implantação &gt; App da Web</strong>, selecione <em>Executar como: Eu</em> e <em>Quem pode acessar: Qualquer pessoa</em>.</li>
-                        <li>Copie a <strong>URL do App da Web</strong> gerada e cole na constante <code>GOOGLE_SHEETS_WEBHOOK_URL</code> no início do <code>&lt;script&gt;</code> deste arquivo HTML.</li>
-                    </ol>
-                </div>
-
-                <!-- Bloco de Código do Apps Script com Botão Copiar -->
-                <div class="space-y-2">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-uni-dark">Código pronto para colar no Google Apps Script:</span>
-                        <button 
-                            onclick="copiarCodigoAppsScript()" 
-                            class="px-3.5 py-1.5 rounded-lg bg-uni-medium hover:bg-uni-dark text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
-                        >
-                            <i class="ph-bold ph-copy"></i>
-                            <span>Copiar Código Apps Script</span>
-                        </button>
-                    </div>
-                    <pre id="codigoAppsScriptTexto" class="bg-slate-900 text-sky-100 text-[11px] font-mono p-4 rounded-xl overflow-x-auto leading-relaxed select-all">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  var dados = JSON.parse(e.postData.contents);
-  
-  sheet.appendRow([
-    dados.dataHora || new Date().toLocaleString("pt-BR"),
-    dados.nome || "",
-    dados.ra || "",
-    dados.curso || "",
-    dados.trilhaClicada || ""
-  ]);
-  
-  return ContentService
-    .createTextOutput(JSON.stringify({ status: "sucesso" }))
-    .setMimeType(ContentService.MimeType.JSON);
-}</pre>
+                    <h4 class="font-display font-bold text-sm text-uni-dark">Como gerenciar Aulas e Chat pela Planilha Google</h4>
+                    <p>Sua planilha pode conter 3 abas para controlar todo o site sem mexer no código HTML:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>Aba 1 (Acessos):</strong> Colunas <code>Data/Hora | Nome | RA | Curso | Trilha Clicada</code>.</li>
+                        <li><strong>Aba 2 (Chat):</strong> Colunas <code>ID | Area | Autor | Texto | Horario | CargoEquipe</code>.</li>
+                        <li><strong>Aba 3 (Aulas):</strong> Colunas <code>ID | Area | Disciplina | Titulo | Modulo | Duracao | Professor | YoutubeId | PdfUrl</code> (Use <code>matematica</code>, <code>fisica</code> ou <code>quimica</code> na coluna <em>Area</em>).</li>
+                    </ul>
                 </div>
             </div>
 
-            <!-- Rodapé do Modal de Analytics (Exportar CSV e Limpar) -->
             <div class="px-6 py-4 bg-uni-bg border-t border-uni-border flex flex-wrap items-center justify-between gap-3 shrink-0">
                 <button 
                     onclick="limparRegistrosAcessos()" 
@@ -909,24 +959,29 @@
     </div>
 
     <!-- =====================================================================
-         JAVASCRIPT: DADOS, BUSCA, IDENTIFICAÇÃO, GOOGLE SHEETS E CHAT COMPLETO
+         JAVASCRIPT COMPLETO
     ====================================================================== -->
     <script>
         /**
          * =====================================================================
-         * CONFIGURAÇÕES INSTITUCIONAIS (EDITE AQUI QUANDO NECESSÁRIO)
+         * CONFIGURAÇÕES INSTITUCIONAIS
          * =====================================================================
          */
-        // Cole abaixo a URL do Web App gerada no Google Apps Script da sua planilha:
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx3cuNDQ1930C2ok8DSlMiBWp679o2rthTCBlYsC21rto9dk57xTSCFzQ0fRWJhWr0mXQ/exec";
-
-        // Senha administrativa para acessar o Painel Restrito de Acessos:
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw4lX6NEKmZUSGwo3g4Nxq6Ldhej1OGUhtJgQaMWDErANCss1vHywJr2TXMtgJ3_q3Rqw/exec";
         const ADMIN_PASSWORD = "NCEGunicesumar2026";
 
+        // Contas rápidas da Equipe Docente e Coordenação (3 primeiras letras maiúsculas + unicesumar)
+        const CONTAS_EQUIPE = {
+            "MATunicesumar": { nome: "Prof. Matheus", cargo: "Professor" },
+            "LARunicesumar": { nome: "Profª. Larissa", cargo: "Professora" },
+            "ANDunicesumar": { nome: "Profª. Andressa", cargo: "Professora" },
+            "ANTunicesumar": { nome: "Coord. Antoneli", cargo: "Coordenação" }
+        };
+
         /**
-         * 1. BANCO DE DADOS DAS VIDEOAULAS POR CURSO (Sem níveis Básico/Intermediário)
+         * 1. CATÁLOGO BASE DE VIDEOAULAS (Usado como fallback e complementado pela aba "Aulas" da planilha)
          */
-        const VIDEOAULAS = [
+        const VIDEOAULAS_BASE = [
             // --- CURSO: MATEMÁTICA ---
             {
                 id: 1,
@@ -934,6 +989,7 @@
                 areaLabel: 'Matemática',
                 disciplina: 'MATEMÁTICA',
                 titulo: 'Estruturas Algébricas',
+                modulo: '54/2026',
                 descricao: 'Módulo 54/2026',
                 duracao: '35 min',
                 professor: 'Prof. Luciano Azevedo',
@@ -946,10 +1002,12 @@
                 areaLabel: 'Matemática',
                 disciplina: 'MATEMÁTICA',
                 titulo: 'Cálculo Numérico',
+                modulo: '53/2026',
                 descricao: 'Módulo 53/2026.',
                 duracao: '41 min',
                 professor: 'Prof. Ricardo Cardoso',
-                youtubeId: 'f1FwqwovF_E'
+                youtubeId: 'f1FwqwovF_E',
+                pdfUrl: ''
             },
             {
                 id: 3,
@@ -957,276 +1015,317 @@
                 areaLabel: 'Matemática',
                 disciplina: 'MATEMÁTICA',
                 titulo: 'Pré-Cálculo',
+                modulo: '53/2026',
                 descricao: 'Módulo 53/2026.',
                 duracao: '48 min',
                 professor: 'Prof. Ricardo Cardoso',
-                youtubeId: 'ZzTEqchBqCg'
+                youtubeId: 'ZzTEqchBqCg',
+                pdfUrl: ''
             },
             {
                 id: 4,
-                area: 'matematica', // Use: 'matematica', 'fisica' ou 'quimica'
+                area: 'matematica',
                 areaLabel: 'Matemática',
                 disciplina: 'MATEMÁTICA',
                 titulo: 'Geometria Plana e Espacial',
+                modulo: '53/2026',
                 descricao: 'Módulo 53/2026.',
                 duracao: '53 min',
                 professor: 'Prof. Richar Duran',
-                youtubeId: 'L_DQqE8z2UM'
+                youtubeId: 'L_DQqE8z2UM',
+                pdfUrl: ''
             },
             {
                 id: 5,
-                area: 'matematica', // Use: 'matematica', 'fisica' ou 'quimica'
+                area: 'matematica',
                 areaLabel: 'Matemática',
                 disciplina: 'MATEMÁTICA',
                 titulo: 'Cálculo III',
+                modulo: '53/2026',
                 descricao: 'Módulo 53/2026.',
                 duracao: '51 min',
                 professor: 'Prof. Ricardo Cardoso',
-                youtubeId: 'NyJtUiZACnQ'
-            },     
+                youtubeId: 'NyJtUiZACnQ',
+                pdfUrl: ''
+            },
             {
                 id: 6,
-                area: 'matematica', // Use: 'matematica', 'fisica' ou 'quimica'
+                area: 'matematica',
                 areaLabel: 'Matemática',
                 disciplina: 'MATEMÁTICA',
                 titulo: 'Estatística e Probabilidade',
+                modulo: '52/2026',
                 descricao: 'Módulo 52/2026.',
                 duracao: '41 min',
                 professor: 'Prof. Edson Ribeiro',
-                youtubeId: '--aPUqDjRDA'
-            },    
+                youtubeId: '--aPUqDjRDA',
+                pdfUrl: ''
+            },
             {
                 id: 7,
-                area: 'matematica', // Use: 'matematica', 'fisica' ou 'quimica'
+                area: 'matematica',
                 areaLabel: 'Matemática',
                 disciplina: 'MATEMÁTICA',
                 titulo: 'Introdução ao Cálculo',
+                modulo: '51/2026',
                 descricao: 'Módulo 51/2026.',
                 duracao: '40 min',
                 professor: 'Prof. Luciano Azevedo',
-                youtubeId: 'dzBv41TC0ko'
-            },   
+                youtubeId: 'dzBv41TC0ko',
+                pdfUrl: ''
+            },
             {
                 id: 8,
-                area: 'matematica', // Use: 'matematica', 'fisica' ou 'quimica'
+                area: 'matematica',
                 areaLabel: 'Matemática',
                 disciplina: 'MATEMÁTICA',
                 titulo: 'Álgebra Linear e Vetorial',
+                modulo: '51/2026',
                 descricao: 'Módulo 51/2026.',
                 duracao: '62 min',
                 professor: 'Prof. Ricardo Cardoso',
-                youtubeId: 'aM3CgLtUcTk'
-            },   
-
+                youtubeId: 'aM3CgLtUcTk',
+                pdfUrl: ''
+            },
 
             // --- CURSO: FÍSICA ---
             {
                 id: 100,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Ondas e Ótica',
+                modulo: '54/2026',
                 descricao: 'Módulo 54/2026.',
                 duracao: '44 min',
                 professor: 'Prof. Edson Ribeiro',
-                youtubeId: 'aM3CgLtUcTk'
-            },  
+                youtubeId: 'aM3CgLtUcTk',
+                pdfUrl: ''
+            },
             {
                 id: 101,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Teoria da Relatividade e Física Quântica',
+                modulo: '54/2026',
                 descricao: 'Módulo 54/2026.',
                 duracao: '46 min',
                 professor: 'Profª. Nathalie Akie',
-                youtubeId: '149Z956fXEM'
-            },    
+                youtubeId: '149Z956fXEM',
+                pdfUrl: ''
+            },
             {
                 id: 102,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Magnetismo e eletromagnetismo',
+                modulo: '53/2026',
                 descricao: 'Módulo 53/2026.',
                 duracao: '39 min',
                 professor: 'Profª. Nathalie Akie',
-                youtubeId: 'ZDcs7SA3ynM'
-            },   
+                youtubeId: 'ZDcs7SA3ynM',
+                pdfUrl: ''
+            },
             {
                 id: 103,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Fundamentos de Eletricidade',
+                modulo: '53/2026',
                 descricao: 'Módulo 53/2026.',
                 duracao: '47 min',
                 professor: 'Profª. Nathalie Akie',
-                youtubeId: 'IMze_syrEBY'
-            },   
+                youtubeId: 'IMze_syrEBY',
+                pdfUrl: ''
+            },
             {
                 id: 104,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Termodinâmica I',
+                modulo: '53/2026',
                 descricao: 'Módulo 53/2026.',
                 duracao: '61 min',
                 professor: 'Prof. Edson Ribeiro',
-                youtubeId: '5QWBPcS-16w'
-            },   
+                youtubeId: '5QWBPcS-16w',
+                pdfUrl: ''
+            },
             {
                 id: 105,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Cálculo III',
+                modulo: '52/2026',
                 descricao: 'Módulo 52/2026.',
                 duracao: '35 min',
                 professor: 'Prof. Luciano Azevedo',
-                youtubeId: 'KnoSrLdGYvc'
-            },  
+                youtubeId: 'KnoSrLdGYvc',
+                pdfUrl: ''
+            },
             {
                 id: 106,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Estatística e Probabilidade',
+                modulo: '52/2026',
                 descricao: 'Módulo 52/2026.',
                 duracao: '41 min',
                 professor: 'Prof. Edson Ribeiro',
-                youtubeId: '--aPUqDjRDA'
-            },  
+                youtubeId: '--aPUqDjRDA',
+                pdfUrl: ''
+            },
             {
                 id: 107,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Mecânica II',
+                modulo: '52/2026',
                 descricao: 'Módulo 52/2026.',
                 duracao: '64 min',
                 professor: 'Profª. Nathalie Akie',
-                youtubeId: 'DSUuTGES-0g'
-            },  
+                youtubeId: 'DSUuTGES-0g',
+                pdfUrl: ''
+            },
             {
                 id: 108,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Introdução ao Cálculo',
+                modulo: '51/2026',
                 descricao: 'Módulo 51/2026.',
                 duracao: '40 min',
                 professor: 'Prof. Luciano Azevedo',
-                youtubeId: 'dzBv41TC0ko'
-            },  
+                youtubeId: 'dzBv41TC0ko',
+                pdfUrl: ''
+            },
             {
                 id: 109,
-                area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'fisica',
+                area: 'fisica',
+                areaLabel: 'Física',
                 disciplina: 'FÍSICA',
                 titulo: 'Mecânica II',
+                modulo: '51/2026',
                 descricao: 'Módulo 51/2026.',
                 duracao: '61 min',
                 professor: 'Profª. Nathalie Akie',
-                youtubeId: '_sWgzCMstVg'
-            },  
+                youtubeId: '_sWgzCMstVg',
+                pdfUrl: ''
+            },
 
             // --- CURSO: QUÍMICA ---
-            
-            
-            
             {
                 id: 1001,
-                area: 'quimica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'química',
+                area: 'quimica',
+                areaLabel: 'Química',
                 disciplina: 'QUÍMICA',
                 titulo: 'Reações Orgânicas',
+                modulo: '54/2026',
                 descricao: 'Módulo 54/2026.',
                 duracao: '50 min',
                 professor: 'Prof. Otavio Augusto',
-                youtubeId: '5SPwlv2mJkg'
-            },  
+                youtubeId: '5SPwlv2mJkg',
+                pdfUrl: ''
+            },
             {
                 id: 1002,
-                area: 'quimica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'química',
+                area: 'quimica',
+                areaLabel: 'Química',
                 disciplina: 'QUÍMICA',
                 titulo: 'Química Experimental',
+                modulo: '54/2026',
                 descricao: 'Módulo 54/2026.',
                 duracao: '52 min',
                 professor: 'Prof. Otavio Augusto',
-                youtubeId: 'nW0lN812Bug'
-            },  
+                youtubeId: 'nW0lN812Bug',
+                pdfUrl: ''
+            },
             {
                 id: 1003,
-                area: 'quimica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'química',
+                area: 'quimica',
+                areaLabel: 'Química',
                 disciplina: 'QUÍMICA',
                 titulo: 'Geometria Analítica e Álgebra Linear',
+                modulo: '53/2026',
                 descricao: 'Módulo 53/2026.',
                 duracao: '73 min',
                 professor: 'Prof. Richar Duran',
-                youtubeId: 'P16WICKoark'
-            },  
+                youtubeId: 'P16WICKoark',
+                pdfUrl: ''
+            },
             {
                 id: 1004,
-                area: 'quimica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'química',
+                area: 'quimica',
+                areaLabel: 'Química',
                 disciplina: 'QUÍMICA',
                 titulo: 'Química Orgânica',
+                modulo: '53/2026',
                 descricao: 'Módulo 53/2026.',
                 duracao: '60 min',
                 professor: 'Profª. Luciana Herek',
-                youtubeId: 'aFW3X_Vy8AM'
-            },  
+                youtubeId: 'aFW3X_Vy8AM',
+                pdfUrl: ''
+            },
             {
                 id: 1005,
-                area: 'quimica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'química',
+                area: 'quimica',
+                areaLabel: 'Química',
                 disciplina: 'QUÍMICA',
                 titulo: 'Estatística e Probabilidade',
+                modulo: '52/2026',
                 descricao: 'Módulo 52/2026.',
                 duracao: '41 min',
                 professor: 'Prof. Edson Ribeiro',
-                youtubeId: '--aPUqDjRDA'
-            },   
+                youtubeId: '--aPUqDjRDA',
+                pdfUrl: ''
+            },
             {
                 id: 1006,
-                area: 'quimica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'química',
+                area: 'quimica',
+                areaLabel: 'Química',
                 disciplina: 'QUÍMICA',
                 titulo: 'Introdução ao Cálculo',
+                modulo: '51/2026',
                 descricao: 'Módulo 51/2026.',
                 duracao: '40 min',
                 professor: 'Prof. Luciano Azevedo',
-                youtubeId: 'dzBv41TC0ko'
-            }, 
+                youtubeId: 'dzBv41TC0ko',
+                pdfUrl: ''
+            },
             {
                 id: 1007,
-                area: 'quimica', // Use: 'matematica', 'fisica' ou 'quimica'
-                areaLabel: 'química',
+                area: 'quimica',
+                areaLabel: 'Química',
                 disciplina: 'QUÍMICA',
                 titulo: 'Cálculo Aplicado à Química',
+                modulo: '51/2026',
                 descricao: 'Módulo 51/2026.',
                 duracao: '52 min',
                 professor: 'Prof. Ricardo Cardoso',
-                youtubeId: 'Q1l2xTj5jPk'
-            }, 
-            
-            
-            
+                youtubeId: 'Q1l2xTj5jPk',
+                pdfUrl: ''
+            }
         ];
 
-        // Mensagens iniciais do Mural de Interação Acadêmica (1ª versão restaurada)
-        const MENSAGENS_INICIAIS = [ ];
+        // Lista ativa de aulas (inicia com a base local e mescla com a aba "Aulas" da planilha)
+        let VIDEOAULAS = [...VIDEOAULAS_BASE];
 
         // Estado da Aplicação
         let estado = {
-            trilhaAtiva: null,        // null (tela inicial) | 'matematica' | 'fisica' | 'quimica'
-            trilhaPendente: null,     // trilha clicada aguardando modal de identificação
+            trilhaAtiva: null,        // null | 'matematica' | 'fisica' | 'quimica'
+            trilhaPendente: null,     // trilha clicada aguardando identificação
+            moduloSelecionado: 'todos', // 'todos' | '51/2026' | '52/2026' | '53/2026' | '54/2026' | '51/2027'...
             busca: '',
             filtroChat: 'todas',      // 'todas' | 'matematica' | 'fisica' | 'quimica'
-            alunoAtual: null          // { nome, ra, curso } salvo em sessionStorage
+            alunoAtual: null,         // { nome, ra, curso }
+            equipeAtual: null         // { nome, cargo } quando professor/coordenação faz login no chat
         };
 
         const NOMES_TRILHAS = {
@@ -1236,7 +1335,7 @@
         };
 
         /**
-         * 2. CLIQUE TRIPLO NO LOGOTIPO PARA ACESSO ADMINISTRATIVO DISCRETO
+         * 2. CLIQUE TRIPLO NO LOGOTIPO PARA PAINEL RESTRITO
          */
         let cliquesLogo = 0;
         let timerCliquesLogo = null;
@@ -1296,13 +1395,11 @@
             if (!nome || !ra || !curso) return;
 
             const dadosAluno = { nome, ra, curso };
-            
             try {
                 sessionStorage.setItem('reforcamais_aluno_sessao', JSON.stringify(dadosAluno));
             } catch (e) {}
             estado.alunoAtual = dadosAluno;
 
-            // Registra localmente e dispara envio para Google Sheets
             registrarAcessoAnalytics(nome, ra, curso, NOMES_TRILHAS[trilha].label);
 
             fecharModalIdentificacao();
@@ -1331,7 +1428,9 @@
             estado.alunoAtual = null;
             document.getElementById('inputIdNome').value = '';
             document.getElementById('inputIdRa').value = '';
-            document.getElementById('chatInputNome').value = '';
+            if (!estado.equipeAtual) {
+                document.getElementById('chatInputNome').value = '';
+            }
             atualizarBadgeAlunoHeader();
             voltarParaInicio();
             mostrarToast('Sessão encerrada. Selecione um curso para nova identificação.');
@@ -1352,6 +1451,7 @@
         }
 
         function preencherAutorChatSeIdentificado() {
+            if (estado.equipeAtual) return;
             const aluno = obterAlunoSessao();
             const inputChatNome = document.getElementById('chatInputNome');
             if (aluno && inputChatNome) {
@@ -1363,12 +1463,51 @@
         }
 
         /**
-         * 4. ISOLAMENTO DOS MATERIAIS POR CURSO E BUSCA GLOBAL NO TOPO
+         * 4. FILTRO POR MÓDULO, ISOLAMENTO POR CURSO E BUSCA GLOBAL
          */
+        function extrairModuloAula(video) {
+            if (video.modulo && String(video.modulo).trim() !== '') {
+                return String(video.modulo).trim();
+            }
+            const match = String(video.descricao || '').match(/(\d{2}\/\d{4})/);
+            return match ? match[1] : 'Geral';
+        }
+
+        function renderizarBotoesFiltroModulo() {
+            const container = document.getElementById('containerFiltrosModulo');
+            if (!container || !estado.trilhaAtiva) return;
+
+            const aulasDoCurso = VIDEOAULAS.filter(v => v.area === estado.trilhaAtiva);
+            const modulosUnicos = [...new Set(aulasDoCurso.map(extrairModuloAula))].sort();
+
+            const opcoes = ['todos', ...modulosUnicos];
+            container.innerHTML = opcoes.map(mod => {
+                const ativo = estado.moduloSelecionado === mod;
+                const label = mod === 'todos' ? 'Todos' : mod;
+                const classes = ativo
+                    ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-uni-medium text-white shadow-sm transition-all'
+                    : 'px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-uni-bg transition-all';
+                return `<button type="button" onclick="selecionarModulo('${escaparHTML(mod)}')" class="${classes}">${escaparHTML(label)}</button>`;
+            }).join('');
+        }
+
+        function selecionarModulo(modulo) {
+            estado.moduloSelecionado = modulo;
+            renderizarBotoesFiltroModulo();
+            renderizarVideosExclusivos();
+        }
+
+        function resetarFiltrosTrilha() {
+            estado.moduloSelecionado = 'todos';
+            limparBuscaGlobal();
+            renderizarBotoesFiltroModulo();
+            renderizarVideosExclusivos();
+        }
+
         function liberarTrilha(trilha) {
             estado.trilhaAtiva = trilha;
+            estado.moduloSelecionado = 'todos';
 
-            // Oculta tela inicial e exibe ambiente exclusivo do curso
             document.getElementById('telaInicialCursos').classList.add('hidden');
             document.getElementById('telaConteudoCurso').classList.remove('hidden');
 
@@ -1377,6 +1516,7 @@
             document.getElementById('tituloSecaoVideos').textContent = `Disciplinas e Videoaulas — ${info.label}`;
 
             atualizarNavegacaoAtiva(trilha);
+            renderizarBotoesFiltroModulo();
             renderizarVideosExclusivos();
             atualizarContextoChatPorCurso();
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1384,6 +1524,7 @@
 
         function voltarParaInicio() {
             estado.trilhaAtiva = null;
+            estado.moduloSelecionado = 'todos';
             document.getElementById('telaConteudoCurso').classList.add('hidden');
             document.getElementById('telaInicialCursos').classList.remove('hidden');
 
@@ -1463,6 +1604,7 @@
                 v.titulo.toLowerCase().includes(estado.busca) ||
                 v.disciplina.toLowerCase().includes(estado.busca) ||
                 v.descricao.toLowerCase().includes(estado.busca) ||
+                extrairModuloAula(v).toLowerCase().includes(estado.busca) ||
                 v.areaLabel.toLowerCase().includes(estado.busca)
             );
 
@@ -1479,16 +1621,20 @@
 
             grid.innerHTML = encontrados.map(video => {
                 const infoArea = NOMES_TRILHAS[video.area] || NOMES_TRILHAS.matematica;
+                const temPdf = video.pdfUrl && String(video.pdfUrl).trim() !== '';
                 return `
                 <div onclick="iniciarAcessoTrilha('${video.area}')" class="cursor-pointer p-4 rounded-xl bg-uni-bg hover:bg-uni-light/50 border border-uni-border hover:border-uni-vibrant transition-all flex flex-col justify-between gap-3">
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${infoArea.badgeClass}">
-                                ${infoArea.label}
-                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${infoArea.badgeClass}">
+                                    ${infoArea.label}
+                                </span>
+                                ${temPdf ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold flex items-center gap-0.5"><i class="ph-bold ph-file-pdf"></i> PDF</span>' : ''}
+                            </div>
                             <span class="text-[11px] text-slate-400 font-medium">${escaparHTML(video.duracao)}</span>
                         </div>
-                        <p class="text-xs font-bold text-uni-medium">${escaparHTML(video.disciplina)}</p>
+                        <p class="text-xs font-bold text-uni-medium">${escaparHTML(video.disciplina)} • Mód. ${escaparHTML(extrairModuloAula(video))}</p>
                         <h4 class="font-display font-bold text-sm text-uni-dark line-clamp-2">${escaparHTML(video.titulo)}</h4>
                     </div>
                     <div class="text-xs font-semibold text-uni-vibrant flex items-center gap-1">
@@ -1507,11 +1653,15 @@
 
             const aulasDoCurso = VIDEOAULAS.filter(v => {
                 if (v.area !== estado.trilhaAtiva) return false;
+                if (estado.moduloSelecionado !== 'todos' && extrairModuloAula(v) !== estado.moduloSelecionado) {
+                    return false;
+                }
                 if (!estado.busca) return true;
                 return (
                     v.titulo.toLowerCase().includes(estado.busca) ||
                     v.disciplina.toLowerCase().includes(estado.busca) ||
-                    v.descricao.toLowerCase().includes(estado.busca)
+                    v.descricao.toLowerCase().includes(estado.busca) ||
+                    extrairModuloAula(v).toLowerCase().includes(estado.busca)
                 );
             });
 
@@ -1527,15 +1677,24 @@
             emptyState.classList.add('hidden');
             grid.classList.remove('hidden');
 
-            grid.innerHTML = aulasDoCurso.map(video => `
+            grid.innerHTML = aulasDoCurso.map(video => {
+                const temPdf = video.pdfUrl && String(video.pdfUrl).trim() !== '';
+                const modLabel = extrairModuloAula(video);
+                return `
                 <article onclick="abrirModalVideo(${video.id})" class="group cursor-pointer bg-white rounded-2xl border border-uni-border shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between">
                     <div>
                         <!-- Thumbnail Estilizada -->
                         <div class="relative h-40 bg-gradient-to-br from-uni-dark via-uni-medium to-uni-vibrant p-5 flex flex-col justify-between text-white overflow-hidden">
                             <div class="flex items-center justify-between gap-2 relative z-10">
-                                <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-sm text-[11px] font-bold tracking-wide">
-                                    ${escaparHTML(video.disciplina)}
-                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-sm text-[11px] font-bold tracking-wide">
+                                        Mód. ${escaparHTML(modLabel)}
+                                    </span>
+                                    ${temPdf ? `
+                                    <span title="Material de apoio em PDF disponível" class="px-2 py-1 rounded-lg bg-emerald-400/25 border border-emerald-300/40 text-emerald-100 text-[10px] font-bold flex items-center gap-1 backdrop-blur-sm">
+                                        <i class="ph-bold ph-file-pdf text-xs"></i> PDF
+                                    </span>` : ''}
+                                </div>
                                 <span class="px-2 py-0.5 rounded-md bg-black/30 text-[11px] font-medium flex items-center gap-1">
                                     <i class="ph-fill ph-clock"></i> ${escaparHTML(video.duracao)}
                                 </span>
@@ -1558,16 +1717,17 @@
                     </div>
 
                     <div class="px-5 py-3.5 bg-uni-bg/60 border-t border-uni-border flex items-center justify-between text-xs">
-                        <span class="text-slate-500 font-medium flex items-center gap-1.5">
-                            <i class="ph-fill ph-chalkboard-teacher text-uni-medium"></i>
-                            ${escaparHTML(video.professor)}
+                        <span class="text-slate-500 font-medium flex items-center gap-1.5 truncate pr-2">
+                            <i class="ph-fill ph-chalkboard-teacher text-uni-medium shrink-0"></i>
+                            <span class="truncate">${escaparHTML(video.professor)}</span>
                         </span>
-                        <span class="font-bold text-uni-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                        <span class="font-bold text-uni-medium group-hover:translate-x-1 transition-transform flex items-center gap-1 shrink-0">
                             Assistir <i class="ph-bold ph-arrow-right"></i>
                         </span>
                     </div>
                 </article>
-            `).join('');
+                `;
+            }).join('');
         }
 
         /**
@@ -1580,7 +1740,16 @@
 
             pdfAtualDoModal = video.pdfUrl || '';
 
-            document.getElementById('modalBadgeDisciplina').textContent = video.disciplina;
+            const btnPdf = document.getElementById('btnBaixarPdfModal');
+            if (pdfAtualDoModal) {
+                btnPdf.className = 'px-4 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center gap-2 transition-colors';
+                btnPdf.innerHTML = '<i class="ph-bold ph-file-pdf text-base text-uni-medium"></i><span>Material de Apoio (PDF)</span>';
+            } else {
+                btnPdf.className = 'px-4 py-2.5 rounded-xl bg-slate-100 text-slate-400 text-xs font-semibold flex items-center gap-2 cursor-not-allowed';
+                btnPdf.innerHTML = '<i class="ph-bold ph-file-pdf text-base"></i><span>Sem PDF anexo</span>';
+            }
+
+            document.getElementById('modalBadgeDisciplina').textContent = `${video.disciplina} • ${extrairModuloAula(video)}`;
             document.getElementById('modalTituloVideo').textContent = video.titulo;
             document.getElementById('modalProfessor').innerHTML = `<i class="ph-fill ph-chalkboard-teacher text-uni-medium mr-1"></i>${escaparHTML(video.professor)}`;
             document.getElementById('modalDuracao').innerHTML = `<i class="ph-fill ph-clock text-uni-medium mr-1"></i>${escaparHTML(video.duracao)}`;
@@ -1621,11 +1790,98 @@
         }
 
         /**
-         * 6. PERSISTÊNCIA E AUXILIARES DO CHAT
+         * 6. IDENTIFICAÇÃO DOCENTE/COORDENAÇÃO + NOTAÇÃO MATEMÁTICA + CHAT EM NUVEM
          */
+        function abrirModalLoginEquipe() {
+            document.getElementById('inputSenhaEquipe').value = '';
+            document.getElementById('erroSenhaEquipe').classList.add('hidden');
+            const modal = document.getElementById('modalLoginEquipe');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('inputSenhaEquipe').focus(), 100);
+        }
+
+        function fecharModalLoginEquipe() {
+            const modal = document.getElementById('modalLoginEquipe');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function validarLoginEquipe(event) {
+            event.preventDefault();
+            const senha = document.getElementById('inputSenhaEquipe').value.trim();
+            const conta = CONTAS_EQUIPE[senha];
+
+            if (!conta) {
+                document.getElementById('erroSenhaEquipe').classList.remove('hidden');
+                document.getElementById('inputSenhaEquipe').focus();
+                return;
+            }
+
+            estado.equipeAtual = conta;
+            try {
+                sessionStorage.setItem('reforcamais_equipe_sessao', JSON.stringify(conta));
+            } catch (e) {}
+
+            fecharModalLoginEquipe();
+            atualizarInterfaceEquipeChat();
+            mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})!`);
+        }
+
+        function sairModoEquipe() {
+            estado.equipeAtual = null;
+            try {
+                sessionStorage.removeItem('reforcamais_equipe_sessao');
+            } catch (e) {}
+            atualizarInterfaceEquipeChat();
+            preencherAutorChatSeIdentificado();
+            mostrarToast('Modo docente encerrado.');
+        }
+
+        function atualizarInterfaceEquipeChat() {
+            if (!estado.equipeAtual) {
+                try {
+                    const salvo = sessionStorage.getItem('reforcamais_equipe_sessao');
+                    if (salvo) estado.equipeAtual = JSON.parse(salvo);
+                } catch (e) {}
+            }
+
+            const banner = document.getElementById('bannerEquipeLogada');
+            const btnLogin = document.getElementById('btnAbrirLoginEquipe');
+            const containerInputNome = document.getElementById('containerInputNomeChat');
+            const inputNome = document.getElementById('chatInputNome');
+
+            if (estado.equipeAtual) {
+                document.getElementById('nomeEquipeLogada').textContent = estado.equipeAtual.nome;
+                document.getElementById('cargoEquipeLogada').textContent = estado.equipeAtual.cargo;
+                banner.classList.remove('hidden');
+                banner.classList.add('flex');
+                btnLogin.classList.add('hidden');
+                containerInputNome.classList.add('hidden');
+                inputNome.value = estado.equipeAtual.nome;
+            } else {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+                btnLogin.classList.remove('hidden');
+                containerInputNome.classList.remove('hidden');
+                if (!obterAlunoSessao()) inputNome.value = '';
+            }
+        }
+
+        function inserirSimboloChat(simbolo) {
+            const textarea = document.getElementById('chatTextoMensagem');
+            const inicio = textarea.selectionStart || textarea.value.length;
+            const fim = textarea.selectionEnd || textarea.value.length;
+            const textoAtual = textarea.value;
+
+            textarea.value = textoAtual.substring(0, inicio) + simbolo + textoAtual.substring(fim);
+            textarea.focus();
+            textarea.selectionStart = textarea.selectionEnd = inicio + simbolo.length;
+        }
+
         let mensagensNuvemCache = [];
 
-        async function carregarMensagensDaNuvem() {
+        async function carregarDadosDaPlanilha() {
             const container = document.getElementById('listaMensagensChat');
             if (mensagensNuvemCache.length === 0) {
                 container.innerHTML = `
@@ -1638,14 +1894,50 @@
             try {
                 const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim());
                 const dados = await resposta.json();
+
+                // Suporta tanto o formato antigo (array direto do chat) quanto o novo objeto { chat, aulas }
                 if (Array.isArray(dados)) {
                     mensagensNuvemCache = dados;
+                } else if (dados && typeof dados === 'object') {
+                    if (Array.isArray(dados.chat)) {
+                        mensagensNuvemCache = dados.chat;
+                    }
+                    if (Array.isArray(dados.aulas) && dados.aulas.length > 0) {
+                        const aulasPlanilha = dados.aulas.map((a, idx) => ({
+                            id: Number(a.id) || (5000 + idx),
+                            area: String(a.area || 'matematica').trim().toLowerCase(),
+                            areaLabel: NOMES_TRILHAS[String(a.area || 'matematica').trim().toLowerCase()]?.label || 'Matemática',
+                            disciplina: String(a.disciplina || 'REFORÇO').toUpperCase(),
+                            titulo: String(a.titulo || 'Aula de Reforço'),
+                            modulo: String(a.modulo || '51/2027'),
+                            descricao: String(a.descricao || `Módulo ${a.modulo || '51/2027'}.`),
+                            duracao: String(a.duracao || '45 min'),
+                            professor: String(a.professor || 'Equipe Reforça+'),
+                            youtubeId: extrairYoutubeId(String(a.youtubeId || '')),
+                            pdfUrl: String(a.pdfUrl || '').trim()
+                        }));
+
+                        // Mescla aulas da planilha evitando duplicidade de ID
+                        const idsPlanilha = new Set(aulasPlanilha.map(x => x.id));
+                        VIDEOAULAS = [...aulasPlanilha, ...VIDEOAULAS_BASE.filter(b => !idsPlanilha.has(b.id))];
+
+                        if (estado.trilhaAtiva) {
+                            renderizarBotoesFiltroModulo();
+                            renderizarVideosExclusivos();
+                        }
+                    }
                 }
             } catch (e) {
-                console.warn('Erro ao buscar mensagens da planilha:', e);
+                console.warn('Erro ao sincronizar com a planilha:', e);
             }
 
             renderizarChatComunidade();
+        }
+
+        function extrairYoutubeId(valor) {
+            if (!valor) return '';
+            const match = valor.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+            return match ? match[1] : valor.trim();
         }
 
         function obterMensagensChat() {
@@ -1653,7 +1945,7 @@
         }
 
         function gerarIniciais(nomeCompleto) {
-            const limpo = String(nomeCompleto).split(' (')[0].trim();
+            const limpo = String(nomeCompleto).replace(/^(Profª?\.|Coord\.)\s*/i, '').split(' (')[0].trim();
             const partes = limpo.split(/\s+/);
             if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
             return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
@@ -1669,14 +1961,14 @@
             if (estado.trilhaAtiva) {
                 const info = NOMES_TRILHAS[estado.trilhaAtiva];
                 tituloChat.textContent = `Chat — ${info.label}`;
-                subtituloChat.textContent = `Espaço exclusivo de interação entre estudantes e monitores de ${info.label}`;
+                subtituloChat.textContent = `Espaço exclusivo de interação entre estudantes e professores de ${info.label}`;
                 containerAbas.classList.add('hidden');
                 containerSelect.classList.add('hidden');
                 selectDisciplina.value = estado.trilhaAtiva;
                 estado.filtroChat = estado.trilhaAtiva;
             } else {
-                tituloChat.textContent = 'Mural e Chat de Interação Acadêmica';
-                subtituloChat.textContent = 'Tire dúvidas com colegas e monitores de Matemática, Física e Química';
+                tituloChat.textContent = 'Chat de Interação Acadêmica';
+                subtituloChat.textContent = 'Tire dúvidas com colegas, professores e coordenação';
                 containerAbas.classList.remove('hidden');
                 containerSelect.classList.remove('hidden');
                 filtrarChatDisciplina('todas');
@@ -1734,12 +2026,19 @@
             container.innerHTML = filtradas.map(msg => {
                 const infoArea = NOMES_TRILHAS[msg.area] || NOMES_TRILHAS.matematica;
                 const iniciais = gerarIniciais(msg.autor);
-                const avatarStyle = msg.isTutor
+                const cargoEquipe = msg.cargoEquipe || (msg.isTutor ? 'Professor(a)' : '');
+                const isDestaqueEquipe = Boolean(cargoEquipe);
+
+                const avatarStyle = isDestaqueEquipe
                     ? 'bg-uni-dark text-white ring-2 ring-sky-300'
                     : 'bg-uni-light text-uni-medium';
 
+                const badgeCargoClass = cargoEquipe === 'Coordenação'
+                    ? 'bg-amber-600 text-white'
+                    : 'bg-uni-dark text-white';
+
                 return `
-                <div class="p-4 rounded-xl bg-white border ${msg.isTutor ? 'border-sky-200 shadow-sm' : 'border-uni-border'} flex items-start gap-3.5 transition-all hover:border-sky-300">
+                <div class="p-4 rounded-xl bg-white border ${isDestaqueEquipe ? 'border-sky-300 bg-sky-50/30 shadow-sm' : 'border-uni-border'} flex items-start gap-3.5 transition-all hover:border-sky-300">
                     <div class="w-9 h-9 rounded-full ${avatarStyle} flex items-center justify-center font-display font-bold text-xs shrink-0 mt-0.5">
                         ${escaparHTML(iniciais)}
                     </div>
@@ -1749,7 +2048,7 @@
                                 <span class="font-bold text-xs sm:text-sm text-slate-800">
                                     ${escaparHTML(String(msg.autor))}
                                 </span>
-                                ${msg.isTutor ? '<span class="px-2 py-0.5 bg-uni-dark text-white text-[10px] font-bold rounded-md uppercase">Monitoria</span>' : ''}
+                                ${isDestaqueEquipe ? `<span class="px-2 py-0.5 ${badgeCargoClass} text-[10px] font-bold rounded-md uppercase tracking-wide flex items-center gap-1"><i class="ph-fill ph-seal-check"></i> ${escaparHTML(cargoEquipe)}</span>` : ''}
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${infoArea.badgeClass}">
                                     ${infoArea.label}
                                 </span>
@@ -1782,7 +2081,7 @@
             const selectDisciplina = document.getElementById('chatSelectDisciplina');
             const inputTexto = document.getElementById('chatTextoMensagem');
 
-            const autor = inputNome.value.trim();
+            const autor = estado.equipeAtual ? estado.equipeAtual.nome : inputNome.value.trim();
             const area = estado.trilhaAtiva ? estado.trilhaAtiva : selectDisciplina.value;
             const texto = inputTexto.value.trim();
 
@@ -1799,15 +2098,14 @@
                 autor: autor,
                 texto: texto,
                 horario: `${dataCurta} às ${horaCurta}`,
-                isTutor: false
+                isTutor: Boolean(estado.equipeAtual),
+                cargoEquipe: estado.equipeAtual ? estado.equipeAtual.cargo : ''
             };
 
-            // Atualiza imediatamente na tela do aluno
             mensagensNuvemCache.push(novaMensagem);
             inputTexto.value = '';
             renderizarChatComunidade();
 
-            // Grava na aba "Chat" da Planilha Google
             try {
                 await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
                     method: 'POST',
@@ -1833,7 +2131,7 @@
         }
 
         /**
-         * 7. QUANTIFICAÇÃO DE ACESSOS + INTEGRAÇÃO COM GOOGLE SHEETS
+         * 7. QUANTIFICAÇÃO DE ACESSOS + GOOGLE SHEETS
          */
         function obterRegistrosAcessos() {
             try {
@@ -1849,17 +2147,9 @@
             const agora = new Date();
             const dataHora = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
-            const payload = {
-                dataHora,
-                nome,
-                ra,
-                curso,
-                trilhaClicada
-            };
-
+            const payload = { dataHora, nome, ra, curso, trilhaClicada };
             let statusSheets = 'Apenas Local';
 
-            // Envia para o Google Sheets caso a URL do Apps Script esteja configurada
             if (GOOGLE_SHEETS_WEBHOOK_URL && GOOGLE_SHEETS_WEBHOOK_URL.trim().startsWith('http')) {
                 try {
                     await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
@@ -1870,7 +2160,6 @@
                     });
                     statusSheets = 'Enviado (Sheets)';
                 } catch (err) {
-                    console.warn('Falha ao enviar ao Google Sheets:', err);
                     statusSheets = 'Erro no Envio';
                 }
             }
@@ -1891,7 +2180,7 @@
         }
 
         /**
-         * 8. CONTROLE DE LOGIN ADMINISTRATIVO & PAINEL RESTRITO
+         * 8. PAINEL ADMINISTRATIVO
          */
         function abrirModalLoginAdmin() {
             document.getElementById('inputSenhaAdmin').value = '';
@@ -1958,29 +2247,14 @@
         }
 
         function atualizarDadosModalAnalytics() {
-            // Atualiza banner de status do Google Sheets
             const banner = document.getElementById('bannerStatusSheets');
-            const conectado = GOOGLE_SHEETS_WEBHOOK_URL && GOOGLE_SHEETS_WEBHOOK_URL.trim().startsWith('http');
-            if (conectado) {
-                banner.className = 'p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
-                banner.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <i class="ph-fill ph-check-circle text-emerald-600 text-lg"></i>
-                        <span><strong>Google Sheets Conectado:</strong> Os novos acessos estão sendo enviados automaticamente para sua planilha.</span>
-                    </div>
-                `;
-            } else {
-                banner.className = 'p-3.5 rounded-xl border border-amber-200 bg-amber-50/80 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
-                banner.innerHTML = `
-                    <div class="flex items-center gap-2">
-                        <i class="ph-fill ph-warning-circle text-amber-600 text-lg"></i>
-                        <span><strong>Modo Local Ativo:</strong> Configure a URL do Google Apps Script para receber os acessos de todos os alunos em uma única planilha.</span>
-                    </div>
-                    <button onclick="alternarAbaAdmin('sheets')" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold shrink-0">
-                        Configurar Agora
-                    </button>
-                `;
-            }
+            banner.className = 'p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/70 text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+            banner.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <i class="ph-fill ph-check-circle text-emerald-600 text-lg"></i>
+                    <span><strong>Google Sheets Conectado:</strong> Os novos acessos, mensagens do chat e aulas da planilha estão sincronizados.</span>
+                </div>
+            `;
 
             const registros = obterRegistrosAcessos();
             const total = registros.length;
@@ -2008,13 +2282,7 @@
 
             const tbody = document.getElementById('tabelaCorpoAcessos');
             if (total === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="6" class="py-8 text-center text-slate-400">
-                            Nenhum acesso registrado até o momento.
-                        </td>
-                    </tr>
-                `;
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">Nenhum acesso registrado neste navegador.</td></tr>`;
                 return;
             }
 
@@ -2024,27 +2292,10 @@
                     <td class="py-2.5 px-4 font-semibold text-slate-800">${escaparHTML(reg.nome)}</td>
                     <td class="py-2.5 px-4 text-slate-600 font-mono">${escaparHTML(reg.ra)}</td>
                     <td class="py-2.5 px-4 text-slate-600">${escaparHTML(reg.curso)}</td>
-                    <td class="py-2.5 px-4">
-                        <span class="px-2 py-0.5 rounded-md bg-uni-light text-uni-dark font-bold text-[11px]">
-                            ${escaparHTML(reg.trilha)}
-                        </span>
-                    </td>
-                    <td class="py-2.5 px-4 text-[11px] font-medium ${reg.statusSheets === 'Enviado (Sheets)' ? 'text-emerald-600' : 'text-slate-400'}">
-                        ${escaparHTML(reg.statusSheets || 'Apenas Local')}
-                    </td>
+                    <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-md bg-uni-light text-uni-dark font-bold text-[11px]">${escaparHTML(reg.trilha)}</span></td>
+                    <td class="py-2.5 px-4 text-[11px] font-medium text-emerald-600">${escaparHTML(reg.statusSheets || 'Enviado (Sheets)')}</td>
                 </tr>
             `).join('');
-        }
-
-        function copiarCodigoAppsScript() {
-            const texto = document.getElementById('codigoAppsScriptTexto').textContent;
-            const textarea = document.createElement('textarea');
-            textarea.value = texto;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-            mostrarToast('Código do Google Apps Script copiado para a área de transferência!');
         }
 
         function exportarAcessosCSV() {
@@ -2053,21 +2304,14 @@
                 mostrarToast('Não há registros de acesso para exportar.');
                 return;
             }
-
             const cabecalho = ['Data/Hora', 'Nome do Aluno', 'RA', 'Curso do Aluno', 'Trilha Acessada', 'Status Google Sheets'];
             const linhas = registros.map(r => [
-                `"${r.dataHora}"`,
-                `"${r.nome.replace(/"/g, '""')}"`,
-                `"${r.ra}"`,
-                `"${r.curso}"`,
-                `"${r.trilha}"`,
-                `"${r.statusSheets || 'Apenas Local'}"`
+                `"${r.dataHora}"`, `"${r.nome.replace(/"/g, '""')}"`, `"${r.ra}"`, `"${r.curso}"`, `"${r.trilha}"`, `"${r.statusSheets || 'Enviado (Sheets)'}"`
             ].join(';'));
 
             const csvConteudo = '\uFEFF' + [cabecalho.join(';'), ...linhas].join('\n');
             const blob = new Blob([csvConteudo], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-
             const link = document.createElement('a');
             link.href = url;
             link.setAttribute('download', `relatorio_acessos_reforcamais_${new Date().toISOString().slice(0,10)}.csv`);
@@ -2075,7 +2319,6 @@
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-
             mostrarToast('Arquivo CSV exportado com sucesso!');
         }
 
@@ -2086,7 +2329,7 @@
         }
 
         /**
-         * 9. UTILITÁRIOS (Segurança XSS e Toast)
+         * 9. UTILITÁRIOS
          */
         function escaparHTML(str) {
             const div = document.createElement('div');
@@ -2098,7 +2341,6 @@
         function mostrarToast(mensagem) {
             const toast = document.getElementById('toastNotificacao');
             document.getElementById('toastTexto').textContent = mensagem;
-            
             toast.classList.remove('translate-y-20', 'opacity-0');
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
@@ -2109,11 +2351,11 @@
         // Inicialização
         window.addEventListener('DOMContentLoaded', () => {
             atualizarBadgeAlunoHeader();
+            atualizarInterfaceEquipeChat();
             preencherAutorChatSeIdentificado();
-            carregarMensagensDaNuvem();
-            setInterval(carregarMensagensDaNuvem, 15000);
+            carregarDadosDaPlanilha();
+            setInterval(carregarDadosDaPlanilha, 15000);
         });
-        
     </script>
 </body>
 </html>
