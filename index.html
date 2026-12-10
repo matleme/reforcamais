@@ -16,10 +16,10 @@
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-    <!-- KaTeX para renderização de expressões matemáticas LaTeX no chat -->
+    <!-- KaTeX para renderização de expressões matemáticas LaTeX no chat e nos botões de atalho -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderizarChatComunidade()"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="inicializarRenderizacaoKatex()"></script>
 
     <!-- Configuração de Cores Institucionais UniCesumar / Studeo -->
     <script>
@@ -499,7 +499,7 @@
                             </select>
                         </div>
 
-                        <!-- Campo de Mensagem + Botão Retrátil de Símbolos Matemáticos Abaixo -->
+                        <!-- Campo de Mensagem + Botões de Símbolos e Atalhos LaTeX Abaixo -->
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
                                 <label for="chatTextoMensagem" class="block text-xs font-semibold text-slate-600">
@@ -520,22 +520,38 @@
                                 class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl p-3.5 outline-none resize-none transition-all"
                             ></textarea>
 
-                            <!-- Botão Discreto para Exibir/Ocultar Símbolos Matemáticos (Abaixo da Caixa de Texto) -->
-                            <div class="flex items-center justify-between">
+                            <!-- Barra de Ferramentas Matemáticas: Símbolos Diretos + Atalhos LaTeX Visuais -->
+                            <div class="flex flex-wrap items-center gap-1.5">
                                 <button 
                                     type="button" 
                                     id="btnToggleSimbolos"
                                     onclick="alternarPainelSimbolos()" 
                                     aria-expanded="false"
-                                    class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-bg hover:bg-uni-light/70 border border-uni-border px-2.5 py-1.5 rounded-lg transition-colors"
+                                    class="flex-1 min-w-[140px] inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-bg hover:bg-uni-light/70 border border-uni-border px-2.5 py-1.5 rounded-lg transition-colors"
                                 >
-                                    <i class="ph-bold ph-math-operations text-sm"></i>
-                                    <span id="textoBtnToggleSimbolos">Mostrar símbolos matemáticos</span>
-                                    <i id="iconeSetaSimbolos" class="ph-bold ph-caret-down text-xs transition-transform"></i>
+                                    <span class="flex items-center gap-1 truncate">
+                                        <i class="ph-bold ph-math-operations text-sm shrink-0"></i>
+                                        <span id="textoBtnToggleSimbolos" class="truncate">Símbolos</span>
+                                    </span>
+                                    <i id="iconeSetaSimbolos" class="ph-bold ph-caret-down text-xs transition-transform shrink-0"></i>
+                                </button>
+
+                                <button 
+                                    type="button" 
+                                    id="btnToggleAtalhosLatex"
+                                    onclick="alternarPainelAtalhosLatex()" 
+                                    aria-expanded="false"
+                                    class="flex-1 min-w-[140px] inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-uni-dark hover:text-uni-medium bg-uni-light/60 hover:bg-uni-light border border-sky-200 px-2.5 py-1.5 rounded-lg transition-colors"
+                                >
+                                    <span class="flex items-center gap-1 truncate">
+                                        <i class="ph-bold ph-function text-sm text-uni-vibrant shrink-0"></i>
+                                        <span id="textoBtnToggleLatex" class="truncate">Atalhos LaTeX</span>
+                                    </span>
+                                    <i id="iconeSetaLatex" class="ph-bold ph-caret-down text-xs transition-transform shrink-0"></i>
                                 </button>
                             </div>
 
-                            <!-- Painel Oculto por Padrão de Caracteres Matemáticos e Científicos -->
+                            <!-- Painel 1: Caracteres Matemáticos e Científicos Diretos -->
                             <div id="painelSimbolosMatematicos" class="hidden grid-cols-8 gap-1.5 bg-uni-bg p-2 rounded-xl border border-uni-border animate-[fadeIn_0.15s_ease-out]">
                                 <button type="button" onclick="inserirSimboloChat('∫')" class="h-8 flex items-center justify-center rounded-lg bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Integral">∫</button>
                                 <button type="button" onclick="inserirSimboloChat('∑')" class="h-8 flex items-center justify-center rounded-lg bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Somatório">∑</button>
@@ -561,6 +577,16 @@
                                 <button type="button" onclick="inserirSimboloChat('∩')" class="h-8 flex items-center justify-center rounded-lg bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Interseção">∩</button>
                                 <button type="button" onclick="inserirSimboloChat('∀')" class="h-8 flex items-center justify-center rounded-lg bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Para todo">∀</button>
                                 <button type="button" onclick="inserirSimboloChat('∃')" class="h-8 flex items-center justify-center rounded-lg bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Existe">∃</button>
+                            </div>
+
+                            <!-- Painel 2: Atalhos LaTeX Visuais (Estilo Equation do Word) -->
+                            <div id="painelAtalhosLatex" class="hidden space-y-2 bg-sky-50/70 p-2.5 rounded-xl border border-sky-200 animate-[fadeIn_0.15s_ease-out]">
+                                <div class="flex items-center justify-between text-[10px] text-uni-medium font-semibold px-0.5">
+                                    <span>Clique na estrutura desejada para inserir o código LaTeX:</span>
+                                </div>
+                                <div id="gridAtalhosLatex" class="grid grid-cols-4 gap-1.5">
+                                    <!-- Renderizado via JS com KaTeX para ícones nítidos estilo Equation -->
+                                </div>
                             </div>
                         </div>
 
@@ -1017,6 +1043,33 @@
         };
 
         /**
+         * ATALHOS VISUAIS LATEX (ESTILO WORD EQUATION)
+         * Renderizados com KaTeX nos botões e inseridos prontos no campo de mensagem
+         */
+        const ATALHOS_LATEX_VISUAIS = [
+            { titulo: 'Fração (a/b)', preview: '\\frac{a}{b}', snippet: '$\\frac{}{}$', cursorOffset: 7 },
+            { titulo: 'Raiz Quadrada', preview: '\\sqrt{x}', snippet: '$\\sqrt{}$', cursorOffset: 7 },
+            { titulo: 'Raiz Enésima', preview: '\\sqrt[n]{x}', snippet: '$\\sqrt[]{}$', cursorOffset: 7 },
+            { titulo: 'Potência / Expoente', preview: 'x^{b}', snippet: '$^{}$', cursorOffset: 3 },
+            { titulo: 'Índice Subscrito', preview: 'x_{a}', snippet: '$_{}$', cursorOffset: 3 },
+            { titulo: 'Subscrito e Sobrescrito', preview: 'x_{a}^{b}', snippet: '$_{}^{}$', cursorOffset: 3 },
+            { titulo: 'Integral Definida', preview: '\\int_{a}^{b}', snippet: '$\\int_{}^{} \\, dx$', cursorOffset: 7 },
+            { titulo: 'Integral de Linha Fechada', preview: '\\oint_{a}^{b}', snippet: '$\\oint_{}^{} \\, ds$', cursorOffset: 8 },
+            { titulo: 'Somatório', preview: '\\sum_{a}^{b}', snippet: '$\\sum_{}^{}$', cursorOffset: 7 },
+            { titulo: 'Produtório', preview: '\\prod_{a}^{b}', snippet: '$\\prod_{}^{}$', cursorOffset: 8 },
+            { titulo: 'Limite (a → b)', preview: '\\lim_{a \\to b}', snippet: '$\\lim_{ \\to }$', cursorOffset: 6 },
+            { titulo: 'Derivada (dy/dx)', preview: '\\frac{dy}{dx}', snippet: '$\\frac{dy}{dx}$', cursorOffset: 14 },
+            { titulo: 'Derivada Parcial', preview: '\\frac{\\partial y}{\\partial x}', snippet: '$\\frac{\\partial }{\\partial }$', cursorOffset: 16 },
+            { titulo: 'Vetor', preview: '\\vec{x}', snippet: '$\\vec{}$', cursorOffset: 6 },
+            { titulo: 'Média / Barra Superior', preview: '\\bar{x}', snippet: '$\\bar{}$', cursorOffset: 6 },
+            { titulo: 'Versor / Chapéu', preview: '\\hat{x}', snippet: '$\\hat{}$', cursorOffset: 6 },
+            { titulo: 'Parênteses Ajustáveis', preview: '\\left( x \\right)', snippet: '$\\left(  \\right)$', cursorOffset: 8 },
+            { titulo: 'Colchetes Ajustáveis', preview: '\\left[ x \\right]', snippet: '$\\left[  \\right]$', cursorOffset: 8 },
+            { titulo: 'Chaves Ajustáveis', preview: '\\left\\{ x \\right\\}', snippet: '$\\left\\{  \\right\\}$', cursorOffset: 9 },
+            { titulo: 'Fórmula de Bhaskara', preview: '\\frac{-b \\pm \\sqrt{\\Delta}}{2a}', snippet: '$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$', cursorOffset: 39 }
+        ];
+
+        /**
          * 1. CATÁLOGO BASE DE VIDEOAULAS
          */
         const VIDEOAULAS_BASE = [
@@ -1369,6 +1422,11 @@
             fisica: { label: 'Física', cursoPadrao: 'Licenciatura em Física', icon: 'ph-atom', badgeClass: 'bg-indigo-100 text-indigo-700' },
             quimica: { label: 'Química', cursoPadrao: 'Licenciatura em Química', icon: 'ph-flask', badgeClass: 'bg-teal-100 text-teal-700' }
         };
+
+        function inicializarRenderizacaoKatex() {
+            renderizarChatComunidade();
+            renderizarGridAtalhosLatex();
+        }
 
         /**
          * 2. CLIQUE TRIPLO NO LOGOTIPO PARA PAINEL RESTRITO
@@ -1826,7 +1884,7 @@
         }
 
         /**
-         * 6. IDENTIFICAÇÃO DOCENTE/COORDENAÇÃO + NOTAÇÃO LATEX + CHAT EM NUVEM
+         * 6. IDENTIFICAÇÃO DOCENTE/COORDENAÇÃO + ATALHOS LATEX + CHAT EM NUVEM
          */
         function abrirModalLoginEquipe() {
             document.getElementById('inputSenhaEquipe').value = '';
@@ -1856,7 +1914,6 @@
 
             estado.equipeAtual = conta;
 
-            // Também autentica como usuário para liberar Matemática, Física e Química diretamente
             const dadosSessaoEquipe = {
                 nome: conta.nome,
                 ra: conta.cargo,
@@ -1927,26 +1984,105 @@
             }
         }
 
+        function fecharPainelSimbolos() {
+            const painel = document.getElementById('painelSimbolosMatematicos');
+            const iconeSeta = document.getElementById('iconeSetaSimbolos');
+            const btn = document.getElementById('btnToggleSimbolos');
+            painel.classList.add('hidden');
+            painel.classList.remove('grid');
+            iconeSeta.classList.remove('rotate-180');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function fecharPainelAtalhosLatex() {
+            const painel = document.getElementById('painelAtalhosLatex');
+            const iconeSeta = document.getElementById('iconeSetaLatex');
+            const btn = document.getElementById('btnToggleAtalhosLatex');
+            painel.classList.add('hidden');
+            iconeSeta.classList.remove('rotate-180');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
         function alternarPainelSimbolos() {
             const painel = document.getElementById('painelSimbolosMatematicos');
-            const textoBtn = document.getElementById('textoBtnToggleSimbolos');
             const iconeSeta = document.getElementById('iconeSetaSimbolos');
             const btn = document.getElementById('btnToggleSimbolos');
 
             const estaOculto = painel.classList.contains('hidden');
             if (estaOculto) {
+                fecharPainelAtalhosLatex();
                 painel.classList.remove('hidden');
                 painel.classList.add('grid');
-                textoBtn.textContent = 'Ocultar símbolos matemáticos';
                 iconeSeta.classList.add('rotate-180');
                 btn.setAttribute('aria-expanded', 'true');
             } else {
-                painel.classList.add('hidden');
-                painel.classList.remove('grid');
-                textoBtn.textContent = 'Mostrar símbolos matemáticos';
-                iconeSeta.classList.remove('rotate-180');
-                btn.setAttribute('aria-expanded', 'false');
+                fecharPainelSimbolos();
             }
+        }
+
+        function alternarPainelAtalhosLatex() {
+            const painel = document.getElementById('painelAtalhosLatex');
+            const iconeSeta = document.getElementById('iconeSetaLatex');
+            const btn = document.getElementById('btnToggleAtalhosLatex');
+
+            const estaOculto = painel.classList.contains('hidden');
+            if (estaOculto) {
+                fecharPainelSimbolos();
+                renderizarGridAtalhosLatex();
+                painel.classList.remove('hidden');
+                iconeSeta.classList.add('rotate-180');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                fecharPainelAtalhosLatex();
+            }
+        }
+
+        function renderizarGridAtalhosLatex() {
+            const grid = document.getElementById('gridAtalhosLatex');
+            if (!grid || grid.dataset.renderizado === 'true') return;
+
+            grid.innerHTML = ATALHOS_LATEX_VISUAIS.map((item, idx) => `
+                <button 
+                    type="button" 
+                    onclick="inserirAtalhoLatex(${idx})" 
+                    title="${escaparHTML(item.titulo)} — Insere: ${escaparHTML(item.snippet)}"
+                    class="h-12 px-1 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all overflow-hidden"
+                >
+                    <span class="latex-btn-preview text-xs pointer-events-none" data-latex="${escaparHTML(item.preview)}">${escaparHTML(item.preview)}</span>
+                </button>
+            `).join('');
+
+            if (typeof katex !== 'undefined') {
+                grid.querySelectorAll('.latex-btn-preview').forEach(el => {
+                    try {
+                        katex.render(el.dataset.latex, el, {
+                            throwOnError: false,
+                            displayMode: false
+                        });
+                    } catch (e) {}
+                });
+                grid.dataset.renderizado = 'true';
+            }
+        }
+
+        function inserirAtalhoLatex(indice) {
+            const item = ATALHOS_LATEX_VISUAIS[indice];
+            if (!item) return;
+
+            const textarea = document.getElementById('chatTextoMensagem');
+            const inicio = textarea.selectionStart || textarea.value.length;
+            const fim = textarea.selectionEnd || textarea.value.length;
+            const textoAtual = textarea.value;
+
+            const precisaEspacoAntes = inicio > 0 && !/\s/.test(textoAtual[inicio - 1]);
+            const prefixo = precisaEspacoAntes ? ' ' : '';
+            const textoInserir = prefixo + item.snippet;
+
+            textarea.value = textoAtual.substring(0, inicio) + textoInserir + textoAtual.substring(fim);
+            textarea.focus();
+
+            const novaPosicaoCursor = inicio + prefixo.length + item.cursorOffset;
+            textarea.selectionStart = textarea.selectionEnd = novaPosicaoCursor;
         }
 
         function inserirSimboloChat(simbolo) {
@@ -1957,12 +2093,7 @@
 
             textarea.value = textoAtual.substring(0, inicio) + simbolo + textoAtual.substring(fim);
             textarea.focus();
-
-            if (simbolo === '$\\frac{}{}$') {
-                textarea.selectionStart = textarea.selectionEnd = inicio + 7;
-            } else {
-                textarea.selectionStart = textarea.selectionEnd = inicio + simbolo.length;
-            }
+            textarea.selectionStart = textarea.selectionEnd = inicio + simbolo.length;
         }
 
         let mensagensNuvemCache = [];
@@ -1970,7 +2101,6 @@
         let bloqueioSincronizacao = false;
 
         async function carregarDadosDaPlanilha() {
-            // Não sobrescreve a tela se houver um envio em andamento
             if (bloqueioSincronizacao) return;
 
             const container = document.getElementById('listaMensagensChat');
@@ -1987,7 +2117,6 @@
                 const resposta = await fetch(urlComCacheBust);
                 const dados = await resposta.json();
 
-                // Verifica novamente após o await caso o usuário tenha enviado algo durante o download
                 if (bloqueioSincronizacao) return;
 
                 if (Array.isArray(dados)) {
@@ -2179,7 +2308,6 @@
                 `;
             }).join('');
 
-            // Converte automaticamente fórmulas LaTeX ($...$ e $$...$$) usando KaTeX
             if (typeof renderMathInElement === 'function') {
                 renderMathInElement(container, {
                     delimiters: [
@@ -2221,7 +2349,6 @@
             }
         }
 
-        // Lista de termos bloqueados no chat acadêmico (em minúsculo e sem acentos)
         const PALAVRAS_PROIBIDAS = [
             'porra', 'caralho', 'puta', 'puto', 'merda', 'bosta', 'foda', 'foder', 'fodase',
             'arrombado', 'arrombada', 'cusao', 'cuzao', 'babaca', 'otario', 'otaria',
@@ -2281,15 +2408,12 @@
                 cargoEquipe: estado.equipeAtual ? estado.equipeAtual.cargo : ''
             };
 
-            // 1. Trava a sincronização automática por 6 segundos para dar tempo do Google Sheets gravar
             bloqueioSincronizacao = true;
 
-            // 2. Insere e renderiza na tela instantaneamente (0ms)
             mensagensNuvemCache.push(novaMensagem);
             inputTexto.value = '';
             renderizarChatComunidade();
 
-            // 3. Envia para a planilha em segundo plano
             try {
                 await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
                     method: 'POST',
@@ -2541,6 +2665,7 @@
             atualizarBadgeAlunoHeader();
             atualizarInterfaceEquipeChat();
             preencherAutorChatSeIdentificado();
+            renderizarGridAtalhosLatex();
             carregarDadosDaPlanilha();
             setInterval(carregarDadosDaPlanilha, 10000);
         });
