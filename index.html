@@ -1005,7 +1005,7 @@
          * CONFIGURAÇÕES INSTITUCIONAIS
          * =====================================================================
          */
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx3cuNDQ1930C2ok8DSlMiBWp679o2rthTCBlYsC21rto9dk57xTSCFzQ0fRWJhWr0mXQ/exec";
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwpYsAScPmINFXeiSeTMHw5TuKBbtIUhHutVDXxQ6VCoh829Zb-PahiRQe5SYB3AKvMeA/exec";
         const ADMIN_PASSWORD = "NCEGunicesumar2026";
 
         // Contas rápidas da Equipe Docente e Coordenação
@@ -2169,6 +2169,34 @@
             container.scrollTop = container.scrollHeight;
         }
 
+        // Lista de termos bloqueados no chat acadêmico (em minúsculo e sem acentos)
+        const PALAVRAS_PROIBIDAS = [
+            'porra', 'caralho', 'puta', 'puto', 'merda', 'bosta', 'foda', 'foder', 'fodase',
+            'arrombado', 'arrombada', 'cusao', 'cuzao', 'babaca', 'otario', 'otaria',
+            'imbecil', 'idiota', 'retardado', 'retardada', 'vagabundo', 'vagabunda',
+            'piranha', 'vadia', 'corno', 'corna', 'desgraca', 'desgracado', 'desgracada',
+            'viado', 'bicha', 'sapatao', 'macaco', 'preto imundo', 'burro', 'burra',
+            'filho da puta', 'fdp', 'vsf', 'tnc', 'pqp', 'krl'
+        ];
+
+        function contemLinguagemInadequada(texto) {
+            // Remove acentos, converte para minúsculo e substitui símbolos comuns de burla (@, 4, 3, 1, 0)
+            const normalizado = texto
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[@4]/g, 'a')
+                .replace(/3/g, 'e')
+                .replace(/[1!]/g, 'i')
+                .replace(/0/g, 'o')
+                .replace(/\$/g, 's');
+
+            return PALAVRAS_PROIBIDAS.some(termo => {
+                const regex = new RegExp(`\\b${termo}\\b`, 'i');
+                return regex.test(normalizado);
+            });
+        }
+        
         async function enviarMensagemChat(event) {
             event.preventDefault();
             const inputNome = document.getElementById('chatInputNome');
@@ -2180,6 +2208,13 @@
             const texto = inputTexto.value.trim();
 
             if (!autor || !texto) return;
+
+            // Bloqueio de palavras de baixo calão ou ofensas
+            if (contemLinguagemInadequada(texto) || contemLinguagemInadequada(autor)) {
+                mostrarToast('Mensagem bloqueada: mantenha o respeito e a linguagem acadêmica no mural.');
+                inputTexto.focus();
+                return;
+            }
 
             const agora = new Date();
             const dataCurta = agora.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
