@@ -96,7 +96,7 @@
                     </div>
                 </div>
 
-                <!-- Menu de Navegação Rápida entre Cursos -->
+                <!-- Menu de Navegação Rápida entre Cursos (Desktop) -->
                 <nav class="hidden lg:flex items-center gap-1">
                     <button onclick="voltarParaInicio()" data-nav="inicio" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-white/15 text-white transition-colors">
                         Início
@@ -130,7 +130,7 @@
             </div>
 
             <!-- Barra de Busca Mobile -->
-            <div id="containerBuscaMobile" class="pb-3 md:hidden">
+            <div id="containerBuscaMobile" class="pb-2.5 md:hidden">
                 <div class="relative w-full">
                     <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-200 text-base"></i>
                     <input 
@@ -142,6 +142,22 @@
                     >
                 </div>
             </div>
+
+            <!-- Navegação Rápida Mobile / Tablet (< lg) com Pílulas Horizontais -->
+            <nav aria-label="Navegação rápida entre cursos" class="lg:hidden pb-3 flex items-center gap-1.5 overflow-x-auto">
+                <button onclick="voltarParaInicio()" data-nav-mobile="inicio" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-uni-dark shadow-xs transition-all">
+                    Início
+                </button>
+                <button onclick="iniciarAcessoTrilha('matematica')" data-nav-mobile="matematica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
+                    Matemática
+                </button>
+                <button onclick="iniciarAcessoTrilha('fisica')" data-nav-mobile="fisica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
+                    Física
+                </button>
+                <button onclick="iniciarAcessoTrilha('quimica')" data-nav-mobile="quimica" class="nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all">
+                    Química
+                </button>
+            </nav>
         </div>
     </header>
 
@@ -486,7 +502,7 @@
                             </select>
                         </div>
 
-                        <!-- Campo de Mensagem + Botões de Símbolos e Atalhos LaTeX Abaixo -->
+                        <!-- Campo de Mensagem + Contexto de Resposta + Botões de Símbolos e Atalhos LaTeX -->
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
                                 <label for="chatTextoMensagem" class="block text-xs font-semibold text-slate-600">
@@ -496,6 +512,26 @@
                                     <i class="ph-fill ph-check-circle text-emerald-500 text-xs"></i>
                                     <code class="bg-slate-100 px-1 rounded text-uni-medium"> Aceita LaTeX </code>
                                 </span>
+                            </div>
+
+                            <!-- Barra Visual de Contexto de Resposta (Fio de Conversa) -->
+                            <div id="barraContextoResposta" class="hidden items-center justify-between gap-2 bg-amber-50 border border-amber-300 text-amber-950 px-3 py-2 rounded-xl text-xs animate-[fadeIn_0.15s_ease-out]">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <i class="ph-bold ph-arrow-bend-up-left text-amber-600 shrink-0"></i>
+                                    <div class="truncate leading-tight">
+                                        <span class="font-semibold">Respondendo a <strong id="respostaAlvoAutor" class="text-uni-dark"></strong></span>
+                                        <p id="respostaAlvoTrecho" class="text-[11px] text-amber-800/85 truncate"></p>
+                                    </div>
+                                </div>
+                                <button 
+                                    type="button" 
+                                    onclick="cancelarRespostaChat()" 
+                                    title="Cancelar resposta"
+                                    aria-label="Cancelar resposta"
+                                    class="p-1 rounded-lg text-amber-700 hover:text-amber-950 hover:bg-amber-200/60 transition-colors shrink-0"
+                                >
+                                    <i class="ph-bold ph-x text-xs"></i>
+                                </button>
                             </div>
 
                             <textarea 
@@ -657,7 +693,7 @@
 
             <form onsubmit="confirmarIdentificacao(event)" class="p-6 space-y-4">
                 <p class="text-xs text-slate-500 leading-relaxed">
-                    Preencha seus dados acadêmicos abaixo para liberar os materiais de reforço.
+                    Preencha seus dados acadêmicos abaixo para liberar os materiais de reforço e registrar seu acesso no projeto.
                 </p>
 
                 <div class="space-y-1.5">
@@ -679,7 +715,7 @@
 
                 <div class="space-y-1.5">
                     <label for="inputIdRa" class="block text-xs font-bold text-uni-dark">
-                        RA (Registro Acadêmico) da UniCesumar <span class="text-red-500">*</span>
+                        RA (Registro Acadêmico) <span class="text-red-500">*</span>
                     </label>
                     <div class="relative">
                         <i class="ph ph-hash absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
@@ -1426,7 +1462,7 @@
         };
 
         function inicializarRenderizacaoKatex() {
-            renderizarChatComunidade();
+            renderizarChatComunidade({ forcarScroll: true });
             renderizarGridAtalhosLatex();
         }
 
@@ -1633,6 +1669,7 @@
         }
 
         function atualizarNavegacaoAtiva(itemAtivo) {
+            // Navegação Desktop
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.nav === itemAtivo) {
                     btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-white/15 text-white transition-colors';
@@ -1641,6 +1678,16 @@
                 }
             });
 
+            // Navegação Mobile (Pílulas Horizontais)
+            document.querySelectorAll('.nav-mobile-btn').forEach(btn => {
+                if (btn.dataset.navMobile === itemAtivo) {
+                    btn.className = 'nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-uni-dark shadow-xs transition-all';
+                } else {
+                    btn.className = 'nav-mobile-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-sky-100 hover:bg-white/20 transition-all';
+                }
+            });
+
+            // Alternador Interno da Trilha
             document.querySelectorAll('.switch-curso-btn').forEach(btn => {
                 if (btn.dataset.switch === itemAtivo) {
                     btn.className = 'switch-curso-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-uni-medium text-white shadow-sm transition-all';
@@ -2149,12 +2196,13 @@
         let mensagensNuvemCache = [];
         let idsMensagensExcluidas = new Set();
         let bloqueioSincronizacao = false;
+        let primeiraCargaChatConcluida = false;
 
         async function carregarDadosDaPlanilha() {
             if (bloqueioSincronizacao) return;
 
             const container = document.getElementById('listaMensagensChat');
-            if (mensagensNuvemCache.length === 0 && container) {
+            if (mensagensNuvemCache.length === 0 && !primeiraCargaChatConcluida && container) {
                 container.innerHTML = `
                     <div class="text-center py-10 text-xs text-slate-400">
                         Carregando mensagens da turma...
@@ -2203,7 +2251,9 @@
                 console.warn('Erro ao sincronizar com a planilha:', e);
             } finally {
                 if (!bloqueioSincronizacao) {
-                    renderizarChatComunidade();
+                    const forcarNaPrimeiraCarga = !primeiraCargaChatConcluida;
+                    primeiraCargaChatConcluida = true;
+                    renderizarChatComunidade({ forcarScroll: forcarNaPrimeiraCarga });
                 }
             }
         }
@@ -2249,13 +2299,13 @@
                 return;
             }
 
-            renderizarChatComunidade();
+            renderizarChatComunidade({ forcarScroll: true });
         }
 
         function filtrarChatDisciplina(filtro) {
             if (estado.trilhaAtiva) {
                 estado.filtroChat = estado.trilhaAtiva;
-                renderizarChatComunidade();
+                renderizarChatComunidade({ forcarScroll: true });
                 return;
             }
 
@@ -2273,7 +2323,7 @@
                 document.getElementById('chatSelectDisciplina').value = filtro;
             }
 
-            renderizarChatComunidade();
+            renderizarChatComunidade({ forcarScroll: true });
         }
 
         function verificarMensagemDirecionadaAMim(msg) {
@@ -2316,10 +2366,16 @@
             });
         }
 
-        function renderizarChatComunidade() {
+        function renderizarChatComunidade(opcoes = {}) {
+            const { forcarScroll = false } = opcoes;
             const container = document.getElementById('listaMensagensChat');
             const contador = document.getElementById('chatContadorMensagens');
             const todas = obterMensagensChat();
+
+            // Verifica antes de atualizar o DOM se o usuário está próximo do final do chat
+            const distanciaDoFundo = container.scrollHeight - container.scrollTop - container.clientHeight;
+            const estavaNoFundo = distanciaDoFundo <= 90;
+            const scrollAnterior = container.scrollTop;
 
             const areaAtiva = estado.trilhaAtiva ? estado.trilhaAtiva : estado.filtroChat;
             const filtradas = areaAtiva === 'todas'
@@ -2346,6 +2402,11 @@
                 const isDestaqueEquipe = Boolean(cargoEquipe);
                 const fuiMencionado = verificarMensagemDirecionadaAMim(msg);
 
+                // Localiza a mensagem referenciada (quando existir replyToId) para exibir contexto no card
+                const msgReferenciada = msg.replyToId
+                    ? todas.find(m => String(m.id) === String(msg.replyToId))
+                    : null;
+
                 const avatarStyle = isDestaqueEquipe
                     ? 'bg-uni-dark text-white ring-2 ring-sky-300'
                     : 'bg-uni-light text-uni-medium';
@@ -2368,6 +2429,11 @@
                         ${escaparHTML(iniciais)}
                     </div>
                     <div class="flex-1 min-w-0 space-y-1.5">
+                        ${msgReferenciada ? `
+                        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100/90 border-l-2 border-uni-vibrant text-[11px] text-slate-500 truncate">
+                            <i class="ph-bold ph-arrow-bend-up-left text-uni-medium shrink-0"></i>
+                            <span class="truncate">Em resposta a <strong class="text-slate-700">${escaparHTML(String(msgReferenciada.autor).split(' (')[0])}</strong>: "${escaparHTML(String(msgReferenciada.texto))}"</span>
+                        </div>` : ''}
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-bold text-xs sm:text-sm text-slate-800">
@@ -2395,7 +2461,7 @@
                         <p class="mensagem-texto-latex text-xs sm:text-sm text-slate-600 leading-relaxed break-words whitespace-pre-line">${escaparHTML(String(msg.texto))}</p>
                         <div class="pt-1">
                             <button 
-                                onclick="responderMensagem('${escaparHTML(String(msg.autor))}', '${msg.area}', '${escaparHTML(String(msg.id))}', '${escaparHTML(String(msg.clientId || ''))}')" 
+                                onclick="responderMensagem('${escaparHTML(String(msg.id))}')" 
                                 class="text-xs font-semibold text-uni-medium hover:text-uni-dark inline-flex items-center gap-1 transition-colors"
                             >
                                 <i class="ph-bold ph-arrow-bend-up-left"></i>
@@ -2419,7 +2485,12 @@
                 });
             }
 
-            container.scrollTop = container.scrollHeight;
+            // Só rola automaticamente para o fim se forçado ou se o usuário já estava acompanhando as últimas mensagens
+            if (forcarScroll || estavaNoFundo) {
+                container.scrollTop = container.scrollHeight;
+            } else {
+                container.scrollTop = scrollAnterior;
+            }
         }
 
         async function excluirMensagemChat(idMensagem) {
@@ -2496,15 +2567,12 @@
             const dataCurta = agora.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
             const horaCurta = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
 
-            const textoLower = texto.toLowerCase();
-            const manteveMencao = respostaAlvoAtual && textoLower.includes(respostaAlvoAtual.prefixo);
-
             const novaMensagem = {
                 tipo: 'chat',
                 id: Date.now(),
                 clientId: obterClientId(),
-                replyToId: manteveMencao ? respostaAlvoAtual.msgId : '',
-                replyToClientId: manteveMencao ? respostaAlvoAtual.clientId : '',
+                replyToId: respostaAlvoAtual ? respostaAlvoAtual.msgId : '',
+                replyToClientId: respostaAlvoAtual ? respostaAlvoAtual.clientId : '',
                 area: area,
                 autor: autor,
                 texto: texto,
@@ -2513,12 +2581,12 @@
                 cargoEquipe: estado.equipeAtual ? estado.equipeAtual.cargo : ''
             };
 
-            respostaAlvoAtual = null;
+            cancelarRespostaChat();
             bloqueioSincronizacao = true;
 
             mensagensNuvemCache.push(novaMensagem);
             inputTexto.value = '';
-            renderizarChatComunidade();
+            renderizarChatComunidade({ forcarScroll: true });
 
             try {
                 await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
@@ -2537,23 +2605,47 @@
             }
         }
 
-        function responderMensagem(autor, area, msgId = '', authorClientId = '') {
+        function responderMensagem(msgId) {
+            const msgOriginal = mensagensNuvemCache.find(m => String(m.id) === String(msgId));
+            if (!msgOriginal) return;
+
             const inputTexto = document.getElementById('chatTextoMensagem');
             const selectDisciplina = document.getElementById('chatSelectDisciplina');
-            if (!estado.trilhaAtiva && area) {
-                selectDisciplina.value = area;
+            if (!estado.trilhaAtiva && msgOriginal.area) {
+                selectDisciplina.value = msgOriginal.area;
             }
 
-            const mencao = `@${autor.split(' (')[0]} `;
+            const nomeCurto = String(msgOriginal.autor).split(' (')[0].trim();
             respostaAlvoAtual = {
-                msgId: String(msgId),
-                clientId: String(authorClientId),
-                prefixo: mencao.trim().toLowerCase()
+                msgId: String(msgOriginal.id),
+                clientId: String(msgOriginal.clientId || ''),
+                autor: nomeCurto,
+                trecho: String(msgOriginal.texto || '')
             };
 
-            inputTexto.value = mencao;
+            // Exibe a barra visual de contexto acima do textarea
+            const barraContexto = document.getElementById('barraContextoResposta');
+            document.getElementById('respostaAlvoAutor').textContent = nomeCurto;
+            document.getElementById('respostaAlvoTrecho').textContent = respostaAlvoAtual.trecho;
+            barraContexto.classList.remove('hidden');
+            barraContexto.classList.add('flex');
+
+            const mencao = `@${nomeCurto} `;
+            if (!inputTexto.value.trim().toLowerCase().startsWith(`@${nomeCurto.toLowerCase()}`)) {
+                inputTexto.value = mencao + inputTexto.value;
+            }
+
             inputTexto.focus();
             inputTexto.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function cancelarRespostaChat() {
+            respostaAlvoAtual = null;
+            const barraContexto = document.getElementById('barraContextoResposta');
+            if (barraContexto) {
+                barraContexto.classList.add('hidden');
+                barraContexto.classList.remove('flex');
+            }
         }
 
         /**
