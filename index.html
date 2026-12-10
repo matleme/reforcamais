@@ -1458,15 +1458,17 @@
         }
 
         function trocarAluno() {
+            if (estado.equipeAtual || (estado.alunoAtual && estado.alunoAtual.isEquipe)) {
+                sairModoEquipe();
+                return;
+            }
             try {
                 sessionStorage.removeItem('reforcamais_aluno_sessao');
             } catch (e) {}
             estado.alunoAtual = null;
             document.getElementById('inputIdNome').value = '';
             document.getElementById('inputIdRa').value = '';
-            if (!estado.equipeAtual) {
-                document.getElementById('chatInputNome').value = '';
-            }
+            document.getElementById('chatInputNome').value = '';
             atualizarBadgeAlunoHeader();
             voltarParaInicio();
             mostrarToast('Sessão encerrada. Selecione um curso para nova identificação.');
@@ -1477,7 +1479,7 @@
             const badge = document.getElementById('badgeAlunoLogado');
             if (aluno) {
                 document.getElementById('headerNomeAluno').textContent = aluno.nome;
-                document.getElementById('headerRaAluno').textContent = `RA: ${aluno.ra}`;
+                document.getElementById('headerRaAluno').textContent = aluno.isEquipe ? aluno.ra : `RA: ${aluno.ra}`;
                 badge.classList.remove('hidden');
                 badge.classList.add('flex');
             } else {
@@ -1853,23 +1855,44 @@
             }
 
             estado.equipeAtual = conta;
+
+            // Também autentica como usuário para liberar Matemática, Física e Química diretamente
+            const dadosSessaoEquipe = {
+                nome: conta.nome,
+                ra: conta.cargo,
+                curso: 'Equipe Docente / Coordenação',
+                isEquipe: true
+            };
+            estado.alunoAtual = dadosSessaoEquipe;
+
             try {
                 sessionStorage.setItem('reforcamais_equipe_sessao', JSON.stringify(conta));
+                sessionStorage.setItem('reforcamais_aluno_sessao', JSON.stringify(dadosSessaoEquipe));
             } catch (e) {}
 
             fecharModalLoginEquipe();
             atualizarInterfaceEquipeChat();
-            mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})!`);
+            atualizarBadgeAlunoHeader();
+            mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})! Acesso total liberado.`);
         }
 
         function sairModoEquipe() {
             estado.equipeAtual = null;
+            if (estado.alunoAtual && estado.alunoAtual.isEquipe) {
+                estado.alunoAtual = null;
+            }
             try {
                 sessionStorage.removeItem('reforcamais_equipe_sessao');
+                const salvo = sessionStorage.getItem('reforcamais_aluno_sessao');
+                if (salvo && JSON.parse(salvo).isEquipe) {
+                    sessionStorage.removeItem('reforcamais_aluno_sessao');
+                }
             } catch (e) {}
             atualizarInterfaceEquipeChat();
+            atualizarBadgeAlunoHeader();
             preencherAutorChatSeIdentificado();
-            mostrarToast('Modo docente encerrado.');
+            voltarParaInicio();
+            mostrarToast('Sessão docente encerrada.');
         }
 
         function atualizarInterfaceEquipeChat() {
