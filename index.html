@@ -1098,7 +1098,7 @@
                 youtubeId: '--aPUqDjRDA'
             },  
             {
-                id: 106,
+                id: 107,
                 area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
                 areaLabel: 'fisica',
                 disciplina: 'FÍSICA',
@@ -1109,7 +1109,7 @@
                 youtubeId: 'DSUuTGES-0g'
             },  
             {
-                id: 107,
+                id: 108,
                 area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
                 areaLabel: 'fisica',
                 disciplina: 'FÍSICA',
@@ -1120,7 +1120,7 @@
                 youtubeId: 'dzBv41TC0ko'
             },  
             {
-                id: 108,
+                id: 109,
                 area: 'fisica', // Use: 'matematica', 'fisica' ou 'quimica'
                 areaLabel: 'fisica',
                 disciplina: 'FÍSICA',
@@ -1577,6 +1577,8 @@
         function abrirModalVideo(videoId) {
             const video = VIDEOAULAS.find(v => v.id === videoId);
             if (!video) return;
+
+            pdfAtualDoModal = video.pdfUrl || '';
 
             document.getElementById('modalBadgeDisciplina').textContent = video.disciplina;
             document.getElementById('modalTituloVideo').textContent = video.titulo;
