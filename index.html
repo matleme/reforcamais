@@ -1424,7 +1424,7 @@
         };
 
         function inicializarRenderizacaoKatex() {
-            renderizarChatComunidade();
+            ;
             renderizarGridAtalhosLatex();
         }
 
@@ -1930,7 +1930,7 @@
             fecharModalLoginEquipe();
             atualizarInterfaceEquipeChat();
             atualizarBadgeAlunoHeader();
-            renderizarChatComunidade();
+            ;
             mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})! Acesso total liberado.`);
         }
 
@@ -1949,7 +1949,7 @@
             atualizarInterfaceEquipeChat();
             atualizarBadgeAlunoHeader();
             preencherAutorChatSeIdentificado();
-            renderizarChatComunidade();
+            ;
             voltarParaInicio();
             mostrarToast('Sessão docente encerrada.');
         }
@@ -2153,7 +2153,7 @@
                 console.warn('Erro ao sincronizar com a planilha:', e);
             } finally {
                 if (!bloqueioSincronizacao) {
-                    renderizarChatComunidade();
+                    ;
                 }
             }
         }
@@ -2226,6 +2226,41 @@
             renderizarChatComunidade();
         }
 
+        function verificarUsuarioMencionado(textoMensagem) {
+            if (!textoMensagem) return false;
+
+            const candidatosNome = [];
+
+            if (estado.equipeAtual && estado.equipeAtual.nome) {
+                candidatosNome.push(estado.equipeAtual.nome);
+            }
+            if (estado.alunoAtual && estado.alunoAtual.nome) {
+                candidatosNome.push(estado.alunoAtual.nome);
+            }
+
+            const inputNome = document.getElementById('chatInputNome');
+            if (inputNome && inputNome.value.trim()) {
+                candidatosNome.push(inputNome.value.trim());
+            }
+
+            // Normaliza nomes (remove o curso entre parênteses, ex: "Ana (Lic. Química)" -> "Ana")
+            const nomesLimpos = [...new Set(
+                candidatosNome
+                    .map(n => n.split(' (')[0].trim().toLowerCase())
+                    .filter(n => n.length >= 2)
+            )];
+
+            if (nomesLimpos.length === 0) return false;
+
+            const textoLower = String(textoMensagem).toLowerCase();
+
+            return nomesLimpos.some(nome => {
+                const nomeEscapado = nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                const regexMencao = new RegExp(`(^|\\s)@${nomeEscapado}(?=$|\\s|[.,!?;:])`, 'i');
+                return regexMencao.test(textoLower);
+            });
+        }
+
         function renderizarChatComunidade() {
             const container = document.getElementById('listaMensagensChat');
             const contador = document.getElementById('chatContadorMensagens');
@@ -2254,6 +2289,7 @@
                 const iniciais = gerarIniciais(msg.autor);
                 const cargoEquipe = msg.cargoEquipe || (msg.isTutor ? 'Professor(a)' : '');
                 const isDestaqueEquipe = Boolean(cargoEquipe);
+                const fuiMencionado = verificarUsuarioMencionado(msg.texto);
 
                 const avatarStyle = isDestaqueEquipe
                     ? 'bg-uni-dark text-white ring-2 ring-sky-300'
@@ -2263,8 +2299,16 @@
                     ? 'bg-amber-600 text-white'
                     : 'bg-uni-dark text-white';
 
+                // Prioridade visual: 1º Menção ao próprio usuário (âmbar) | 2º Equipe docente (azul) | 3º Padrão
+                let cardBorderClass = 'border border-uni-border bg-white hover:border-sky-300';
+                if (fuiMencionado) {
+                    cardBorderClass = 'border-2 border-amber-400 bg-amber-50/40 shadow-sm';
+                } else if (isDestaqueEquipe) {
+                    cardBorderClass = 'border border-sky-300 bg-sky-50/30 shadow-sm hover:border-sky-400';
+                }
+
                 return `
-                <div class="p-4 rounded-xl bg-white border ${isDestaqueEquipe ? 'border-sky-300 bg-sky-50/30 shadow-sm' : 'border-uni-border'} flex items-start gap-3.5 transition-all hover:border-sky-300">
+                <div class="p-4 rounded-xl ${cardBorderClass} flex items-start gap-3.5 transition-all">
                     <div class="w-9 h-9 rounded-full ${avatarStyle} flex items-center justify-center font-display font-bold text-xs shrink-0 mt-0.5">
                         ${escaparHTML(iniciais)}
                     </div>
@@ -2668,6 +2712,14 @@
             renderizarGridAtalhosLatex();
             carregarDadosDaPlanilha();
             setInterval(carregarDadosDaPlanilha, 10000);
+
+            // Reavalia destaques de menção (@Nome) ao digitar no campo Seu Nome / Curso
+            const inputNomeChat = document.getElementById('chatInputNome');
+            if (inputNomeChat) {
+                inputNomeChat.addEventListener('input', () => {
+                    ;
+                });
+            }
         });
     </script>
 </body>
