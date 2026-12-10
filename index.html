@@ -2066,6 +2066,18 @@
             }
         }
 
+        function estaDentroDeDelimitadorMatematica(texto, posicaoCursor) {
+            const antesDoCursor = texto.substring(0, posicaoCursor);
+            const depoisDoCursor = texto.substring(posicaoCursor);
+
+            // Conta quantos "$" simples (não escapados com \$) existem antes do cursor
+            const cifroesAntes = (antesDoCursor.match(/(?<!\\)\$/g) || []).length;
+            const cifroesDepois = (depoisDoCursor.match(/(?<!\\)\$/g) || []).length;
+
+            // Se há um número ímpar de "$" antes e pelo menos um "$" fechando depois, está dentro de uma fórmula
+            return (cifroesAntes % 2 === 1) && (cifroesDepois > 0);
+        }
+
         function inserirAtalhoLatex(indice) {
             const item = ATALHOS_LATEX_VISUAIS[indice];
             if (!item) return;
@@ -2075,14 +2087,26 @@
             const fim = textarea.selectionEnd || textarea.value.length;
             const textoAtual = textarea.value;
 
-            const precisaEspacoAntes = inicio > 0 && !/\s/.test(textoAtual[inicio - 1]);
+            const dentroDeFormula = estaDentroDeDelimitadorMatematica(textoAtual, inicio);
+
+            let snippetFinal = item.snippet;
+            let offsetFinal = item.cursorOffset;
+
+            if (dentroDeFormula && snippetFinal.startsWith('$') && snippetFinal.endsWith('$')) {
+                // Remove os "$" das pontas para aninhar comandos (ex: \frac{\sqrt{}}{})
+                snippetFinal = snippetFinal.slice(1, -1);
+                offsetFinal = Math.max(0, offsetFinal - 1);
+            }
+
+            // Só adiciona espaço antes se estiver fora de fórmula e colado em texto comum
+            const precisaEspacoAntes = !dentroDeFormula && inicio > 0 && !/\s/.test(textoAtual[inicio - 1]);
             const prefixo = precisaEspacoAntes ? ' ' : '';
-            const textoInserir = prefixo + item.snippet;
+            const textoInserir = prefixo + snippetFinal;
 
             textarea.value = textoAtual.substring(0, inicio) + textoInserir + textoAtual.substring(fim);
             textarea.focus();
 
-            const novaPosicaoCursor = inicio + prefixo.length + item.cursorOffset;
+            const novaPosicaoCursor = inicio + prefixo.length + offsetFinal;
             textarea.selectionStart = textarea.selectionEnd = novaPosicaoCursor;
         }
 
