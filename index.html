@@ -1967,8 +1967,12 @@
 
         let mensagensNuvemCache = [];
         let idsMensagensExcluidas = new Set();
+        let bloqueioSincronizacao = false;
 
         async function carregarDadosDaPlanilha() {
+            // Não sobrescreve a tela se houver um envio em andamento
+            if (bloqueioSincronizacao) return;
+
             const container = document.getElementById('listaMensagensChat');
             if (mensagensNuvemCache.length === 0 && container) {
                 container.innerHTML = `
@@ -1982,6 +1986,9 @@
                 const urlComCacheBust = `${GOOGLE_SHEETS_WEBHOOK_URL.trim()}?t=${Date.now()}`;
                 const resposta = await fetch(urlComCacheBust);
                 const dados = await resposta.json();
+
+                // Verifica novamente após o await caso o usuário tenha enviado algo durante o download
+                if (bloqueioSincronizacao) return;
 
                 if (Array.isArray(dados)) {
                     mensagensNuvemCache = dados.filter(m => !idsMensagensExcluidas.has(String(m.id)));
@@ -2016,7 +2023,9 @@
             } catch (e) {
                 console.warn('Erro ao sincronizar com a planilha:', e);
             } finally {
-                renderizarChatComunidade();
+                if (!bloqueioSincronizacao) {
+                    renderizarChatComunidade();
+                }
             }
         }
 
@@ -2272,10 +2281,15 @@
                 cargoEquipe: estado.equipeAtual ? estado.equipeAtual.cargo : ''
             };
 
+            // 1. Trava a sincronização automática por 6 segundos para dar tempo do Google Sheets gravar
+            bloqueioSincronizacao = true;
+
+            // 2. Insere e renderiza na tela instantaneamente (0ms)
             mensagensNuvemCache.push(novaMensagem);
             inputTexto.value = '';
             renderizarChatComunidade();
 
+            // 3. Envia para a planilha em segundo plano
             try {
                 await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
                     method: 'POST',
@@ -2286,6 +2300,10 @@
                 mostrarToast(`Mensagem salva no chat de ${NOMES_TRILHAS[area].label}!`);
             } catch (e) {
                 mostrarToast('Erro ao sincronizar mensagem com a nuvem.');
+            } finally {
+                setTimeout(() => {
+                    bloqueioSincronizacao = false;
+                }, 6000);
             }
         }
 
