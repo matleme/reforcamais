@@ -438,23 +438,9 @@
                 <!-- Formulário de Envio Rápido -->
                 <div class="lg:col-span-5 xl:col-span-4 p-5 sm:p-6 bg-white flex flex-col justify-between">
                     <form onsubmit="enviarMensagemChat(event)" class="space-y-4">
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 text-uni-dark">
-                                <i class="ph-bold ph-pencil-simple-line text-lg text-uni-vibrant"></i>
-                                <h3 class="font-display font-bold text-sm sm:text-base">Participar da Discussão</h3>
-                            </div>
-
-                            <!-- Botão Discreto de Identificação Docente / Coordenação -->
-                            <button 
-                                type="button" 
-                                id="btnAbrirLoginEquipe"
-                                onclick="abrirModalLoginEquipe()" 
-                                title="Identificação para Professores e Coordenação"
-                                class="text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-light/70 hover:bg-uni-light px-2.5 py-1 rounded-lg flex items-center gap-1 transition-colors"
-                            >
-                                <i class="ph-bold ph-chalkboard-teacher"></i>
-                                <span>Sou Professor(a)</span>
-                            </button>
+                        <div class="flex items-center gap-2 text-uni-dark">
+                            <i class="ph-bold ph-pencil-simple-line text-lg text-uni-vibrant"></i>
+                            <h3 class="font-display font-bold text-sm sm:text-base">Participar da Discussão</h3>
                         </div>
 
                         <!-- Banner de Equipe Autenticada -->
@@ -508,7 +494,6 @@
                                 </label>
                                 <span class="inline-flex items-center gap-1 text-[10px] text-slate-500" title="Use cifrões para fórmulas, ex: $\frac{1}{2}$">
                                     <i class="ph-fill ph-check-circle text-emerald-500 text-xs"></i>
-                                    
                                     <code class="bg-slate-100 px-1 rounded text-uni-medium"> Aceita LaTeX </code>
                                 </span>
                             </div>
@@ -591,13 +576,29 @@
                             </div>
                         </div>
 
-                        <button 
-                            type="submit" 
-                            class="w-full bg-uni-medium hover:bg-uni-dark text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.99]"
-                        >
-                            <i class="ph-bold ph-paper-plane-right text-base"></i>
-                            <span>Publicar no Mural</span>
-                        </button>
+                        <div class="space-y-2.5 pt-1">
+                            <button 
+                                type="submit" 
+                                class="w-full bg-uni-medium hover:bg-uni-dark text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.99]"
+                            >
+                                <i class="ph-bold ph-paper-plane-right text-base"></i>
+                                <span>Publicar no Mural</span>
+                            </button>
+
+                            <!-- Botão Discreto de Identificação Docente / Coordenação -->
+                            <div class="flex justify-center">
+                                <button 
+                                    type="button" 
+                                    id="btnAbrirLoginEquipe"
+                                    onclick="abrirModalLoginEquipe()" 
+                                    title="Identificação para Professores e Coordenação"
+                                    class="text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-light/70 hover:bg-uni-light px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 transition-colors"
+                                >
+                                    <i class="ph-bold ph-chalkboard-teacher"></i>
+                                    <span>Sou Professor(a)</span>
+                                </button>
+                            </div>
+                        </div>
                     </form>
                 </div>
 
