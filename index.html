@@ -191,12 +191,12 @@
                         </p>
                     </div>
 
-                    <!-- Coluna Direita: Logo reforcamaisb.png -->
+                    <!-- Coluna Direita: Logo reforcamaisb.png (Altura ajustada progressivamente) -->
                     <div class="shrink-0 flex items-center justify-center">
                         <img 
                             src="reforcamaisb.png" 
                             alt="Identidade Visual REFORÇA+" 
-                            class="h-64 sm:h-44 md:h-64 w-auto object-cover rounded-xl shadow-lg border border-white/25"
+                            class="h-36 sm:h-48 md:h-56 w-auto object-cover rounded-xl shadow-lg border border-white/25"
                         >
                     </div>
                 </div>
@@ -861,7 +861,7 @@
                     <button type="button" onclick="fecharModalLoginEquipe()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">
                         Cancelar
                     </button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-uni-medium hover:bg-uni-dark text-white text-xs font-bold flex items-center gap-1.5">
+                    <button type="submit" id="btnSubmitLoginEquipe" class="px-4 py-2 rounded-xl bg-uni-medium hover:bg-uni-dark text-white text-xs font-bold flex items-center gap-1.5">
                         <i class="ph-bold ph-check-circle"></i>
                         <span>Confirmar Identidade</span>
                     </button>
@@ -910,7 +910,7 @@
                     <button type="button" onclick="fecharModalLoginAdmin()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100">
                         Cancelar
                     </button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-uni-medium hover:bg-uni-dark text-white text-xs font-bold flex items-center gap-1.5">
+                    <button type="submit" id="btnSubmitLoginAdmin" class="px-4 py-2 rounded-xl bg-uni-medium hover:bg-uni-dark text-white text-xs font-bold flex items-center gap-1.5">
                         <i class="ph-bold ph-lock-open"></i>
                         <span>Entrar no Painel</span>
                     </button>
@@ -1066,19 +1066,10 @@
     <script>
         /**
          * =====================================================================
-         * CONFIGURAÇÕES INSTITUCIONAIS
+         * CONFIGURAÇÕES INSTITUCIONAIS (Credenciais movidas para o Apps Script)
          * =====================================================================
          */
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwFDuC-bvqpz9XOW75bs8Yr3U3QxsbO7pMNnsOCqnWcYCfFy3H0BlSGGt2L8KFs2LLBiA/exec";
-        const ADMIN_PASSWORD = "NCEGunicesumar2026";
-
-        // Contas rápidas da Equipe Docente e Coordenação
-        const CONTAS_EQUIPE = {
-            "MATunicesumar": { nome: "Prof. Matheus", cargo: "Professor" },
-            "LARunicesumar": { nome: "Profª. Larissa", cargo: "Professora" },
-            "ANDunicesumar": { nome: "Profª. Andressa", cargo: "Professora" },
-            "ANTunicesumar": { nome: "Coord. Antoneli", cargo: "Coordenação" }
-        };
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxdBUJP7iu54dkWNiBRU3xrI5SRWG7vfYBs6wSnbjIKNNogShxq2CIL63l_vbpJ0YOKfQ/exec";
 
         /**
          * ATALHOS VISUAIS LATEX (ESTILO WORD EQUATION)
@@ -1933,7 +1924,7 @@
         }
 
         /**
-         * 6. IDENTIFICAÇÃO DOCENTE/COORDENAÇÃO + ATALHOS LATEX + CHAT EM NUVEM
+         * 6. IDENTIFICAÇÃO DOCENTE/COORDENAÇÃO (SERVER-SIDE) + ATALHOS LATEX + CHAT EM NUVEM
          */
         function abrirModalLoginEquipe() {
             document.getElementById('inputSenhaEquipe').value = '';
@@ -1950,37 +1941,72 @@
             modal.classList.remove('flex');
         }
 
-        function validarLoginEquipe(event) {
+        async function validarLoginEquipe(event) {
             event.preventDefault();
-            const senha = document.getElementById('inputSenhaEquipe').value.trim();
-            const conta = CONTAS_EQUIPE[senha];
+            const inputSenha = document.getElementById('inputSenhaEquipe');
+            const erroEl = document.getElementById('erroSenhaEquipe');
+            const btnSubmit = document.getElementById('btnSubmitLoginEquipe');
+            const senha = inputSenha.value.trim();
 
-            if (!conta) {
-                document.getElementById('erroSenhaEquipe').classList.remove('hidden');
-                document.getElementById('inputSenhaEquipe').focus();
-                return;
-            }
+            if (!senha) return;
 
-            estado.equipeAtual = conta;
-
-            const dadosSessaoEquipe = {
-                nome: conta.nome,
-                ra: conta.cargo,
-                curso: 'Equipe Docente / Coordenação',
-                isEquipe: true
-            };
-            estado.alunoAtual = dadosSessaoEquipe;
+            erroEl.classList.add('hidden');
+            btnSubmit.disabled = true;
+            const htmlOriginal = btnSubmit.innerHTML;
+            btnSubmit.innerHTML = '<i class="ph-bold ph-spinner animate-spin"></i><span>Verificando...</span>';
 
             try {
-                sessionStorage.setItem('reforcamais_equipe_sessao', JSON.stringify(conta));
-                sessionStorage.setItem('reforcamais_aluno_sessao', JSON.stringify(dadosSessaoEquipe));
-            } catch (e) {}
+                const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        tipo: 'autenticar_equipe',
+                        senha: senha
+                    })
+                });
 
-            fecharModalLoginEquipe();
-            atualizarInterfaceEquipeChat();
-            atualizarBadgeAlunoHeader();
-            renderizarChatComunidade();
-            mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})! Acesso total liberado.`);
+                const resultado = await resposta.json();
+
+                if (!resultado || !resultado.autorizado) {
+                    erroEl.textContent = 'Senha não reconhecida. Tente novamente.';
+                    erroEl.classList.remove('hidden');
+                    inputSenha.focus();
+                    return;
+                }
+
+                const conta = {
+                    nome: resultado.nome,
+                    cargo: resultado.cargo,
+                    senhaModeracao: senha
+                };
+
+                estado.equipeAtual = conta;
+
+                const dadosSessaoEquipe = {
+                    nome: conta.nome,
+                    ra: conta.cargo,
+                    curso: 'Equipe Docente / Coordenação',
+                    isEquipe: true
+                };
+                estado.alunoAtual = dadosSessaoEquipe;
+
+                try {
+                    sessionStorage.setItem('reforcamais_equipe_sessao', JSON.stringify(conta));
+                    sessionStorage.setItem('reforcamais_aluno_sessao', JSON.stringify(dadosSessaoEquipe));
+                } catch (e) {}
+
+                fecharModalLoginEquipe();
+                atualizarInterfaceEquipeChat();
+                atualizarBadgeAlunoHeader();
+                renderizarChatComunidade();
+                mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})! Acesso total liberado.`);
+            } catch (e) {
+                erroEl.textContent = 'Erro de conexão com o servidor. Tente novamente.';
+                erroEl.classList.remove('hidden');
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = htmlOriginal;
+            }
         }
 
         function sairModoEquipe() {
@@ -2510,7 +2536,8 @@
                     body: JSON.stringify({
                         tipo: 'excluir_chat',
                         id: idStr,
-                        moderador: estado.equipeAtual.nome
+                        moderador: estado.equipeAtual.nome,
+                        senha: estado.equipeAtual.senhaModeracao || ''
                     })
                 });
                 mostrarToast('Mensagem removida pela moderação.');
@@ -2698,7 +2725,7 @@
         }
 
         /**
-         * 8. PAINEL ADMINISTRATIVO
+         * 8. PAINEL ADMINISTRATIVO (AUTENTICAÇÃO SERVER-SIDE)
          */
         function abrirModalLoginAdmin() {
             document.getElementById('inputSenhaAdmin').value = '';
@@ -2715,15 +2742,46 @@
             modal.classList.remove('flex');
         }
 
-        function validarLoginAdmin(event) {
+        async function validarLoginAdmin(event) {
             event.preventDefault();
-            const senhaDigitada = document.getElementById('inputSenhaAdmin').value;
-            if (senhaDigitada === ADMIN_PASSWORD) {
-                fecharModalLoginAdmin();
-                abrirModalAnalytics();
-            } else {
-                document.getElementById('erroSenhaAdmin').classList.remove('hidden');
-                document.getElementById('inputSenhaAdmin').focus();
+            const inputSenha = document.getElementById('inputSenhaAdmin');
+            const erroEl = document.getElementById('erroSenhaAdmin');
+            const btnSubmit = document.getElementById('btnSubmitLoginAdmin');
+            const senhaDigitada = inputSenha.value;
+
+            if (!senhaDigitada) return;
+
+            erroEl.classList.add('hidden');
+            btnSubmit.disabled = true;
+            const htmlOriginal = btnSubmit.innerHTML;
+            btnSubmit.innerHTML = '<i class="ph-bold ph-spinner animate-spin"></i><span>Verificando...</span>';
+
+            try {
+                const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        tipo: 'autenticar_admin',
+                        senha: senhaDigitada
+                    })
+                });
+
+                const resultado = await resposta.json();
+
+                if (resultado && resultado.autorizado) {
+                    fecharModalLoginAdmin();
+                    abrirModalAnalytics();
+                } else {
+                    erroEl.textContent = 'Senha incorreta. Tente novamente.';
+                    erroEl.classList.remove('hidden');
+                    inputSenha.focus();
+                }
+            } catch (e) {
+                erroEl.textContent = 'Erro de conexão com o servidor. Tente novamente.';
+                erroEl.classList.remove('hidden');
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = htmlOriginal;
             }
         }
 
@@ -2847,7 +2905,7 @@
         }
 
         /**
-         * 9. UTILITÁRIOS
+         * 9. UTILITÁRIOS E ACESSIBILIDADE DE MODAIS (TECLA ESC)
          */
         function escaparHTML(str) {
             const div = document.createElement('div');
@@ -2865,6 +2923,29 @@
                 toast.classList.add('translate-y-20', 'opacity-0');
             }, 3200);
         }
+
+        function fecharModaisAbertosPorEsc() {
+            const modais = [
+                { id: 'modalIdentificacao', fechar: fecharModalIdentificacao },
+                { id: 'modalVideo', fechar: fecharModalVideo },
+                { id: 'modalLoginEquipe', fechar: fecharModalLoginEquipe },
+                { id: 'modalLoginAdmin', fechar: fecharModalLoginAdmin },
+                { id: 'modalAnalytics', fechar: fecharModalAnalytics }
+            ];
+
+            for (const m of modais) {
+                const el = document.getElementById(m.id);
+                if (el && !el.classList.contains('hidden')) {
+                    m.fechar();
+                }
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                fecharModaisAbertosPorEsc();
+            }
+        });
 
         // Inicialização
         window.addEventListener('DOMContentLoaded', () => {
