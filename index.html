@@ -727,10 +727,13 @@
                         <input 
                             type="text" 
                             id="inputIdNome" 
+                            autocomplete="name"
+                            autocapitalize="words"
+                            enterkeyhint="next"
                             required
                             minlength="3"
                             placeholder="Ex: João Pedro da Silva"
-                            class="w-full text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl pl-10 pr-4 py-2.5 outline-none transition-all"
+                            class="w-full text-base sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl pl-10 pr-4 py-2.5 outline-none transition-all"
                         >
                     </div>
                 </div>
@@ -745,11 +748,13 @@
                             type="text" 
                             id="inputIdRa" 
                             inputmode="numeric"
+                            enterkeyhint="go"
+                            oninput="this.value = this.value.replace(/[^0-9\-]/g, '')"
                             required
                             pattern="[0-9\-]{4,15}"
                             title="Informe seu RA com ou sem hífen (ex: 21045892-5 ou 210458925)"
                             placeholder="Ex: 21045892-5 ou 210458925"
-                            class="w-full text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl pl-10 pr-4 py-2.5 outline-none transition-all"
+                            class="w-full text-base sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl pl-10 pr-4 py-2.5 outline-none transition-all"
                         >
                     </div>
                 </div>
@@ -1661,7 +1666,7 @@
             atualizarContextoChatPorCurso();
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            if (videoId) {
+            if (videoId !== null && videoId !== undefined) {
                 setTimeout(() => abrirModalVideo(videoId), 150);
             }
         }
@@ -2225,7 +2230,7 @@
             if (!textarea || !container || !conteudo) return;
 
             const texto = textarea.value;
-            const temDelimitadorLatex = /\$|\\[|\\(/.test(texto);
+            const temDelimitadorLatex = /\$|\\\[|\\\(/.test(texto);
 
             if (!texto.trim() || !temDelimitadorLatex) {
                 container.classList.add('hidden');
@@ -2234,7 +2239,7 @@
 
             container.classList.remove('hidden');
 
-            const cifroesSimples = (texto.match(/(?<!\)\$/g) || []).length;
+            const cifroesSimples = (texto.match(/(?<!\\)\$/g) || []).length;
             if (avisoCifrao) {
                 if (cifroesSimples % 2 !== 0) {
                     avisoCifrao.classList.remove('hidden');
@@ -2250,8 +2255,8 @@
                     delimiters: [
                         { left: '$$', right: '$$', display: true },
                         { left: '$', right: '$', display: false },
-                        { left: '\(', right: '\)', display: false },
-                        { left: '\[', right: '\]', display: true }
+                        { left: '\\(', right: '\\)', display: false },
+                        { left: '\\[', right: '\\]', display: true }
                     ],
                     throwOnError: false
                 });
