@@ -1425,7 +1425,7 @@
         };
 
         function inicializarRenderizacaoKatex() {
-            ;
+            renderizarChatComunidade();
             renderizarGridAtalhosLatex();
         }
 
@@ -1931,7 +1931,7 @@
             fecharModalLoginEquipe();
             atualizarInterfaceEquipeChat();
             atualizarBadgeAlunoHeader();
-            ;
+            renderizarChatComunidade();
             mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})! Acesso total liberado.`);
         }
 
@@ -2154,7 +2154,7 @@
                 console.warn('Erro ao sincronizar com a planilha:', e);
             } finally {
                 if (!bloqueioSincronizacao) {
-                    ;
+                    renderizarChatComunidade();
                 }
             }
         }
@@ -2718,7 +2718,7 @@
             const inputNomeChat = document.getElementById('chatInputNome');
             if (inputNomeChat) {
                 inputNomeChat.addEventListener('input', () => {
-                    ;
+                    renderizarChatComunidade();
                 });
             }
         });
