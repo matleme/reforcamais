@@ -937,7 +937,8 @@
                 descricao: 'Módulo 54/2026',
                 duracao: '35 min',
                 professor: 'Prof. Luciano Azevedo',
-                youtubeId: 'HRq2XmUwZaY'
+                youtubeId: 'HRq2XmUwZaY',
+                pdfUrl: 'slide_teste.pdf'
             },
             {
                 id: 2,
@@ -1572,6 +1573,7 @@
         /**
          * 5. PLAYER DE VIDEOAULA EM MODAL
          */
+        let pdfAtualDoModal = '';
         function abrirModalVideo(videoId) {
             const video = VIDEOAULAS.find(v => v.id === videoId);
             if (!video) return;
@@ -1600,6 +1602,19 @@
         });
 
         function baixarMaterialSimulado() {
+            if (!pdfAtualDoModal) {
+                mostrarToast('Esta aula ainda não possui material em PDF disponível.');
+                return;
+            }
+
+            const link = document.createElement('a');
+            link.href = pdfAtualDoModal;
+            link.setAttribute('download', pdfAtualDoModal.split('/').pop());
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
             mostrarToast('Download do material de apoio (PDF) iniciado!');
         }
 
