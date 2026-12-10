@@ -16,6 +16,11 @@
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
+    <!-- KaTeX para renderização de expressões matemáticas LaTeX no chat -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderizarChatComunidade()"></script>
+
     <!-- Configuração de Cores Institucionais UniCesumar / Studeo -->
     <script>
         tailwind.config = {
@@ -165,7 +170,7 @@
                             Material de Reforço Acadêmico
                         </h1>
                         <p class="text-sm sm:text-base text-sky-100/90 leading-relaxed">
-                            Selecione abaixo a área correspondente ao seu curso para se identificar e acessar exclusivamente os materiais do <span class="font-display font-bold text-lg tracking-tight text-white">REFORÇA<span class="text-sky-300">+</span></span>.
+                            Selecione abaixo a área correspondente ao seu curso para se identificar e acessar exclusivamente os materiais do <span class="font-display font-bold text-lg tracking-tight text-white">REFORÇA<span class="text-sky-300">+</span></span>
                         </p>
                     </div>
 
@@ -294,7 +299,7 @@
                     </p>
                 </div>
                 <span class="px-2.5 py-1 rounded-lg bg-white border border-sky-200 text-[11px] font-bold text-uni-medium shrink-0 self-start sm:self-auto">
-                    Próximo Modulo: 51/2027
+                    Próximo Módulo: 51/2027
                 </span>
             </div>
 
@@ -345,7 +350,7 @@
                         </p>
                     </div>
 
-                    <!-- Filtro Rápido por Módulo (51, 52, 53, 54 e futuros módulos da planilha) -->
+                    <!-- Filtro Rápido por Módulo -->
                     <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-uni-border shadow-soft self-start lg:self-auto">
                         <span class="text-[11px] font-bold text-slate-400 uppercase px-2 flex items-center gap-1">
                             <i class="ph-bold ph-funnel"></i> Módulo:
@@ -378,7 +383,7 @@
         </div>
 
         <!-- =================================================================
-             SEÇÃO DO CHAT DE INTERAÇÃO ACADÊMICA (Nuvem + Notação + Equipe)
+             SEÇÃO DO CHAT DE INTERAÇÃO ACADÊMICA (Nuvem + LaTeX + Equipe)
         ================================================================== -->
         <section id="secaoChatComunidade" aria-label="Fórum de interação entre estudantes" class="bg-white rounded-2xl shadow-soft border border-uni-border overflow-hidden">
             
@@ -451,7 +456,7 @@
                             </button>
                         </div>
 
-                        <!-- Banner de Equipe Autenticada (Aparece quando Matheus, Larissa, Andressa ou Antoneli entram) -->
+                        <!-- Banner de Equipe Autenticada -->
                         <div id="bannerEquipeLogada" class="hidden items-center justify-between gap-2 bg-uni-dark text-white px-3.5 py-2.5 rounded-xl text-xs">
                             <div class="flex items-center gap-2 min-w-0">
                                 <i class="ph-fill ph-seal-check text-sky-300 text-base shrink-0"></i>
@@ -494,36 +499,55 @@
                             </select>
                         </div>
 
-                        <!-- Barra de Símbolos Matemáticos e Científicos -->
-                        <div class="space-y-1.5">
+                        <!-- Campo de Mensagem + Botão Retrátil de Símbolos Matemáticos Abaixo -->
+                        <div class="space-y-2">
                             <div class="flex items-center justify-between">
                                 <label for="chatTextoMensagem" class="block text-xs font-semibold text-slate-600">
                                     Mensagem ou Dúvida
                                 </label>
-                                <span class="text-[10px] text-slate-400">Clique para inserir símbolo:</span>
+                                <span class="text-[10px] text-slate-400" title="Use cifrões para fórmulas, ex: $\frac{1}{2}$">Aceita LaTeX: <code class="bg-slate-100 px-1 rounded text-uni-medium">$\frac{1}{2}$</code></span>
                             </div>
-                            <div class="flex flex-wrap gap-1 bg-uni-bg p-1.5 rounded-xl border border-uni-border">
-                                <button type="button" onclick="inserirSimboloChat('∫')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Integral">∫</button>
-                                <button type="button" onclick="inserirSimboloChat('∑')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Somatório">∑</button>
-                                <button type="button" onclick="inserirSimboloChat('√')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Raiz">√</button>
-                                <button type="button" onclick="inserirSimboloChat('π')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Pi">π</button>
-                                <button type="button" onclick="inserirSimboloChat('Δ')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Delta">Δ</button>
-                                <button type="button" onclick="inserirSimboloChat('→')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Reação / Tende a">→</button>
-                                <button type="button" onclick="inserirSimboloChat('²')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Ao quadrado">²</button>
-                                <button type="button" onclick="inserirSimboloChat('³')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Ao cubo">³</button>
-                                <button type="button" onclick="inserirSimboloChat('∞')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Infinito">∞</button>
-                                <button type="button" onclick="inserirSimboloChat('±')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Mais ou menos">±</button>
-                                <button type="button" onclick="inserirSimboloChat('≈')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Aproximadamente">≈</button>
-                                <button type="button" onclick="inserirSimboloChat('≤')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Menor ou igual">≤</button>
-                                <button type="button" onclick="inserirSimboloChat('≥')" class="px-2 py-0.5 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Maior ou igual">≥</button>
-                            </div>
+
                             <textarea 
                                 id="chatTextoMensagem" 
                                 rows="3"
                                 required
-                                placeholder="Escreva sua dúvida, compartilhe dicas de estudo ou responda a um colega..." 
+                                placeholder="Escreva sua dúvida ou use LaTeX entre $...$ (ex: $\frac{1}{2}$ ou $\int x^2 dx$)..." 
                                 class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl p-3.5 outline-none resize-none transition-all"
                             ></textarea>
+
+                            <!-- Botão Discreto para Exibir/Ocultar Símbolos Matemáticos (Abaixo da Caixa de Texto) -->
+                            <div class="flex items-center justify-between">
+                                <button 
+                                    type="button" 
+                                    id="btnToggleSimbolos"
+                                    onclick="alternarPainelSimbolos()" 
+                                    aria-expanded="false"
+                                    class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-bg hover:bg-uni-light/70 border border-uni-border px-2.5 py-1.5 rounded-lg transition-colors"
+                                >
+                                    <i class="ph-bold ph-math-operations text-sm"></i>
+                                    <span id="textoBtnToggleSimbolos">Mostrar símbolos matemáticos</span>
+                                    <i id="iconeSetaSimbolos" class="ph-bold ph-caret-down text-xs transition-transform"></i>
+                                </button>
+                            </div>
+
+                            <!-- Painel Oculto por Padrão de Caracteres Matemáticos e Científicos -->
+                            <div id="painelSimbolosMatematicos" class="hidden flex-wrap gap-1 bg-uni-bg p-2 rounded-xl border border-uni-border animate-[fadeIn_0.15s_ease-out]">
+                                <button type="button" onclick="inserirSimboloChat('∫')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Integral">∫</button>
+                                <button type="button" onclick="inserirSimboloChat('∑')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Somatório">∑</button>
+                                <button type="button" onclick="inserirSimboloChat('√')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Raiz">√</button>
+                                <button type="button" onclick="inserirSimboloChat('π')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Pi">π</button>
+                                <button type="button" onclick="inserirSimboloChat('Δ')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Delta">Δ</button>
+                                <button type="button" onclick="inserirSimboloChat('→')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Reação / Tende a">→</button>
+                                <button type="button" onclick="inserirSimboloChat('²')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Ao quadrado">²</button>
+                                <button type="button" onclick="inserirSimboloChat('³')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Ao cubo">³</button>
+                                <button type="button" onclick="inserirSimboloChat('∞')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Infinito">∞</button>
+                                <button type="button" onclick="inserirSimboloChat('±')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Mais ou menos">±</button>
+                                <button type="button" onclick="inserirSimboloChat('≈')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Aproximadamente">≈</button>
+                                <button type="button" onclick="inserirSimboloChat('≤')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Menor ou igual">≤</button>
+                                <button type="button" onclick="inserirSimboloChat('≥')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200 transition-colors" title="Maior ou igual">≥</button>
+                                <button type="button" onclick="inserirSimboloChat('$\\frac{}{}$')" class="px-2 py-1 rounded bg-white hover:bg-uni-light text-uni-medium font-mono text-[11px] font-bold border border-slate-200 transition-colors" title="Inserir fração em LaTeX">$\frac{a}{b}$</button>
+                            </div>
                         </div>
 
                         <button 
@@ -751,7 +775,7 @@
                         class="w-full text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none transition-all"
                     >
                     <p id="erroSenhaEquipe" class="hidden text-[11px] text-red-600 font-semibold">
-                        Senha não reconhecida.
+                        Senha não reconhecida. Tente novamente.
                     </p>
                 </div>
 
@@ -916,7 +940,7 @@
                     <p>Sua planilha pode conter 3 abas para controlar todo o site sem mexer no código HTML:</p>
                     <ul class="list-disc list-inside space-y-1">
                         <li><strong>Aba 1 (Acessos):</strong> Colunas <code>Data/Hora | Nome | RA | Curso | Trilha Clicada</code>.</li>
-                        <li><strong>Aba 2 (Chat):</strong> Colunas <code>ID | Area | Autor | Texto | Horario | CargoEquipe</code>.</li>
+                        <li><strong>Aba 2 (Chat):</strong> Colunas <code>ID | Area | Autor | Texto | Horario | IsTutor | CargoEquipe</code>.</li>
                         <li><strong>Aba 3 (Aulas):</strong> Colunas <code>ID | Area | Disciplina | Titulo | Modulo | Duracao | Professor | YoutubeId | PdfUrl</code> (Use <code>matematica</code>, <code>fisica</code> ou <code>quimica</code> na coluna <em>Area</em>).</li>
                     </ul>
                 </div>
@@ -967,10 +991,10 @@
          * CONFIGURAÇÕES INSTITUCIONAIS
          * =====================================================================
          */
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbw4lX6NEKmZUSGwo3g4Nxq6Ldhej1OGUhtJgQaMWDErANCss1vHywJr2TXMtgJ3_q3Rqw/exec";
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx3cuNDQ1930C2ok8DSlMiBWp679o2rthTCBlYsC21rto9dk57xTSCFzQ0fRWJhWr0mXQ/exec";
         const ADMIN_PASSWORD = "NCEGunicesumar2026";
 
-        // Contas rápidas da Equipe Docente e Coordenação (3 primeiras letras maiúsculas + unicesumar)
+        // Contas rápidas da Equipe Docente e Coordenação
         const CONTAS_EQUIPE = {
             "MATunicesumar": { nome: "Prof. Matheus", cargo: "Professor" },
             "LARunicesumar": { nome: "Profª. Larissa", cargo: "Professora" },
@@ -979,7 +1003,7 @@
         };
 
         /**
-         * 1. CATÁLOGO BASE DE VIDEOAULAS (Usado como fallback e complementado pela aba "Aulas" da planilha)
+         * 1. CATÁLOGO BASE DE VIDEOAULAS
          */
         const VIDEOAULAS_BASE = [
             // --- CURSO: MATEMÁTICA ---
@@ -1314,18 +1338,16 @@
             }
         ];
 
-        // Lista ativa de aulas (inicia com a base local e mescla com a aba "Aulas" da planilha)
         let VIDEOAULAS = [...VIDEOAULAS_BASE];
 
-        // Estado da Aplicação
         let estado = {
-            trilhaAtiva: null,        // null | 'matematica' | 'fisica' | 'quimica'
-            trilhaPendente: null,     // trilha clicada aguardando identificação
-            moduloSelecionado: 'todos', // 'todos' | '51/2026' | '52/2026' | '53/2026' | '54/2026' | '51/2027'...
+            trilhaAtiva: null,
+            trilhaPendente: null,
+            moduloSelecionado: 'todos',
             busca: '',
-            filtroChat: 'todas',      // 'todas' | 'matematica' | 'fisica' | 'quimica'
-            alunoAtual: null,         // { nome, ra, curso }
-            equipeAtual: null         // { nome, cargo } quando professor/coordenação faz login no chat
+            filtroChat: 'todas',
+            alunoAtual: null,
+            equipeAtual: null
         };
 
         const NOMES_TRILHAS = {
@@ -1683,7 +1705,6 @@
                 return `
                 <article onclick="abrirModalVideo(${video.id})" class="group cursor-pointer bg-white rounded-2xl border border-uni-border shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between">
                     <div>
-                        <!-- Thumbnail Estilizada -->
                         <div class="relative h-40 bg-gradient-to-br from-uni-dark via-uni-medium to-uni-vibrant p-5 flex flex-col justify-between text-white overflow-hidden">
                             <div class="flex items-center justify-between gap-2 relative z-10">
                                 <div class="flex items-center gap-1.5">
@@ -1705,7 +1726,6 @@
                             <i class="ph-fill ph-video-camera text-8xl text-white/5 absolute -right-3 -bottom-3 pointer-events-none"></i>
                         </div>
 
-                        <!-- Conteúdo do Card -->
                         <div class="p-5 space-y-2">
                             <h3 class="font-display font-bold text-base text-uni-dark group-hover:text-uni-vibrant transition-colors line-clamp-2">
                                 ${escaparHTML(video.titulo)}
@@ -1790,7 +1810,7 @@
         }
 
         /**
-         * 6. IDENTIFICAÇÃO DOCENTE/COORDENAÇÃO + NOTAÇÃO MATEMÁTICA + CHAT EM NUVEM
+         * 6. IDENTIFICAÇÃO DOCENTE/COORDENAÇÃO + NOTAÇÃO LATEX + CHAT EM NUVEM
          */
         function abrirModalLoginEquipe() {
             document.getElementById('inputSenhaEquipe').value = '';
@@ -1868,6 +1888,28 @@
             }
         }
 
+        function alternarPainelSimbolos() {
+            const painel = document.getElementById('painelSimbolosMatematicos');
+            const textoBtn = document.getElementById('textoBtnToggleSimbolos');
+            const iconeSeta = document.getElementById('iconeSetaSimbolos');
+            const btn = document.getElementById('btnToggleSimbolos');
+
+            const estaOculto = painel.classList.contains('hidden');
+            if (estaOculto) {
+                painel.classList.remove('hidden');
+                painel.classList.add('flex');
+                textoBtn.textContent = 'Ocultar símbolos matemáticos';
+                iconeSeta.classList.add('rotate-180');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                painel.classList.add('hidden');
+                painel.classList.remove('flex');
+                textoBtn.textContent = 'Mostrar símbolos matemáticos';
+                iconeSeta.classList.remove('rotate-180');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
         function inserirSimboloChat(simbolo) {
             const textarea = document.getElementById('chatTextoMensagem');
             const inicio = textarea.selectionStart || textarea.value.length;
@@ -1876,7 +1918,13 @@
 
             textarea.value = textoAtual.substring(0, inicio) + simbolo + textoAtual.substring(fim);
             textarea.focus();
-            textarea.selectionStart = textarea.selectionEnd = inicio + simbolo.length;
+
+            // Se inseriu template de fração LaTeX, posiciona cursor dentro das chaves do numerador
+            if (simbolo === '$\\frac{}{}$') {
+                textarea.selectionStart = textarea.selectionEnd = inicio + 7;
+            } else {
+                textarea.selectionStart = textarea.selectionEnd = inicio + simbolo.length;
+            }
         }
 
         let mensagensNuvemCache = [];
@@ -1895,7 +1943,6 @@
                 const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim());
                 const dados = await resposta.json();
 
-                // Suporta tanto o formato antigo (array direto do chat) quanto o novo objeto { chat, aulas }
                 if (Array.isArray(dados)) {
                     mensagensNuvemCache = dados;
                 } else if (dados && typeof dados === 'object') {
@@ -1917,7 +1964,6 @@
                             pdfUrl: String(a.pdfUrl || '').trim()
                         }));
 
-                        // Mescla aulas da planilha evitando duplicidade de ID
                         const idsPlanilha = new Set(aulasPlanilha.map(x => x.id));
                         VIDEOAULAS = [...aulasPlanilha, ...VIDEOAULAS_BASE.filter(b => !idsPlanilha.has(b.id))];
 
@@ -2055,9 +2101,7 @@
                             </div>
                             <span class="text-[11px] text-slate-400">${escaparHTML(String(msg.horario))}</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed break-words">
-                            ${escaparHTML(String(msg.texto))}
-                        </p>
+                        <p class="mensagem-texto-latex text-xs sm:text-sm text-slate-600 leading-relaxed break-words whitespace-pre-line">${escaparHTML(String(msg.texto))}</p>
                         <div class="pt-1">
                             <button 
                                 onclick="responderMensagem('${escaparHTML(String(msg.autor))}', '${msg.area}')" 
@@ -2071,6 +2115,19 @@
                 </div>
                 `;
             }).join('');
+
+            // Converte automaticamente fórmulas LaTeX ($...$ e $$...$$) usando KaTeX
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(container, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                        { left: '\\(', right: '\\)', display: false },
+                        { left: '\\[', right: '\\]', display: true }
+                    ],
+                    throwOnError: false
+                });
+            }
 
             container.scrollTop = container.scrollHeight;
         }
