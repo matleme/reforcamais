@@ -1873,7 +1873,7 @@
             fecharModalLoginEquipe();
             atualizarInterfaceEquipeChat();
             atualizarBadgeAlunoHeader();
-            renderizarChatComunidade();
+            ;
             mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})! Acesso total liberado.`);
         }
 
@@ -1892,7 +1892,7 @@
             atualizarInterfaceEquipeChat();
             atualizarBadgeAlunoHeader();
             preencherAutorChatSeIdentificado();
-            renderizarChatComunidade();
+            ;
             voltarParaInicio();
             mostrarToast('Sessão docente encerrada.');
         }
@@ -2016,7 +2016,7 @@
                 console.warn('Erro ao sincronizar com a planilha:', e);
             }
 
-            renderizarChatComunidade();
+            ;
         }
 
         function extrairYoutubeId(valor) {
@@ -2060,13 +2060,13 @@
                 return;
             }
 
-            renderizarChatComunidade();
+            ;
         }
 
         function filtrarChatDisciplina(filtro) {
             if (estado.trilhaAtiva) {
                 estado.filtroChat = estado.trilhaAtiva;
-                renderizarChatComunidade();
+                ;
                 return;
             }
 
@@ -2084,7 +2084,7 @@
                 document.getElementById('chatSelectDisciplina').value = filtro;
             }
 
-            renderizarChatComunidade();
+            ;
         }
 
         function renderizarChatComunidade() {
@@ -2136,9 +2136,10 @@
                                     ${escaparHTML(String(msg.autor))}
                                 </span>
                                 ${isDestaqueEquipe ? `<span class="px-2 py-0.5 ${badgeCargoClass} text-[10px] font-bold rounded-md uppercase tracking-wide flex items-center gap-1"><i class="ph-fill ph-seal-check"></i> ${escaparHTML(cargoEquipe)}</span>` : ''}
+                                ${!isDestaqueEquipe ? `
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${infoArea.badgeClass}">
                                     ${infoArea.label}
-                                </span>
+                                </span>` : ''}
                             </div>
                             <div class="flex items-center gap-2">
                                 <span class="text-[11px] text-slate-400">${escaparHTML(String(msg.horario))}</span>
