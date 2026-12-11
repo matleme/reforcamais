@@ -2589,6 +2589,16 @@
             const modal = document.getElementById('modalVideo');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+
+            // Garante que o foco fique no modal (ou no campo de anotações, se aberto)
+            if (painelAnotacoesAberto) {
+                setTimeout(() => textareaNotas.focus(), 50);
+            } else {
+                const containerModal = document.getElementById('modalVideoContainer');
+                containerModal.setAttribute('tabindex', '-1');
+                containerModal.focus();
+            }
+        }
         }
 
         function aplicarEstadoPainelAnotacoes(abrir) {
@@ -4359,12 +4369,13 @@
 
         function fecharModaisAbertosPorEsc() {
             const modais = [
-                { id: 'modalConfirmarSaidaNotas', fechar: fecharModalConfirmarSaidaNotas },
-                { id: 'modalIdentificacao', fechar: fecharModalIdentificacao },
-                { id: 'modalVideo', fechar: fecharModalVideo },
-                { id: 'modalLoginEquipe', fechar: fecharModalLoginEquipe },
-                { id: 'modalLoginAdmin', fechar: fecharModalLoginAdmin },
-                { id: 'modalAnalytics', fechar: fecharModalAnalytics }
+                { id: 'modalConfirmarSaidaNotas', fechar: () => fecharModalConfirmarSaidaNotas() },
+                { id: 'modalIdentificacao', fechar: () => fecharModalIdentificacao() },
+                { id: 'modalVideo', fechar: () => fecharModalVideo(false) },
+                { id: 'modalFeedback', fechar: () => fecharModalFeedback() },
+                { id: 'modalLoginEquipe', fechar: () => fecharModalLoginEquipe() },
+                { id: 'modalLoginAdmin', fechar: () => fecharModalLoginAdmin() },
+                { id: 'modalAnalytics', fechar: () => fecharModalAnalytics() }
             ];
 
             for (const m of modais) {
@@ -4518,7 +4529,15 @@
             }
         });
 
-
+        // Recupera o foco para a janela principal caso o iframe do YouTube capture o clique
+        window.addEventListener('blur', () => {
+            setTimeout(() => {
+                if (document.activeElement && document.activeElement.id === 'iframeYoutube') {
+                    window.focus();
+                }
+            }, 300);
+        });
+        
         /**
          * 11. AVALIAÇÃO POR ESTRELAS NAS VIDEOAULAS -> GOOGLE SHEETS
          */
