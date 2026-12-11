@@ -744,37 +744,25 @@
                                 </button>
                             </div>
 
-                            <!-- Campo de Texto das Anotações -->
-                        <textarea 
-                            id="textareaAnotacoesAula" 
-                            rows="9"
-                            oninput="aoDigitarAnotacaoAula()"
-                            placeholder="Faça suas anotações neste espaço. Você poderá baixá-las em pdf"
-                            class="w-full text-xs sm:text-sm bg-white border border-uni-border focus:border-uni-vibrant rounded-xl p-3 outline-none resize-y leading-relaxed transition-all"
-                        ></textarea>
+                            <!-- Campo de Texto da Mensagem do Chat -->
+                            <textarea 
+                                id="chatTextoMensagem" 
+                                rows="4"
+                                required
+                                oninput="atualizarPreviewLatexChat()"
+                                onkeydown="lidarTecladoChat(event)"
+                                placeholder="Escreva sua dúvida ou resposta. Use $...$ para fórmulas LaTeX ou os botões abaixo. (Ctrl+Enter envia)"
+                                class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl p-3 outline-none resize-none transition-all"
+                            ></textarea>
 
-                        <!-- Botão Discreto à Direita para Ocultar/Mostrar Pré-visualização (só aparece com LaTeX) -->
-                        <div id="barraTogglePreviewNotas" class="hidden justify-end">
-                            <button 
-                                type="button" 
-                                id="btnTogglePreviewNotas"
-                                onclick="alternarVisibilidadePreviewNotas()" 
-                                aria-expanded="true"
-                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-sky-50 hover:bg-sky-100/80 border border-sky-200/80 transition-colors cursor-pointer"
-                            >
-                                <i id="iconeTogglePreviewNotas" class="ph-bold ph-eye-slash text-xs"></i>
-                                <span id="textoTogglePreviewNotas">Ocultar pré-visualização</span>
-                            </button>
-                        </div>
-
-                        <!-- Pré-visualização em tempo real do LaTeX nas Anotações -->
-                        <div id="containerPreviewLatexNotas" class="hidden bg-white border border-sky-200 rounded-xl p-3 space-y-1">
-                            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-uni-medium">
-                                <span class="flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pré-visualização</span>
-                                <span id="avisoCifraoLatexNotas" class="hidden text-amber-600 font-semibold normal-case">Feche o $</span>
+                            <!-- Pré-visualização em tempo real do LaTeX no Chat -->
+                            <div id="containerPreviewLatex" class="hidden bg-sky-50/70 border border-sky-200 rounded-xl p-3 space-y-1">
+                                <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-uni-medium">
+                                    <span class="flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pré-visualização</span>
+                                    <span id="avisoCifraoLatex" class="hidden text-amber-600 font-semibold normal-case">Feche o $</span>
+                                </div>
+                                <div id="conteudoPreviewLatex" class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words whitespace-pre-line"></div>
                             </div>
-                            <div id="conteudoPreviewLatexNotas" class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words whitespace-pre-line max-h-32 overflow-y-auto"></div>
-                        </div>
 
                             <!-- Barra de Ferramentas Matemáticas: Símbolos Diretos + Atalhos LaTeX Visuais -->
                             <div class="flex flex-wrap items-center gap-1.5">
@@ -1205,6 +1193,20 @@
                             class="w-full text-xs sm:text-sm bg-white border border-uni-border focus:border-uni-vibrant rounded-xl p-3 outline-none resize-y leading-relaxed transition-all"
                         ></textarea>
 
+                        <!-- Botão Discreto à Direita para Ocultar/Mostrar Pré-visualização (só aparece com LaTeX) -->
+                        <div id="barraTogglePreviewNotas" class="hidden justify-end">
+                            <button 
+                                type="button" 
+                                id="btnTogglePreviewNotas"
+                                onclick="alternarVisibilidadePreviewNotas()" 
+                                aria-expanded="true"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-sky-50 hover:bg-sky-100/80 border border-sky-200/80 transition-colors cursor-pointer"
+                            >
+                                <i id="iconeTogglePreviewNotas" class="ph-bold ph-eye-slash text-xs"></i>
+                                <span id="textoTogglePreviewNotas">Ocultar pré-visualização</span>
+                            </button>
+                        </div>
+
                         <!-- Pré-visualização em tempo real do LaTeX nas Anotações -->
                         <div id="containerPreviewLatexNotas" class="hidden bg-white border border-sky-200 rounded-xl p-3 space-y-1">
                             <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-uni-medium">
@@ -1214,7 +1216,6 @@
                             <div id="conteudoPreviewLatexNotas" class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words whitespace-pre-line max-h-32 overflow-y-auto"></div>
                         </div>
                     </div>
-
                     <!-- Rodapé do Caderno: Limpar + Download PDF -->
                     <div class="pt-3 border-t border-uni-border flex items-center justify-between gap-2">
                         <button 
@@ -2074,6 +2075,7 @@
         function inicializarRenderizacaoKatex() {
             renderizarChatComunidade({ forcarScroll: true });
             renderizarGridAtalhosLatex();
+            renderizarGridAtalhosLatexNotas();
         }
 
         /**
