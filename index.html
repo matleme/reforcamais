@@ -3082,6 +3082,34 @@
             });
         }
 
+        function formatarLinksDeAulasNoTexto(textoEscapado) {
+            // Detecta URLs que contenham ?curso=...&aula=ID ou &aula=ID
+            const regexUrlAula = /(https?:\/\/[^\s<]+?[?&]aula=(\d+)[^\s<]*)/gi;
+        
+            return textoEscapado.replace(regexUrlAula, (urlCompleta, _grupoUrl, idStr) => {
+                const aulaId = Number(idStr);
+                const video = VIDEOAULAS.find(v => v.id === aulaId);
+        
+                if (!video) {
+                    return `<a href="${urlCompleta}" target="_blank" class="text-uni-vibrant underline break-all">${urlCompleta}</a>`;
+                }
+        
+                const infoArea = NOMES_TRILHAS[video.area] || NOMES_TRILHAS.matematica;
+                return `
+                    <button 
+                        type="button" 
+                        onclick="iniciarAcessoTrilha('${video.area}', ${video.id})" 
+                        class="my-1.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-uni-light/90 hover:bg-sky-200/80 border border-sky-300 text-uni-dark text-xs font-bold transition-all shadow-2xs text-left"
+                        title="Clique para abrir esta videoaula"
+                    >
+                        <i class="ph-fill ph-play-circle text-lg text-uni-vibrant shrink-0"></i>
+                        <span class="truncate max-w-[260px] sm:max-w-xs">${escaparHTML(video.titulo)}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-white text-[10px] font-bold text-uni-medium shrink-0">${infoArea.label}</span>
+                    </button>
+                `;
+            });
+        }
+        
         function renderizarChatComunidade(opcoes = {}) {
             const { forcarScroll = false } = opcoes;
             const container = document.getElementById('listaMensagensChat');
@@ -3194,7 +3222,7 @@
                                 </button>` : ''}
                             </div>
                         </div>
-                        <p class="mensagem-texto-latex text-xs sm:text-sm text-slate-600 leading-relaxed break-words whitespace-pre-line">${escaparHTML(String(msg.texto))}</p>
+                        <p class="mensagem-texto-latex text-xs sm:text-sm text-slate-600 leading-relaxed break-words whitespace-pre-line">${formatarLinksDeAulasNoTexto(escaparHTML(String(msg.texto)))}</p>
                         <div class="pt-1 flex items-center gap-4">
                             <button 
                                 type="button"
