@@ -4525,9 +4525,11 @@
 
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
+                event.preventDefault();
+                event.stopPropagation();
                 fecharModaisAbertosPorEsc();
             }
-        });
+        }, true);
 
         // Recupera o foco para a janela principal caso o iframe do YouTube capture o clique
         window.addEventListener('blur', () => {
