@@ -2599,7 +2599,7 @@
                 containerModal.focus();
             }
         }
-        }
+        
 
         function aplicarEstadoPainelAnotacoes(abrir) {
             painelAnotacoesAberto = abrir;
@@ -4525,9 +4525,25 @@
 
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
-                event.preventDefault();
-                event.stopPropagation();
-                fecharModaisAbertosPorEsc();
+                const idsModais = [
+                    'modalConfirmarSaidaNotas',
+                    'modalIdentificacao',
+                    'modalVideo',
+                    'modalFeedback',
+                    'modalLoginEquipe',
+                    'modalLoginAdmin',
+                    'modalAnalytics'
+                ];
+                const algumAberto = idsModais.some(id => {
+                    const el = document.getElementById(id);
+                    return el && !el.classList.contains('hidden');
+                });
+
+                if (algumAberto) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    fecharModaisAbertosPorEsc();
+                }
             }
         }, true);
 
