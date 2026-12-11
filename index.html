@@ -1296,23 +1296,42 @@
     <div id="modalFeedback" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out] my-auto">
             <!-- Cabeçalho -->
-            <div class="bg-gradient-to-r from-uni-dark to-uni-medium text-white px-6 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
-                        <i class="ph-bold ph-star-four text-xl text-sky-300"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-display font-bold text-base sm:text-lg leading-tight">
-                            Sua opinião ajuda o REFORÇA+
-                        </h3>
-                        <p class="text-xs text-sky-200 mt-0.5">
-                            Leva menos de 2 minutos
-                        </p>
-                    </div>
+            <div class="bg-uni-dark text-white px-5 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="modalBadgeArea" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-uni-vibrant text-white shrink-0"></span>
+                    <h3 id="modalTituloAula" class="font-display font-bold text-sm sm:text-base truncate">Título da Aula</h3>
                 </div>
-                <button type="button" onclick="fecharModalFeedback()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
-                    <i class="ph-bold ph-x text-base"></i>
-                </button>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <!-- Bloco de Avaliação por Estrelas (visível apenas para alunos identificados) -->
+                    <div id="containerAvaliacaoAula" class="hidden items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-xl">
+                        <span id="labelAvaliacaoAula" class="hidden md:inline text-[11px] font-semibold text-sky-200 select-none">
+                            Avaliar aula:
+                        </span>
+                        <div id="estrelasAvaliacaoAula" class="flex items-center gap-0.5" onmouseleave="restaurarHoverEstrelasAula()">
+                            <button type="button" onclick="avaliarAula(1)" onmouseenter="previewHoverEstrelasAula(1)" data-estrela="1" title="1 estrela — Muito fraca" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                            <button type="button" onclick="avaliarAula(2)" onmouseenter="previewHoverEstrelasAula(2)" data-estrela="2" title="2 estrelas — Regular" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                            <button type="button" onclick="avaliarAula(3)" onmouseenter="previewHoverEstrelasAula(3)" data-estrela="3" title="3 estrelas — Boa" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                            <button type="button" onclick="avaliarAula(4)" onmouseenter="previewHoverEstrelasAula(4)" data-estrela="4" title="4 estrelas — Muito boa" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                            <button type="button" onclick="avaliarAula(5)" onmouseenter="previewHoverEstrelasAula(5)" data-estrela="5" title="5 estrelas — Excelente!" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Botão Fechar -->
+                    <button type="button" onclick="fecharModalVideo()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors shrink-0">
+                        <i class="ph-bold ph-x text-base"></i>
+                    </button>
+                </div>
             </div>
 
             <!-- Formulário -->
@@ -1470,7 +1489,7 @@
          * CONFIGURAÇÕES INSTITUCIONAIS (Credenciais movidas para o Apps Script)
          * =====================================================================
          */
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxbIne7Mb0dPJoGRP6f8LqYcBPHUiERCefgi6n2TAFNwM2LXXIvCJ4b2z2ZSSfFYweBtg/exec";
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwPeHP4mNj6KzdHoZ-j-DT5DSVOOMXT78Nf2-nCl48wSM1JQWQnnRvyga5CEMhVt0lDsw/exec";
 
         /**
          * ATALHOS VISUAIS LATEX (ESTILO WORD EQUATION)
@@ -2674,6 +2693,15 @@
         .notes-content { white-space: pre-wrap; font-size: 14.5px; color: #0f172a; word-wrap: break-word; }
         .footer { margin-top: 40px; padding-top: 10px; border-top: 1px solid #cbd5e1; font-size: 11px; color: #64748b; text-align: center; }
         @media print { body { padding: 16px 24px; } }
+        @keyframes starPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.42) rotate(-10deg); }
+            75% { transform: scale(0.92) rotate(4deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .animate-star-pop {
+            animation: starPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
     </style>
 </head>
 <body>
