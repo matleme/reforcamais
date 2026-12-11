@@ -840,6 +840,11 @@
                     </p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button id="btnCopiarLinkAula" onclick="copiarLinkAulaAtual()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold flex items-center gap-2 transition-colors" title="Copiar link direto para compartilhar esta aula">
+                        <i class="ph-bold ph-link text-base text-uni-medium"></i>
+                        <span>Copiar Link</span>
+                    </button>
                     <button id="btnBaixarPdfModal" onclick="baixarMaterialSimulado()" class="px-4 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center gap-2 transition-colors">
                         <i class="ph-bold ph-file-pdf text-base text-uni-medium"></i>
                         <span>Material de Apoio (PDF)</span>
@@ -1892,11 +1897,21 @@
          * 5. PLAYER DE VIDEOAULA EM MODAL
          */
         let pdfAtualDoModal = '';
+        let videoAtualDoModal = null;
         function abrirModalVideo(videoId) {
             const video = VIDEOAULAS.find(v => v.id === videoId);
             if (!video) return;
 
+            videoAtualDoModal = video;
             pdfAtualDoModal = video.pdfUrl || '';
+
+            // Atualiza a URL com os parâmetros da aula sem recarregar a página
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('curso', video.area);
+                url.searchParams.set('aula', video.id);
+                window.history.replaceState({}, '', url);
+            } catch (e) {}
 
             const btnPdf = document.getElementById('btnBaixarPdfModal');
             if (pdfAtualDoModal) {
@@ -1922,8 +1937,15 @@
         function fecharModalVideo() {
             const modal = document.getElementById('modalVideo');
             document.getElementById('iframeYoutube').src = '';
+            videoAtualDoModal = null;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('aula');
+                window.history.replaceState({}, '', url);
+            } catch (e) {}
         }
 
         document.getElementById('modalVideo').addEventListener('click', function(e) {
@@ -1946,7 +1968,28 @@
 
             mostrarToast('Download do material de apoio (PDF) iniciado!');
         }
+        async function copiarLinkAulaAtual() {
+            if (!videoAtualDoModal) return;
 
+            const url = new URL(window.location.href);
+            url.searchParams.set('curso', videoAtualDoModal.area);
+            url.searchParams.set('aula', videoAtualDoModal.id);
+            const linkCompartilhavel = url.toString();
+
+            try {
+                await navigator.clipboard.writeText(linkCompartilhavel);
+                mostrarToast('Link da aula copiado! Cole no chat ou envie aos alunos.');
+            } catch (err) {
+                // Fallback para navegadores sem suporte à Clipboard API
+                const inputTemp = document.createElement('input');
+                inputTemp.value = linkCompartilhavel;
+                document.body.appendChild(inputTemp);
+                inputTemp.select();
+                document.execCommand('copy');
+                document.body.removeChild(inputTemp);
+                mostrarToast('Link da aula copiado!');
+            }
+        }
         /**
          * 6. IDENTIFICAÇÃO DOCENTE/COORDENAÇÃO (SERVER-SIDE) + ATALHOS LATEX + CHAT EM NUVEM
          */
@@ -3192,15 +3235,35 @@
             }
         });
 
+        
         // Inicialização
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
             obterClientId();
             atualizarBadgeAlunoHeader();
             atualizarInterfaceEquipeChat();
             preencherAutorChatSeIdentificado();
             renderizarGridAtalhosLatex();
-            carregarDadosDaPlanilha();
+            await carregarDadosDaPlanilha();
             setInterval(carregarDadosDaPlanilha, 5000);
+
+            // Verifica se a página foi aberta através de um link direto (?curso=matematica&aula=5)
+            const params = new URLSearchParams(window.location.search);
+            const cursoLink = (params.get('curso') || '').toLowerCase();
+            const aulaIdParam = params.get('aula');
+
+            if (aulaIdParam !== null) {
+                const aulaId = Number(aulaIdParam);
+                const videoEncontrado = VIDEOAULAS.find(v => v.id === aulaId);
+                const trilhaDestino = NOMES_TRILHAS[cursoLink]
+                    ? cursoLink
+                    : (videoEncontrado ? videoEncontrado.area : null);
+
+                if (trilhaDestino) {
+                    iniciarAcessoTrilha(trilhaDestino, videoEncontrado ? aulaId : null);
+                }
+            } else if (NOMES_TRILHAS[cursoLink]) {
+                iniciarAcessoTrilha(cursoLink);
+            }
 
             // Reavalia destaques de menção ao digitar no campo Seu Nome / Curso
             const inputNomeChat = document.getElementById('chatInputNome');
