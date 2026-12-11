@@ -3088,8 +3088,8 @@
         }
 
         function formatarLinksDeAulasNoTexto(textoEscapado) {
-            // 1. Detecta links de videoaulas da plataforma (?curso=...&aula=ID ou &amp;aula=ID)
-            const regexUrlAula = /(https?:\/\/[^\s<]+?[?&](?:amp;)?(?:curso=([a-z]+)&(?:amp;)?)?aula=(\d+)[^\s<]*)/gi;
+            // 1. Detecta qualquer link com ?aula=ID ou &aula=ID (com ou sem &amp;)
+            const regexUrlAula = /(https?:\/\/[^\s"'<>]+?[?&](?:amp;)?(?:curso=([a-z]+)&(?:amp;)?)?aula=(\d+)[^\s"'<>]*)/gi;
 
             let resultado = textoEscapado.replace(regexUrlAula, (urlCompleta, _grupoUrl, cursoParam, idStr) => {
                 const aulaId = Number(idStr);
@@ -3100,9 +3100,9 @@
                     return `
                         <button 
                             type="button" 
-                            onclick="iniciarAcessoTrilha('${video.area}', ${video.id})" 
-                            class="my-1.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-uni-light hover:bg-sky-200/80 border border-sky-300 text-uni-dark text-xs font-bold transition-all shadow-2xs text-left cursor-pointer"
-                            title="Clique para abrir esta videoaula"
+                            onclick="abrirModalVideo(${video.id})" 
+                            class="my-1.5 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-uni-light hover:bg-sky-200/80 border border-sky-300 text-uni-dark text-xs font-bold transition-all shadow-2xs text-left cursor-pointer"
+                            title="Clique para assistir em popup"
                         >
                             <i class="ph-fill ph-play-circle text-lg text-uni-vibrant shrink-0"></i>
                             <span class="truncate max-w-[240px] sm:max-w-xs">${escaparHTML(video.titulo)}</span>
@@ -3111,20 +3111,26 @@
                     `;
                 }
 
-                // Fallback caso o ID da aula não esteja no catálogo atual (ex: aula=1)
+                // Caso o ID da aula não exista no catálogo (ex: aula=1 que foi removida), abre a primeira aula disponível do curso
                 const areaFallback = (cursoParam && NOMES_TRILHAS[cursoParam.toLowerCase()]) ? cursoParam.toLowerCase() : 'matematica';
+                const primeiraAulaDoCurso = VIDEOAULAS.find(v => v.area === areaFallback);
                 const infoFallback = NOMES_TRILHAS[areaFallback];
-                return `
-                    <button 
-                        type="button" 
-                        onclick="iniciarAcessoTrilha('${areaFallback}')" 
-                        class="my-1.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-uni-light hover:bg-sky-200/80 border border-sky-300 text-uni-dark text-xs font-bold transition-all shadow-2xs text-left cursor-pointer"
-                        title="Abrir trilha de ${infoFallback.label}"
-                    >
-                        <i class="ph-fill ph-play-circle text-lg text-uni-vibrant shrink-0"></i>
-                        <span>Acessar Videoaula #${aulaId} (${infoFallback.label})</span>
-                    </button>
-                `;
+
+                if (primeiraAulaDoCurso) {
+                    return `
+                        <button 
+                            type="button" 
+                            onclick="abrirModalVideo(${primeiraAulaDoCurso.id})" 
+                            class="my-1.5 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-uni-light hover:bg-sky-200/80 border border-sky-300 text-uni-dark text-xs font-bold transition-all shadow-2xs text-left cursor-pointer"
+                            title="Abrir videoaula em popup"
+                        >
+                            <i class="ph-fill ph-play-circle text-lg text-uni-vibrant shrink-0"></i>
+                            <span>Assistir Aula de ${infoFallback.label}</span>
+                        </button>
+                    `;
+                }
+
+                return urlCompleta;
             });
 
             // 2. Transforma quaisquer outros links HTTP/HTTPS comuns em links clicáveis
