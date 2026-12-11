@@ -2432,7 +2432,7 @@
                 return;
             }
 
-            anotacoesBaixadasNestaSessao = true;
+            
             const statusEl = document.getElementById('statusSalvamentoAnotacao');
             if (statusEl) statusEl.textContent = 'PDF gerado! Suas anotações estão seguras.';
 
@@ -2449,7 +2449,7 @@
                 mostrarToast('Permita pop-ups no navegador para gerar o PDF das anotações.');
                 return;
             }
-
+            anotacoesBaixadasNestaSessao = true;
             janelaPdf.document.write(`<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -2898,6 +2898,7 @@
 
         let mensagensNuvemCache = [];
         let idsMensagensExcluidas = new Set();
+        let estadosFixacaoPendentes = new Map();
         let bloqueioSincronizacao = false;
         let primeiraCargaChatConcluida = false;
 
@@ -2913,6 +2914,18 @@
                 `;
             }
 
+            const mesclarMensagensNuvem = (lista) => {
+                return lista
+                    .filter(m => !idsMensagensExcluidas.has(String(m.id)))
+                    .map(m => {
+                        const idStr = String(m.id);
+                        if (typeof estadosFixacaoPendentes !== 'undefined' && estadosFixacaoPendentes.has(idStr)) {
+                            return { ...m, fixada: estadosFixacaoPendentes.get(idStr) };
+                        }
+                        return m;
+                    });
+            };
+
             try {
                 const urlComCacheBust = `${GOOGLE_SHEETS_WEBHOOK_URL.trim()}?t=${Date.now()}`;
                 const resposta = await fetch(urlComCacheBust);
@@ -2921,10 +2934,10 @@
                 if (bloqueioSincronizacao) return;
 
                 if (Array.isArray(dados)) {
-                    mensagensNuvemCache = dados.filter(m => !idsMensagensExcluidas.has(String(m.id)));
+                    mensagensNuvemCache = mesclarMensagensNuvem(dados);
                 } else if (dados && typeof dados === 'object') {
                     if (Array.isArray(dados.chat)) {
-                        mensagensNuvemCache = dados.chat.filter(m => !idsMensagensExcluidas.has(String(m.id)));
+                        mensagensNuvemCache = mesclarMensagensNuvem(dados.chat);
                     }
                     if (Array.isArray(dados.aulas) && dados.aulas.length > 0) {
                         const aulasPlanilha = dados.aulas.map((a, idx) => ({
@@ -3082,9 +3095,11 @@
             const qtdCardsAntes = container.querySelectorAll('[data-msg-card="true"]').length;
 
             const areaAtiva = estado.trilhaAtiva ? estado.trilhaAtiva : estado.filtroChat;
-            const filtradas = areaAtiva === 'todas'
+            const filtradas = (areaAtiva === 'todas'
                 ? todas
-                : todas.filter(m => m.area === areaAtiva);
+                : todas.filter(m => m.area === areaAtiva))
+                .slice()
+                .sort((a, b) => (b.fixada ? 1 : 0) - (a.fixada ? 1 : 0));
 
             contador.textContent = `${filtradas.length} ${filtradas.length === 1 ? 'mensagem' : 'mensagens'}`;
 
@@ -3297,20 +3312,20 @@
         }
         async function alternarFixarMensagemChat(idMensagem) {
             if (!estado.equipeAtual) return;
-
+        
             const idStr = String(idMensagem);
             const msg = mensagensNuvemCache.find(m => String(m.id) === idStr);
             if (!msg) return;
-
+        
             const novoEstadoFixada = !Boolean(msg.fixada);
             msg.fixada = novoEstadoFixada;
-            bloqueioSincronizacao = true;
-            renderizarChatComunidade({ forcarScroll: novoEstadoFixada });
-
+            estadosFixacaoPendentes.set(idStr, novoEstadoFixada);
+        
+            renderizarChatComunidade({ forcarScroll: false });
+        
             try {
-                await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
                     method: 'POST',
-                    mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
                         tipo: 'fixar_chat',
@@ -3319,13 +3334,23 @@
                         senha: estado.equipeAtual.senhaModeracao || ''
                     })
                 });
-                mostrarToast(novoEstadoFixada ? 'Mensagem fixada no topo do chat!' : 'Mensagem desafixada.');
+        
+                const resultado = await resposta.json();
+                if (resultado && resultado.status === 'fixado_atualizado') {
+                    mostrarToast(novoEstadoFixada ? 'Mensagem fixada no topo do chat!' : 'Mensagem desafixada.');
+                } else {
+                    throw new Error('Não autorizado ou erro no servidor');
+                }
             } catch (e) {
+                // Reverte visualmente se falhar no servidor
+                msg.fixada = !novoEstadoFixada;
+                estadosFixacaoPendentes.delete(idStr);
+                renderizarChatComunidade();
                 mostrarToast('Erro ao sincronizar fixação com a planilha.');
             } finally {
                 setTimeout(() => {
-                    bloqueioSincronizacao = false;
-                }, 5000);
+                    estadosFixacaoPendentes.delete(idStr);
+                }, 8000);
             }
         }
         function obterCurtidasLocais() {
