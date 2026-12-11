@@ -615,7 +615,7 @@
                         </div>
                         <p id="chatSubtituloPrincipal" class="text-xs sm:text-sm text-sky-100/90 mt-0.5 flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-                            <span id="chatTextoSubtitulo">Chat de interação para tirar dúvidas com seus colegas e professores</span>
+                            <span id="chatTextoSubtitulo">Espaço de interação para tirar conversar e dúvidas </span>
                         </p>
                     </div>
                 </div>
@@ -1536,7 +1536,7 @@
                             Avalie sua experiência no Reforça+
                         </h3>
                         <p class="text-xs text-sky-200 mt-0.5">
-                            Sua opinião ajuda a aprimorar nossos materiais de apoio
+                            Sua opinião ajudará a aprimorar nossos materiais de apoio
                         </p>
                     </div>
                 </div>
@@ -3915,7 +3915,7 @@
         
                 const resultado = await resposta.json();
                 if (resultado && resultado.status === 'fixado_atualizado') {
-                    mostrarToast(novoEstadoFixada ? 'Mensagem fixada no topo do chat!' : 'Mensagem desafixada.');
+                    mostrarToast(novoEstadoFixada ? 'Mensagem fixada no topo do chat!' : 'Mensagem desfixada.');
                 } else {
                     throw new Error('Não autorizado ou erro no servidor');
                 }
