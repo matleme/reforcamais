@@ -3088,8 +3088,8 @@
         }
 
         function formatarLinksDeAulasNoTexto(textoEscapado) {
-            // 1. Detecta links de videoaulas da plataforma (?curso=...&aula=ID ou &aula=ID)
-            const regexUrlAula = /(https?:\/\/[^\s<]+?[?&](?:curso=([a-z]+)&)?aula=(\d+)[^\s<]*)/gi;
+            // 1. Detecta links de videoaulas da plataforma (?curso=...&aula=ID ou &amp;aula=ID)
+            const regexUrlAula = /(https?:\/\/[^\s<]+?[?&](?:amp;)?(?:curso=([a-z]+)&(?:amp;)?)?aula=(\d+)[^\s<]*)/gi;
 
             let resultado = textoEscapado.replace(regexUrlAula, (urlCompleta, _grupoUrl, cursoParam, idStr) => {
                 const aulaId = Number(idStr);
