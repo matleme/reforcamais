@@ -744,24 +744,37 @@
                                 </button>
                             </div>
 
-                            <textarea 
-                                id="chatTextoMensagem" 
-                                rows="3"
-                                required
-                                oninput="atualizarPreviewLatexChat()"
-                                onkeydown="lidarTecladoChat(event)"
-                                placeholder="Envie sua mensagem..." 
-                                class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl p-3.5 outline-none resize-none transition-all"
-                            ></textarea>
+                            <!-- Campo de Texto das Anotações -->
+                        <textarea 
+                            id="textareaAnotacoesAula" 
+                            rows="9"
+                            oninput="aoDigitarAnotacaoAula()"
+                            placeholder="Faça suas anotações neste espaço. Você poderá baixá-las em pdf"
+                            class="w-full text-xs sm:text-sm bg-white border border-uni-border focus:border-uni-vibrant rounded-xl p-3 outline-none resize-y leading-relaxed transition-all"
+                        ></textarea>
 
-                            <!-- Pré-visualização em tempo real do LaTeX -->
-                            <div id="containerPreviewLatex" class="hidden bg-sky-50/80 border border-sky-200 rounded-xl p-3 space-y-1 animate-[fadeIn_0.15s_ease-out]">
-                                <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-uni-medium">
-                                    <span class="flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pré-visualização da Fórmula</span>
-                                    <span id="avisoCifraoLatex" class="hidden text-amber-600 font-semibold normal-case">Dica: feche o $ para renderizar</span>
-                                </div>
-                                <div id="conteudoPreviewLatex" class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words whitespace-pre-line pt-0.5"></div>
+                        <!-- Botão Discreto à Direita para Ocultar/Mostrar Pré-visualização (só aparece com LaTeX) -->
+                        <div id="barraTogglePreviewNotas" class="hidden justify-end">
+                            <button 
+                                type="button" 
+                                id="btnTogglePreviewNotas"
+                                onclick="alternarVisibilidadePreviewNotas()" 
+                                aria-expanded="true"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-sky-50 hover:bg-sky-100/80 border border-sky-200/80 transition-colors cursor-pointer"
+                            >
+                                <i id="iconeTogglePreviewNotas" class="ph-bold ph-eye-slash text-xs"></i>
+                                <span id="textoTogglePreviewNotas">Ocultar pré-visualização</span>
+                            </button>
+                        </div>
+
+                        <!-- Pré-visualização em tempo real do LaTeX nas Anotações -->
+                        <div id="containerPreviewLatexNotas" class="hidden bg-white border border-sky-200 rounded-xl p-3 space-y-1">
+                            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-uni-medium">
+                                <span class="flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pré-visualização</span>
+                                <span id="avisoCifraoLatexNotas" class="hidden text-amber-600 font-semibold normal-case">Feche o $</span>
                             </div>
+                            <div id="conteudoPreviewLatexNotas" class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words whitespace-pre-line max-h-32 overflow-y-auto"></div>
+                        </div>
 
                             <!-- Barra de Ferramentas Matemáticas: Símbolos Diretos + Atalhos LaTeX Visuais -->
                             <div class="flex flex-wrap items-center gap-1.5">
@@ -2802,8 +2815,19 @@
             aoDigitarAnotacaoAula();
         }
 
+        let previewLatexNotasVisivel = true;
+
+        function alternarVisibilidadePreviewNotas() {
+            previewLatexNotasVisivel = !previewLatexNotasVisivel;
+            atualizarPreviewLatexNotas();
+        }
+
         function atualizarPreviewLatexNotas() {
             const textarea = document.getElementById('textareaAnotacoesAula');
+            const barraToggle = document.getElementById('barraTogglePreviewNotas');
+            const btnToggle = document.getElementById('btnTogglePreviewNotas');
+            const iconeToggle = document.getElementById('iconeTogglePreviewNotas');
+            const textoToggle = document.getElementById('textoTogglePreviewNotas');
             const container = document.getElementById('containerPreviewLatexNotas');
             const conteudo = document.getElementById('conteudoPreviewLatexNotas');
             const avisoCifrao = document.getElementById('avisoCifraoLatexNotas');
@@ -2813,7 +2837,37 @@
             const texto = textarea.value;
             const temDelimitadorLatex = /\$|\\\[|\\\(/.test(texto);
 
+            // Se não há texto ou não há estrutura LaTeX, oculta tanto o botão quanto a caixa
             if (!texto.trim() || !temDelimitadorLatex) {
+                if (barraToggle) {
+                    barraToggle.classList.add('hidden');
+                    barraToggle.classList.remove('flex');
+                }
+                container.classList.add('hidden');
+                previewLatexNotasVisivel = true; // Reseta para abrir automaticamente na próxima fórmula
+                return;
+            }
+
+            // Exibe o botão de controle à direita
+            if (barraToggle) {
+                barraToggle.classList.remove('hidden');
+                barraToggle.classList.add('flex');
+            }
+
+            // Atualiza aparência e rótulo do botão conforme o estado atual
+            if (btnToggle && iconeToggle && textoToggle) {
+                btnToggle.setAttribute('aria-expanded', String(previewLatexNotasVisivel));
+                if (previewLatexNotasVisivel) {
+                    iconeToggle.className = 'ph-bold ph-eye-slash text-xs';
+                    textoToggle.textContent = 'Ocultar pré-visualização';
+                } else {
+                    iconeToggle.className = 'ph-bold ph-eye text-xs';
+                    textoToggle.textContent = 'Mostrar pré-visualização';
+                }
+            }
+
+            // Se o aluno optou por ocultar, mantém apenas o botão discreto visível
+            if (!previewLatexNotasVisivel) {
                 container.classList.add('hidden');
                 return;
             }
