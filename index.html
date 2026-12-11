@@ -2523,10 +2523,14 @@
                 const badgeCargoClass = cargoEquipe === 'Coordenação'
                     ? 'bg-amber-600 text-white'
                     : 'bg-uni-dark text-white';
-
-                // Prioridade visual: 1º Resposta direcionada a este dispositivo (âmbar) | 2º Equipe docente (azul) | 3º Padrão
+                
+                const isFixada = Boolean(msg.fixada);
+                
+                // Prioridade visual: 1º Fixada no topo (azul institucional destacado) | 2º Resposta direcionada (âmbar) | 3º Equipe docente | 4º Padrão
                 let cardBorderClass = 'border border-uni-border bg-white hover:border-sky-300';
-                if (fuiMencionado) {
+                if (isFixada) {
+                    cardBorderClass = 'border-2 border-uni-vibrant bg-sky-50/70 shadow-md';
+                } else if (fuiMencionado) {
                     cardBorderClass = 'border-2 border-amber-400 bg-amber-50/40 shadow-sm';
                 } else if (isDestaqueEquipe) {
                     cardBorderClass = 'border border-sky-300 bg-sky-50/30 shadow-sm hover:border-sky-400';
@@ -2538,6 +2542,11 @@
                         ${escaparHTML(iniciais)}
                     </div>
                     <div class="flex-1 min-w-0 space-y-1.5">
+                        ${isFixada ? `
+                        <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-uni-vibrant text-white text-[10px] font-bold uppercase tracking-wider">
+                            <i class="ph-fill ph-push-pin"></i>
+                            <span>Mensagem Fixada</span>
+                        </div>` : ''}
                         ${msgReferenciada ? `
                         <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100/90 border-l-2 border-uni-vibrant text-[11px] text-slate-500 truncate">
                             <i class="ph-bold ph-arrow-bend-up-left text-uni-medium shrink-0"></i>
@@ -2554,9 +2563,17 @@
                                     ${infoArea.label}
                                 </span>` : ''}
                             </div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-[11px] text-slate-400">${escaparHTML(String(msg.horario))}</span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[11px] text-slate-400 mr-0.5">${escaparHTML(String(msg.horario))}</span>
                                 ${podeModerar ? `
+                                <button 
+                                    type="button"
+                                    onclick="alternarFixarMensagemChat('${escaparHTML(String(msg.id))}')" 
+                                    title="${isFixada ? 'Desafixar mensagem do topo' : 'Fixar mensagem no topo do chat'}"
+                                    class="p-1 rounded-lg transition-colors ${isFixada ? 'text-uni-vibrant bg-sky-100 hover:bg-sky-200' : 'text-slate-400 hover:text-uni-vibrant hover:bg-sky-50'}"
+                                >
+                                    <i class="${isFixada ? 'ph-fill' : 'ph-bold'} ph-push-pin text-sm"></i>
+                                </button>
                                 <button 
                                     type="button"
                                     onclick="excluirMensagemChat('${escaparHTML(String(msg.id))}')" 
@@ -2683,7 +2700,39 @@
                 mostrarToast('Mensagem removida localmente, mas houve falha ao sincronizar.');
             }
         }
+        async function alternarFixarMensagemChat(idMensagem) {
+            if (!estado.equipeAtual) return;
 
+            const idStr = String(idMensagem);
+            const msg = mensagensNuvemCache.find(m => String(m.id) === idStr);
+            if (!msg) return;
+
+            const novoEstadoFixada = !Boolean(msg.fixada);
+            msg.fixada = novoEstadoFixada;
+            bloqueioSincronizacao = true;
+            renderizarChatComunidade({ forcarScroll: novoEstadoFixada });
+
+            try {
+                await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        tipo: 'fixar_chat',
+                        id: idStr,
+                        fixada: novoEstadoFixada,
+                        senha: estado.equipeAtual.senhaModeracao || ''
+                    })
+                });
+                mostrarToast(novoEstadoFixada ? 'Mensagem fixada no topo do chat!' : 'Mensagem desafixada.');
+            } catch (e) {
+                mostrarToast('Erro ao sincronizar fixação com a planilha.');
+            } finally {
+                setTimeout(() => {
+                    bloqueioSincronizacao = false;
+                }, 5000);
+            }
+        }
         function obterCurtidasLocais() {
             try {
                 return JSON.parse(localStorage.getItem('reforcamais_curtidas_chat') || '[]');
@@ -2799,7 +2848,8 @@
                 horario: `${dataCurta} às ${horaCurta}`,
                 isTutor: Boolean(estado.equipeAtual),
                 cargoEquipe: estado.equipeAtual ? estado.equipeAtual.cargo : '',
-                curtidas: 0
+                curtidas: 0,
+                fixada: false
             };
 
             cancelarRespostaChat();
