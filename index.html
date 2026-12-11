@@ -798,56 +798,248 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 2: PLAYER DE VIDEOAULA
+         MODAL 2: PLAYER DE VIDEOAULA + BLOCO DE ANOTAÇÕES RÁPIDAS (SPLIT VIEW)
     ====================================================================== -->
-    <div id="modalVideo" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out]">
-            <div class="bg-uni-dark text-white px-5 py-3.5 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span id="modalBadgeDisciplina" class="px-2.5 py-0.5 rounded-md bg-uni-vibrant text-[11px] font-bold uppercase tracking-wider">
+    <div id="modalVideo" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
+        <div id="modalVideoContainer" class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out] transition-all duration-300 my-auto">
+            <div class="bg-uni-dark text-white px-5 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="modalBadgeDisciplina" class="px-2.5 py-0.5 rounded-md bg-uni-vibrant text-[11px] font-bold uppercase tracking-wider shrink-0">
                         Matemática
                     </span>
-                    <h3 id="modalTituloVideo" class="font-display font-bold text-sm sm:text-base truncate max-w-md sm:max-w-xl">
+                    <h3 id="modalTituloVideo" class="font-display font-bold text-sm sm:text-base truncate">
                         Título da Videoaula
                     </h3>
                 </div>
-                <button onclick="fecharModalVideo()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                <button onclick="fecharModalVideo()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors shrink-0">
                     <i class="ph-bold ph-x text-lg"></i>
                 </button>
             </div>
 
-            <div class="relative w-full pt-[56.25%] bg-black">
-                <iframe 
-                    id="iframeYoutube"
-                    class="absolute inset-0 w-full h-full"
-                    src="" 
-                    title="Player de Videoaula Reforça+"
-                    frameborder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
+            <!-- Área Principal Dividida: Vídeo (Esquerda) + Caderno de Anotações (Direita quando ativo) -->
+            <div id="gridPlayerEAnotacoes" class="grid grid-cols-1">
+                
+                <!-- Coluna do Player + Informações da Aula -->
+                <div class="flex flex-col min-w-0">
+                    <div class="relative w-full pt-[56.25%] bg-black">
+                        <iframe 
+                            id="iframeYoutube"
+                            class="absolute inset-0 w-full h-full"
+                            src="" 
+                            title="Player de Videoaula Reforça+"
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <div class="p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex items-center gap-3 text-xs text-slate-500 font-medium">
+                                <span id="modalProfessor"><i class="ph-fill ph-chalkboard-teacher text-uni-medium mr-1"></i>Monitoria Acadêmica</span>
+                                <span>•</span>
+                                <span id="modalDuracao"><i class="ph-fill ph-clock text-uni-medium mr-1"></i>35 min</span>
+                            </div>
+                            <p id="modalDescricaoVideo" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                Descrição detalhada do conteúdo abordado nesta aula de reforço.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button 
+                                type="button"
+                                id="btnToggleAnotacoesAula" 
+                                onclick="alternarPainelAnotacoesAula()" 
+                                class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold flex items-center gap-2 transition-colors"
+                                title="Abrir caderno de anotações com suporte a símbolos e LaTeX ao lado do vídeo"
+                            >
+                                <i class="ph-bold ph-notebook text-base text-amber-600"></i>
+                                <span id="textoBtnToggleAnotacoes">Fazer Anotações</span>
+                            </button>
+                            <button id="btnCopiarLinkAula" onclick="copiarLinkAulaAtual()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold flex items-center gap-2 transition-colors" title="Copiar link direto para compartilhar esta aula">
+                                <i class="ph-bold ph-link text-base text-uni-medium"></i>
+                                <span>Copiar Link</span>
+                            </button>
+                            <button id="btnBaixarPdfModal" onclick="baixarMaterialSimulado()" class="px-4 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center gap-2 transition-colors">
+                                <i class="ph-bold ph-file-pdf text-base text-uni-medium"></i>
+                                <span>Material de Apoio (PDF)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Lateral: Bloco de Anotações Rápidas (Oculta por padrão) -->
+                <div id="painelAnotacoesAula" class="hidden flex-col justify-between bg-slate-50 border-t lg:border-t-0 lg:border-l border-uni-border p-4 sm:p-5 space-y-3 max-h-[82vh] overflow-y-auto">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2 border-b border-uni-border pb-2.5">
+                            <div class="flex items-center gap-2 text-uni-dark">
+                                <i class="ph-bold ph-note-pencil text-lg text-uni-vibrant"></i>
+                                <div>
+                                    <h4 class="font-display font-bold text-sm leading-tight">Anotações da Aula</h4>
+                                    <span id="statusSalvamentoAnotacao" class="text-[10px] text-slate-400">Suporta símbolos e fórmulas LaTeX ($...$)</span>
+                                </div>
+                            </div>
+                            <button 
+                                type="button" 
+                                onclick="alternarPainelAnotacoesAula()" 
+                                title="Recolher painel de anotações"
+                                class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
+                            >
+                                <i class="ph-bold ph-x text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Barra de Ferramentas Matemáticas (Símbolos + Atalhos LaTeX) -->
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button 
+                                type="button" 
+                                id="btnToggleSimbolosNotas"
+                                onclick="alternarPainelSimbolosNotas()" 
+                                aria-expanded="false"
+                                class="flex-1 min-w-[115px] inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-white hover:bg-uni-light/70 border border-uni-border px-2.5 py-1.5 rounded-lg transition-colors"
+                            >
+                                <span class="flex items-center gap-1 truncate">
+                                    <i class="ph-bold ph-math-operations text-sm shrink-0"></i>
+                                    <span>Símbolos</span>
+                                </span>
+                                <i id="iconeSetaSimbolosNotas" class="ph-bold ph-caret-down text-xs transition-transform shrink-0"></i>
+                            </button>
+
+                            <button 
+                                type="button" 
+                                id="btnToggleAtalhosLatexNotas"
+                                onclick="alternarPainelAtalhosLatexNotas()" 
+                                aria-expanded="false"
+                                class="flex-1 min-w-[115px] inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-uni-dark hover:text-uni-medium bg-uni-light/70 hover:bg-uni-light border border-sky-200 px-2.5 py-1.5 rounded-lg transition-colors"
+                            >
+                                <span class="flex items-center gap-1 truncate">
+                                    <i class="ph-bold ph-function text-sm text-uni-vibrant shrink-0"></i>
+                                    <span>Atalhos LaTeX</span>
+                                </span>
+                                <i id="iconeSetaLatexNotas" class="ph-bold ph-caret-down text-xs transition-transform shrink-0"></i>
+                            </button>
+                        </div>
+
+                        <!-- Painel 1 (Notas): Caracteres Matemáticos Diretos -->
+                        <div id="painelSimbolosNotas" class="hidden grid-cols-8 gap-1 bg-white p-2 rounded-xl border border-uni-border animate-[fadeIn_0.15s_ease-out]">
+                            <button type="button" onclick="inserirSimboloNotas('∫')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Integral">∫</button>
+                            <button type="button" onclick="inserirSimboloNotas('∑')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Somatório">∑</button>
+                            <button type="button" onclick="inserirSimboloNotas('√')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Raiz">√</button>
+                            <button type="button" onclick="inserirSimboloNotas('π')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Pi">π</button>
+                            <button type="button" onclick="inserirSimboloNotas('Δ')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Delta">Δ</button>
+                            <button type="button" onclick="inserirSimboloNotas('→')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Reação / Tende a">→</button>
+                            <button type="button" onclick="inserirSimboloNotas('²')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Ao quadrado">²</button>
+                            <button type="button" onclick="inserirSimboloNotas('³')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Ao cubo">³</button>
+                            <button type="button" onclick="inserirSimboloNotas('∞')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Infinito">∞</button>
+                            <button type="button" onclick="inserirSimboloNotas('±')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Mais ou menos">±</button>
+                            <button type="button" onclick="inserirSimboloNotas('≈')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Aproximadamente">≈</button>
+                            <button type="button" onclick="inserirSimboloNotas('≤')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Menor ou igual">≤</button>
+                            <button type="button" onclick="inserirSimboloNotas('≥')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Maior ou igual">≥</button>
+                            <button type="button" onclick="inserirSimboloNotas('≠')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Diferente">≠</button>
+                            <button type="button" onclick="inserirSimboloNotas('∂')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Derivada parcial">∂</button>
+                            <button type="button" onclick="inserirSimboloNotas('∇')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Gradiente / Nabla">∇</button>
+                            <button type="button" onclick="inserirSimboloNotas('θ')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Teta">θ</button>
+                            <button type="button" onclick="inserirSimboloNotas('λ')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Lambda">λ</button>
+                            <button type="button" onclick="inserirSimboloNotas('∈')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Pertence">∈</button>
+                            <button type="button" onclick="inserirSimboloNotas('∉')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Não pertence">∉</button>
+                            <button type="button" onclick="inserirSimboloNotas('∪')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="União">∪</button>
+                            <button type="button" onclick="inserirSimboloNotas('∩')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Interseção">∩</button>
+                            <button type="button" onclick="inserirSimboloNotas('∀')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Para todo">∀</button>
+                            <button type="button" onclick="inserirSimboloNotas('∃')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Existe">∃</button>
+                        </div>
+
+                        <!-- Painel 2 (Notas): Atalhos LaTeX Visuais -->
+                        <div id="painelAtalhosLatexNotas" class="hidden space-y-1.5 bg-sky-50/90 p-2 rounded-xl border border-sky-200 animate-[fadeIn_0.15s_ease-out]">
+                            <div id="gridAtalhosLatexNotas" class="grid grid-cols-4 gap-1">
+                                <!-- Renderizado via JS com KaTeX -->
+                            </div>
+                        </div>
+
+                        <!-- Campo de Texto das Anotações -->
+                        <textarea 
+                            id="textareaAnotacoesAula" 
+                            rows="9"
+                            oninput="aoDigitarAnotacaoAula()"
+                            placeholder="Escreva aqui seus resumos, exemplos e fórmulas desta aula...&#10;&#10;Dica: use $...$ para equações, ex: $\int_0^1 x^2\,dx = \frac{1}{3}$"
+                            class="w-full text-xs sm:text-sm bg-white border border-uni-border focus:border-uni-vibrant rounded-xl p-3 outline-none resize-y leading-relaxed transition-all"
+                        ></textarea>
+
+                        <!-- Pré-visualização em tempo real do LaTeX nas Anotações -->
+                        <div id="containerPreviewLatexNotas" class="hidden bg-white border border-sky-200 rounded-xl p-3 space-y-1">
+                            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-uni-medium">
+                                <span class="flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pré-visualização</span>
+                                <span id="avisoCifraoLatexNotas" class="hidden text-amber-600 font-semibold normal-case">Feche o $</span>
+                            </div>
+                            <div id="conteudoPreviewLatexNotas" class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words whitespace-pre-line max-h-32 overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rodapé do Caderno: Limpar + Download PDF -->
+                    <div class="pt-3 border-t border-uni-border flex items-center justify-between gap-2">
+                        <button 
+                            type="button" 
+                            onclick="limparAnotacoesAulaAtual()" 
+                            class="px-2.5 py-2 rounded-xl text-[11px] font-semibold text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors"
+                            title="Apagar anotações desta aula"
+                        >
+                            Limpar
+                        </button>
+                        <button 
+                            type="button" 
+                            onclick="baixarAnotacoesPdf()" 
+                            class="px-4 py-2 rounded-xl bg-uni-medium hover:bg-uni-dark text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all active:scale-95"
+                        >
+                            <i class="ph-bold ph-file-pdf text-base"></i>
+                            <span>Baixar Anotações (PDF)</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL DE CONFIRMAÇÃO: SAIR SEM BAIXAR ANOTAÇÕES DA AULA
+    ====================================================================== -->
+    <div id="modalConfirmarSaidaNotas" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.15s_ease-out]">
+            <div class="bg-amber-500 text-white px-5 py-4 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                    <i class="ph-bold ph-warning text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-base leading-tight">Anotações não baixadas!</h3>
+                    <p class="text-xs text-amber-50 mt-0.5">Você realizou anotações durante esta videoaula</p>
+                </div>
             </div>
 
-            <div class="p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1">
-                    <div class="flex items-center gap-3 text-xs text-slate-500 font-medium">
-                        <span id="modalProfessor"><i class="ph-fill ph-chalkboard-teacher text-uni-medium mr-1"></i>Monitoria Acadêmica</span>
-                        <span>•</span>
-                        <span id="modalDuracao"><i class="ph-fill ph-clock text-uni-medium mr-1"></i>35 min</span>
-                    </div>
-                    <p id="modalDescricaoVideo" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Descrição detalhada do conteúdo abordado nesta aula de reforço.
-                    </p>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <button id="btnCopiarLinkAula" onclick="copiarLinkAulaAtual()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold flex items-center gap-2 transition-colors" title="Copiar link direto para compartilhar esta aula">
-                        <i class="ph-bold ph-link text-base text-uni-medium"></i>
-                        <span>Copiar Link</span>
+            <div class="p-5 space-y-4">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Você ainda não fez o download do PDF com suas anotações desta aula. Se sair agora sem baixar, poderá perder seu resumo ao trocar de dispositivo.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 pt-2 border-t border-uni-border">
+                    <button 
+                        type="button" 
+                        onclick="fecharModalConfirmarSaidaNotas()" 
+                        class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                    >
+                        Cancelar (Voltar à aula)
                     </button>
-                    <button id="btnBaixarPdfModal" onclick="baixarMaterialSimulado()" class="px-4 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center gap-2 transition-colors">
-                        <i class="ph-bold ph-file-pdf text-base text-uni-medium"></i>
-                        <span>Material de Apoio (PDF)</span>
+                    <button 
+                        type="button" 
+                        onclick="baixarPdfEContinuarSaida()" 
+                        class="px-3.5 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                        <i class="ph-bold ph-file-pdf text-sm text-uni-medium"></i>
+                        <span>Baixar PDF agora</span>
+                    </button>
+                    <button 
+                        type="button" 
+                        onclick="confirmarSaidaSemBaixarNotas()" 
+                        class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors"
+                    >
+                        Sair sem baixar
                     </button>
                 </div>
             </div>
@@ -1894,16 +2086,31 @@
         }
 
         /**
-         * 5. PLAYER DE VIDEOAULA EM MODAL
+         * 5. PLAYER DE VIDEOAULA EM MODAL + BLOCO DE ANOTAÇÕES RÁPIDAS (SPLIT VIEW)
          */
         let pdfAtualDoModal = '';
         let videoAtualDoModal = null;
+        let painelAnotacoesAberto = false;
+        let anotacoesBaixadasNestaSessao = false;
+
+        function obterChaveStorageAnotacao(videoId) {
+            return `reforcamais_notas_aula_${videoId}`;
+        }
+
+        function temAnotacoesPendentesDeDownload() {
+            if (!videoAtualDoModal) return false;
+            const textarea = document.getElementById('textareaAnotacoesAula');
+            const texto = textarea ? textarea.value.trim() : '';
+            return texto.length > 0 && !anotacoesBaixadasNestaSessao;
+        }
+
         function abrirModalVideo(videoId) {
             const video = VIDEOAULAS.find(v => v.id === videoId);
             if (!video) return;
 
             videoAtualDoModal = video;
             pdfAtualDoModal = video.pdfUrl || '';
+            anotacoesBaixadasNestaSessao = false;
 
             // Atualiza a URL com os parâmetros da aula sem recarregar a página
             try {
@@ -1929,15 +2136,105 @@
             document.getElementById('modalDescricaoVideo').textContent = video.descricao;
             document.getElementById('iframeYoutube').src = `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&rel=0`;
 
+            // Carrega anotações salvas anteriormente para esta aula (se existirem)
+            let notaSalva = '';
+            try {
+                notaSalva = localStorage.getItem(obterChaveStorageAnotacao(video.id)) || '';
+            } catch (e) {}
+
+            const textareaNotas = document.getElementById('textareaAnotacoesAula');
+            textareaNotas.value = notaSalva;
+            atualizarPreviewLatexNotas();
+
+            // Se já houver anotação salva nesta aula, abre automaticamente o painel ao lado
+            aplicarEstadoPainelAnotacoes(notaSalva.trim().length > 0);
+
             const modal = document.getElementById('modalVideo');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
 
-        function fecharModalVideo() {
+        function aplicarEstadoPainelAnotacoes(abrir) {
+            painelAnotacoesAberto = abrir;
+            const containerModal = document.getElementById('modalVideoContainer');
+            const gridSplit = document.getElementById('gridPlayerEAnotacoes');
+            const painelNotas = document.getElementById('painelAnotacoesAula');
+            const textoBtn = document.getElementById('textoBtnToggleAnotacoes');
+
+            if (abrir) {
+                containerModal.classList.remove('max-w-4xl');
+                containerModal.classList.add('max-w-7xl');
+                gridSplit.classList.remove('grid-cols-1');
+                gridSplit.classList.add('grid-cols-1', 'lg:grid-cols-12');
+                gridSplit.children[0].classList.add('lg:col-span-7');
+                painelNotas.classList.remove('hidden');
+                painelNotas.classList.add('flex', 'lg:col-span-5');
+                textoBtn.textContent = 'Ocultar Anotações';
+                renderizarGridAtalhosLatexNotas();
+            } else {
+                containerModal.classList.remove('max-w-7xl');
+                containerModal.classList.add('max-w-4xl');
+                gridSplit.classList.remove('lg:grid-cols-12');
+                gridSplit.classList.add('grid-cols-1');
+                gridSplit.children[0].classList.remove('lg:col-span-7');
+                painelNotas.classList.add('hidden');
+                painelNotas.classList.remove('flex', 'lg:col-span-5');
+                textoBtn.textContent = 'Fazer Anotações';
+            }
+        }
+
+        function alternarPainelAnotacoesAula() {
+            aplicarEstadoPainelAnotacoes(!painelAnotacoesAberto);
+            if (painelAnotacoesAberto) {
+                setTimeout(() => document.getElementById('textareaAnotacoesAula').focus(), 100);
+            }
+        }
+
+        function aoDigitarAnotacaoAula() {
+            if (!videoAtualDoModal) return;
+            const textarea = document.getElementById('textareaAnotacoesAula');
+            const statusEl = document.getElementById('statusSalvamentoAnotacao');
+
+            anotacoesBaixadasNestaSessao = false;
+
+            try {
+                if (textarea.value.trim()) {
+                    localStorage.setItem(obterChaveStorageAnotacao(videoAtualDoModal.id), textarea.value);
+                    if (statusEl) statusEl.textContent = 'Rascunho salvo no navegador • Lembre-se de baixar o PDF';
+                } else {
+                    localStorage.removeItem(obterChaveStorageAnotacao(videoAtualDoModal.id));
+                    if (statusEl) statusEl.textContent = 'Suporta símbolos e fórmulas LaTeX ($...$)';
+                }
+            } catch (e) {}
+
+            atualizarPreviewLatexNotas();
+        }
+
+        function limparAnotacoesAulaAtual() {
+            if (!videoAtualDoModal) return;
+            const textarea = document.getElementById('textareaAnotacoesAula');
+            if (!textarea.value.trim()) return;
+            if (!confirm('Deseja apagar todo o texto das suas anotações desta aula?')) return;
+
+            textarea.value = '';
+            anotacoesBaixadasNestaSessao = false;
+            try {
+                localStorage.removeItem(obterChaveStorageAnotacao(videoAtualDoModal.id));
+            } catch (e) {}
+            atualizarPreviewLatexNotas();
+            mostrarToast('Anotações da aula limpas.');
+        }
+
+        function fecharModalVideo(forcarSaida = false) {
+            if (!forcarSaida && temAnotacoesPendentesDeDownload()) {
+                abrirModalConfirmarSaidaNotas();
+                return;
+            }
+
             const modal = document.getElementById('modalVideo');
             document.getElementById('iframeYoutube').src = '';
             videoAtualDoModal = null;
+            anotacoesBaixadasNestaSessao = false;
             modal.classList.add('hidden');
             modal.classList.remove('flex');
 
@@ -1948,9 +2245,264 @@
             } catch (e) {}
         }
 
+        function abrirModalConfirmarSaidaNotas() {
+            const modal = document.getElementById('modalConfirmarSaidaNotas');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModalConfirmarSaidaNotas() {
+            const modal = document.getElementById('modalConfirmarSaidaNotas');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmarSaidaSemBaixarNotas() {
+            fecharModalConfirmarSaidaNotas();
+            fecharModalVideo(true);
+        }
+
+        function baixarPdfEContinuarSaida() {
+            fecharModalConfirmarSaidaNotas();
+            baixarAnotacoesPdf();
+        }
+
         document.getElementById('modalVideo').addEventListener('click', function(e) {
             if (e.target === this) fecharModalVideo();
         });
+
+        // Ferramentas Matemáticas do Bloco de Anotações
+        function alternarPainelSimbolosNotas() {
+            const painel = document.getElementById('painelSimbolosNotas');
+            const seta = document.getElementById('iconeSetaSimbolosNotas');
+            const btn = document.getElementById('btnToggleSimbolosNotas');
+            const oculto = painel.classList.contains('hidden');
+
+            if (oculto) {
+                document.getElementById('painelAtalhosLatexNotas').classList.add('hidden');
+                document.getElementById('iconeSetaLatexNotas').classList.remove('rotate-180');
+                painel.classList.remove('hidden');
+                painel.classList.add('grid');
+                seta.classList.add('rotate-180');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                painel.classList.add('hidden');
+                painel.classList.remove('grid');
+                seta.classList.remove('rotate-180');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function alternarPainelAtalhosLatexNotas() {
+            const painel = document.getElementById('painelAtalhosLatexNotas');
+            const seta = document.getElementById('iconeSetaLatexNotas');
+            const btn = document.getElementById('btnToggleAtalhosLatexNotas');
+            const oculto = painel.classList.contains('hidden');
+
+            if (oculto) {
+                const pSimb = document.getElementById('painelSimbolosNotas');
+                pSimb.classList.add('hidden');
+                pSimb.classList.remove('grid');
+                document.getElementById('iconeSetaSimbolosNotas').classList.remove('rotate-180');
+                renderizarGridAtalhosLatexNotas();
+                painel.classList.remove('hidden');
+                seta.classList.add('rotate-180');
+                btn.setAttribute('aria-expanded', 'true');
+            } else {
+                painel.classList.add('hidden');
+                seta.classList.remove('rotate-180');
+                btn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        function renderizarGridAtalhosLatexNotas() {
+            const grid = document.getElementById('gridAtalhosLatexNotas');
+            if (!grid || grid.dataset.renderizado === 'true') return;
+
+            grid.innerHTML = ATALHOS_LATEX_VISUAIS.map((item, idx) => `
+                <button 
+                    type="button" 
+                    onclick="inserirAtalhoLatexNotas(${idx})" 
+                    title="${escaparHTML(item.titulo)} — Insere: ${escaparHTML(item.snippet)}"
+                    class="h-10 px-1 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark border border-sky-200/80 hover:border-uni-vibrant transition-all overflow-hidden"
+                >
+                    <span class="latex-btn-preview-notas text-[11px] pointer-events-none" data-latex="${escaparHTML(item.preview)}">${escaparHTML(item.preview)}</span>
+                </button>
+            `).join('');
+
+            if (typeof katex !== 'undefined') {
+                grid.querySelectorAll('.latex-btn-preview-notas').forEach(el => {
+                    try {
+                        katex.render(el.dataset.latex, el, { throwOnError: false, displayMode: false });
+                    } catch (e) {}
+                });
+                grid.dataset.renderizado = 'true';
+            }
+        }
+
+        function inserirSimboloNotas(simbolo) {
+            const textarea = document.getElementById('textareaAnotacoesAula');
+            const inicio = textarea.selectionStart || textarea.value.length;
+            const fim = textarea.selectionEnd || textarea.value.length;
+            const textoAtual = textarea.value;
+
+            textarea.value = textoAtual.substring(0, inicio) + simbolo + textoAtual.substring(fim);
+            textarea.focus();
+            textarea.selectionStart = textarea.selectionEnd = inicio + simbolo.length;
+            aoDigitarAnotacaoAula();
+        }
+
+        function inserirAtalhoLatexNotas(indice) {
+            const item = ATALHOS_LATEX_VISUAIS[indice];
+            if (!item) return;
+
+            const textarea = document.getElementById('textareaAnotacoesAula');
+            const inicio = textarea.selectionStart || textarea.value.length;
+            const fim = textarea.selectionEnd || textarea.value.length;
+            const textoAtual = textarea.value;
+
+            const dentroDeFormula = estaDentroDeDelimitadorMatematica(textoAtual, inicio);
+            let snippetFinal = item.snippet;
+            let offsetFinal = item.cursorOffset;
+
+            if (dentroDeFormula && snippetFinal.startsWith('$') && snippetFinal.endsWith('$')) {
+                snippetFinal = snippetFinal.slice(1, -1);
+                offsetFinal = Math.max(0, offsetFinal - 1);
+            }
+
+            const precisaEspacoAntes = !dentroDeFormula && inicio > 0 && !/\s/.test(textoAtual[inicio - 1]);
+            const prefixo = precisaEspacoAntes ? ' ' : '';
+            const textoInserir = prefixo + snippetFinal;
+
+            textarea.value = textoAtual.substring(0, inicio) + textoInserir + textoAtual.substring(fim);
+            textarea.focus();
+            textarea.selectionStart = textarea.selectionEnd = inicio + prefixo.length + offsetFinal;
+            aoDigitarAnotacaoAula();
+        }
+
+        function atualizarPreviewLatexNotas() {
+            const textarea = document.getElementById('textareaAnotacoesAula');
+            const container = document.getElementById('containerPreviewLatexNotas');
+            const conteudo = document.getElementById('conteudoPreviewLatexNotas');
+            const avisoCifrao = document.getElementById('avisoCifraoLatexNotas');
+
+            if (!textarea || !container || !conteudo) return;
+
+            const texto = textarea.value;
+            const temDelimitadorLatex = /\$|\\\[|\\\(/.test(texto);
+
+            if (!texto.trim() || !temDelimitadorLatex) {
+                container.classList.add('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+
+            const cifroesSimples = (texto.match(/(?<!\\)\$/g) || []).length;
+            if (avisoCifrao) {
+                if (cifroesSimples % 2 !== 0) {
+                    avisoCifrao.classList.remove('hidden');
+                } else {
+                    avisoCifrao.classList.add('hidden');
+                }
+            }
+
+            conteudo.innerHTML = escaparHTML(texto);
+
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(conteudo, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                        { left: '\\(', right: '\\)', display: false },
+                        { left: '\\[', right: '\\]', display: true }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        function baixarAnotacoesPdf() {
+            if (!videoAtualDoModal) return;
+            const textoAnotacao = document.getElementById('textareaAnotacoesAula').value.trim();
+
+            if (!textoAnotacao) {
+                mostrarToast('Escreva alguma anotação antes de gerar o PDF.');
+                document.getElementById('textareaAnotacoesAula').focus();
+                return;
+            }
+
+            anotacoesBaixadasNestaSessao = true;
+            const statusEl = document.getElementById('statusSalvamentoAnotacao');
+            if (statusEl) statusEl.textContent = 'PDF gerado! Suas anotações estão seguras.';
+
+            const aluno = obterAlunoSessao();
+            const infoAlunoHtml = aluno
+                ? `<strong>Estudante:</strong> ${escaparHTML(aluno.nome)} &nbsp;|&nbsp; <strong>RA:</strong> ${escaparHTML(aluno.ra)}`
+                : '<strong>Projeto Institucional:</strong> REFORÇA+ UniCesumar';
+
+            const dataHoje = new Date().toLocaleDateString('pt-BR');
+            const conteudoEscapado = escaparHTML(textoAnotacao);
+
+            const janelaPdf = window.open('', '_blank', 'width=850,height=900');
+            if (!janelaPdf) {
+                mostrarToast('Permita pop-ups no navegador para gerar o PDF das anotações.');
+                return;
+            }
+
+            janelaPdf.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Anotações - ${escaparHTML(videoAtualDoModal.titulo)} | REFORÇA+</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"><\/script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"><\/script>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; color: #1e293b; margin: 0; padding: 36px 44px; line-height: 1.65; }
+        .header { border-bottom: 3px solid #003B66; padding-bottom: 14px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .brand { font-size: 20px; font-weight: 800; color: #003B66; letter-spacing: -0.5px; }
+        .brand span { color: #0077CC; }
+        .meta-box { background: #F4F7FA; border-left: 4px solid #0077CC; padding: 12px 16px; border-radius: 6px; margin-bottom: 24px; font-size: 13px; }
+        .meta-box h1 { margin: 0 0 6px 0; font-size: 17px; color: #003B66; }
+        .meta-row { color: #475569; margin-top: 3px; }
+        .notes-content { white-space: pre-wrap; font-size: 14.5px; color: #0f172a; word-wrap: break-word; }
+        .footer { margin-top: 40px; padding-top: 10px; border-top: 1px solid #cbd5e1; font-size: 11px; color: #64748b; text-align: center; }
+        @media print { body { padding: 16px 24px; } }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="brand">REFORÇA<span>+</span> | UniCesumar</div>
+        <div style="font-size: 12px; color: #64748b;">Caderno de Estudos • ${dataHoje}</div>
+    </div>
+    <div class="meta-box">
+        <h1>${escaparHTML(videoAtualDoModal.titulo)}</h1>
+        <div class="meta-row"><strong>Disciplina:</strong> ${escaparHTML(videoAtualDoModal.disciplina)} • <strong>Módulo:</strong> ${escaparHTML(extrairModuloAula(videoAtualDoModal))} • <strong>Docente:</strong> ${escaparHTML(videoAtualDoModal.professor)}</div>
+        <div class="meta-row">${infoAlunoHtml}</div>
+    </div>
+    <div id="areaNotasPdf" class="notes-content">${conteudoEscapado}</div>
+    <div class="footer">Documento gerado pelo estudante na plataforma REFORÇA+ — UniCesumar</div>
+    <script>
+        window.onload = function() {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.getElementById('areaNotasPdf'), {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                        { left: '\\\\(', right: '\\\\)', display: false },
+                        { left: '\\\\[', right: '\\\\]', display: true }
+                    ],
+                    throwOnError: false
+                });
+            }
+            setTimeout(function() { window.print(); }, 350);
+        };
+    <\/script>
+</body>
+</html>`);
+            janelaPdf.document.close();
+        }
 
         function baixarMaterialSimulado() {
             if (!pdfAtualDoModal) {
@@ -1968,6 +2520,7 @@
 
             mostrarToast('Download do material de apoio (PDF) iniciado!');
         }
+
         async function copiarLinkAulaAtual() {
             if (!videoAtualDoModal) return;
 
@@ -1980,7 +2533,6 @@
                 await navigator.clipboard.writeText(linkCompartilhavel);
                 mostrarToast('Link da aula copiado! Cole no chat ou envie aos alunos.');
             } catch (err) {
-                // Fallback para navegadores sem suporte à Clipboard API
                 const inputTemp = document.createElement('input');
                 inputTemp.value = linkCompartilhavel;
                 document.body.appendChild(inputTemp);
@@ -3214,6 +3766,7 @@
 
         function fecharModaisAbertosPorEsc() {
             const modais = [
+                { id: 'modalConfirmarSaidaNotas', fechar: fecharModalConfirmarSaidaNotas },
                 { id: 'modalIdentificacao', fechar: fecharModalIdentificacao },
                 { id: 'modalVideo', fechar: fecharModalVideo },
                 { id: 'modalLoginEquipe', fechar: fecharModalLoginEquipe },
@@ -3225,9 +3778,18 @@
                 const el = document.getElementById(m.id);
                 if (el && !el.classList.contains('hidden')) {
                     m.fechar();
+                    break;
                 }
             }
         }
+
+        // Avisa se o aluno tentar fechar ou recarregar a aba do navegador com anotações não baixadas
+        window.addEventListener('beforeunload', (event) => {
+            if (temAnotacoesPendentesDeDownload()) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        });
 
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape') {
