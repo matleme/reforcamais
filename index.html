@@ -67,7 +67,92 @@
                 font-size: 16px !important;
             }
         }
+        /* Animação do Símbolo REFORÇA+ ao passar o mouse */
+        .reforca-logo-card .onda-interna,
+        .reforca-logo-card .onda-externa {
+            transform-origin: 49px 49px;
+            opacity: 0;
+        }
+        
+        .reforca-logo-card:hover .onda-interna {
+            animation: pulsoCruzInterno 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        
+        .reforca-logo-card:hover .onda-externa {
+            animation: ondaOrbitalExterna 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        .reforca-logo-card .orbe-area {
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        
+        /* As 3 bolinhas piscam no exato momento (~0.36s) em que a onda chega na órbita */
+        .reforca-logo-card:hover .orbe-1 {
+            animation: piscarOrbe 0.55s ease-out 0.36s forwards;
+        }
+        .reforca-logo-card:hover .orbe-2 {
+            animation: piscarOrbe 0.55s ease-out 0.40s forwards;
+        }
+        .reforca-logo-card:hover .orbe-3 {
+            animation: piscarOrbe 0.55s ease-out 0.44s forwards;
+        }
+        
+        @keyframes pulsoCruzInterno {
+            0% {
+                transform: scale(0.05);
+                opacity: 0.95;
+            }
+            65% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: scale(1.15);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes ondaOrbitalExterna {
+            0% {
+                transform: scale(0.15);
+                opacity: 0;
+                stroke-width: 3;
+            }
+            25% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.45;
+                stroke-width: 1.5;
+            }
+            100% {
+                transform: scale(1.12);
+                opacity: 0;
+                stroke-width: 0.5;
+            }
+        }
+        
+        @keyframes piscarOrbe {
+            0% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            40% {
+                transform: scale(1.75);
+                filter: brightness(1.8) drop-shadow(0 0 6px currentColor);
+            }
+            70% {
+                transform: scale(0.92);
+                filter: brightness(1.3);
+            }
+            100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+        }
     </style>
+
+    
 </head>
 <body class="bg-uni-bg text-slate-800 antialiased selection:bg-uni-vibrant selection:text-white flex flex-col min-h-screen">
 
@@ -220,10 +305,10 @@
 
                     <!-- Coluna Direita: Identidade Visual REFORÇA+ e Botão de Avaliação abaixo -->
                     <div class="shrink-0 w-full md:w-auto flex flex-col items-center gap-3">
-                        <div class="relative group flex items-center gap-4 px-6 py-5 rounded-2xl bg-white/[0.07] backdrop-blur-md border border-white/15 shadow-lg">
+                        <div class="reforca-logo-card relative group flex items-center gap-4 px-6 py-5 rounded-2xl bg-white/[0.07] hover:bg-white/[0.11] transition-colors duration-300 backdrop-blur-md border border-white/15 hover:border-sky-300/35 shadow-lg cursor-pointer">
                             
-                            <!-- Símbolo Vetorial: Cruz Ciano Tridimensional + Órbitas das 3 Áreas -->
-                            <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-[0_6px_16px_rgba(56,189,248,0.35)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Símbolo Vetorial Interativo -->
+                            <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-[0_6px_16px_rgba(56,189,248,0.35)] overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <defs>
                                     <linearGradient id="cruzGradiente" x1="20" y1="15" x2="80" y2="85" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#7DD3FC"/>
@@ -234,24 +319,42 @@
                                         <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
                                         <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.2"/>
                                     </linearGradient>
+                                    <!-- Gradiente radial do brilho que parte do centro para as pontas -->
+                                    <radialGradient id="brilhoRadialCentro" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+                                        <stop offset="55%" stop-color="#BAE6FD" stop-opacity="0.85"/>
+                                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <!-- Máscara com o formato exato da cruz para conter o brilho interno -->
+                                    <clipPath id="recorteCruz">
+                                        <path d="M38 19H60V38H79V60H60V79H38V60H19V38H38V19Z"/>
+                                    </clipPath>
                                 </defs>
                                 
                                 <!-- Aro orbital sutil -->
-                                <circle cx="50" cy="50" r="42" stroke="url(#bordaBrilho)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+                                <circle cx="49" cy="49" r="42" stroke="url(#bordaBrilho)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
                                 
+                                <!-- Onda de choque radial externa que viaja até o aro -->
+                                <circle class="onda-externa" cx="49" cy="49" r="42" stroke="#7DD3FC" fill="none"/>
+
                                 <!-- Sombra projetada da cruz -->
                                 <path d="M41 22H63V41H82V63H63V82H41V63H22V41H41V22Z" fill="#001B33" opacity="0.75"/>
                                 
                                 <!-- Cruz principal ciano -->
                                 <path d="M38 19H60V38H79V60H60V79H38V60H19V38H38V19Z" fill="url(#cruzGradiente)" stroke="#E0F2FE" stroke-width="2.5" stroke-linejoin="round"/>
                                 
-                                <!-- Brilho interno superior -->
+                                <!-- Brilho radial que se espalha do centro para as 4 pontas da cruz -->
+                                <g clip-path="url(#recorteCruz)">
+                                    <circle class="onda-interna" cx="49" cy="49" r="36" fill="url(#brilhoRadialCentro)"/>
+                                </g>
+
+                                <!-- Brilho interno superior fixo -->
                                 <path d="M41 22H57V38H41V22Z" fill="#FFFFFF" opacity="0.22"/>
                                 
-                                <!-- 3 pontos representando Matemática, Física e Química -->
-                                <circle cx="50" cy="8" r="3.5" fill="#38BDF8"/>
-                                <circle cx="87" cy="70" r="3.5" fill="#7DD3FC"/>
-                                <circle cx="13" cy="70" r="3.5" fill="#FACC15"/>
+                                <!-- 3 pontos representando Matemática, Física e Química (piscam em sequência) -->
+                                <circle class="orbe-area orbe-1" cx="49" cy="7" r="3.5" fill="#38BDF8" style="color: #38BDF8;"/>
+                                <circle class="orbe-area orbe-2" cx="85" cy="70" r="3.5" fill="#7DD3FC" style="color: #7DD3FC;"/>
+                                <circle class="orbe-area orbe-3" cx="13" cy="70" r="3.5" fill="#FACC15" style="color: #FACC15;"/>
                             </svg>
 
                             <!-- Tipografia Limpa e Legível da Marca -->
@@ -265,12 +368,12 @@
                                     </span>
                                 </div>
                                 <span class="text-[11px] sm:text-xs font-medium text-sky-200/90 tracking-wider uppercase mt-0.5">
-                                    Ciências Exatas
+                                    Exatas &amp; Ciências
                                 </span>
                                 <div class="flex items-center gap-1.5 mt-2">
-                                    <span class="px-2 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[10px] font-semibold">MAT</span>
-                                    <span class="px-2 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[10px] font-semibold">FÍS</span>
-                                    <span class="px-2 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[10px] font-semibold">QUÍ</span>
+                                    <span class="px-2 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[10px] font-semibold">Mat</span>
+                                    <span class="px-2 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[10px] font-semibold">Fís</span>
+                                    <span class="px-2 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[10px] font-semibold">Quím</span>
                                 </div>
                             </div>
 
