@@ -1306,7 +1306,7 @@
                             Sua opinião constrói o Reforça+
                         </h3>
                         <p class="text-xs text-sky-200 mt-0.5">
-                            Leva menos de 30 segundos
+                            Leva menos de 2 minutos
                         </p>
                     </div>
                 </div>
@@ -1326,14 +1326,14 @@
                     </div>
                     <label id="wrapCheckboxAnonimo" class="hidden items-center gap-1.5 text-[11px] font-semibold text-uni-medium cursor-pointer shrink-0">
                         <input type="checkbox" id="checkFeedbackAnonimo" onchange="atualizarTextoIdentificacaoFeedback()" class="rounded border-slate-300 text-uni-vibrant focus:ring-uni-vibrant">
-                        <span>Enviar anônimo</span>
+                        <span>Enviar anonimamente</span>
                     </label>
                 </div>
 
                 <!-- Pergunta 1: Gostou do formato? -->
                 <div class="space-y-2">
                     <label class="block text-xs font-bold text-uni-dark">
-                        1. O quanto você gostou do formato da plataforma (vídeos + chat + anotações)? <span class="text-red-500">*</span>
+                        1. O quanto você gostou do formato da plataforma? <span class="text-red-500">*</span>
                     </label>
                     <div class="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Avaliação do formato">
                         <button type="button" onclick="selecionarNotaFeedback('formato', 1)" data-fb-grupo="formato" data-fb-valor="1" class="fb-scale-btn py-2.5 px-1 rounded-xl border border-uni-border bg-uni-bg hover:bg-sky-50 flex flex-col items-center gap-1 text-slate-600 transition-all">
@@ -1402,7 +1402,7 @@
                             <option value="Matemática">Matemática</option>
                             <option value="Física">Física</option>
                             <option value="Química">Química</option>
-                            <option value="Geral / Todos">Geral / Todos</option>
+                            
                         </select>
                     </div>
                     <div class="space-y-1">
@@ -1412,7 +1412,7 @@
                         <input 
                             type="text" 
                             id="inputFeedbackDisciplina"
-                            placeholder="Ex: Cálculo Numérico, Mecânica..."
+                            placeholder="Ex: Estatística e Probabilidade"
                             class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl px-3 py-2.5 outline-none"
                         >
                     </div>
@@ -1421,12 +1421,12 @@
                 <!-- Pergunta 4: Melhorias e Sugestões -->
                 <div class="space-y-1.5">
                     <label for="textareaFeedbackMelhorias" class="block text-xs font-bold text-uni-dark">
-                        4. Sugestões de melhoria ou temas para os próximos módulos <span class="text-slate-400 font-normal">(opcional)</span>
+                        4. Sugestões de melhoria <span class="text-slate-400 font-normal">(opcional)</span>
                     </label>
                     <textarea 
                         id="textareaFeedbackMelhorias" 
                         rows="3"
-                        placeholder="Conte o que podemos melhorar na plataforma, listas de exercícios ou novos conteúdos que você gostaria de ver..."
+                        placeholder="Conte o que podemos melhorar na plataforma ou sugetões para os próximos vídeos de forço."
                         class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl p-3 outline-none resize-none transition-all"
                     ></textarea>
                 </div>
