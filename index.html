@@ -751,7 +751,7 @@
                                 required
                                 oninput="atualizarPreviewLatexChat()"
                                 onkeydown="lidarTecladoChat(event)"
-                                placeholder="Escreva sua dúvida ou resposta. Use $...$ para fórmulas LaTeX ou os botões abaixo. (Ctrl+Enter envia)"
+                                placeholder="Envie sua mensagem."
                                 class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl p-3 outline-none resize-none transition-all"
                             ></textarea>
 
@@ -2640,7 +2640,9 @@
                     if (statusEl) statusEl.textContent = 'Rascunho salvo no navegador • Lembre-se de baixar o PDF';
                 } else {
                     localStorage.removeItem(obterChaveStorageAnotacao(videoAtualDoModal.id));
-                    if (statusEl) statusEl.textContent = 'Suporta símbolos e fórmulas LaTeX ($...$)';
+                    if (statusEl) {
+                        statusEl.innerHTML = '<i class="ph-fill ph-check-circle text-emerald-500 text-xs"></i><span>Suporta símbolos e <code class="bg-slate-100 px-1 rounded text-uni-medium">LaTeX</code></span>';
+                    }
                 }
             } catch (e) {}
 
