@@ -1825,7 +1825,17 @@
             if (!container || !estado.trilhaAtiva) return;
 
             const aulasDoCurso = VIDEOAULAS.filter(v => v.area === estado.trilhaAtiva);
-            const modulosUnicos = [...new Set(aulasDoCurso.map(extrairModuloAula))].sort();
+            const modulosUnicos = [...new Set(aulasDoCurso.map(extrairModuloAula))].sort((a, b) => {
+                const [modA, anoA] = a.split('/').map(Number);
+                const [modB, anoB] = b.split('/').map(Number);
+
+                // Se algum item não seguir o padrão "MM/AAAA" (ex: "Geral"), joga para o final
+                if (isNaN(anoA) || isNaN(anoB)) return a.localeCompare(b);
+
+                // Ordena primeiro pelo ano e, em caso de empate, pelo número do módulo
+                if (anoA !== anoB) return anoA - anoB;
+                return modA - modB;
+            });
 
             const opcoes = ['todos', ...modulosUnicos];
             container.innerHTML = opcoes.map(mod => {
