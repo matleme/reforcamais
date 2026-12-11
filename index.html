@@ -1855,6 +1855,16 @@
             estado.trilhaAtiva = trilha;
             estado.moduloSelecionado = 'todos';
 
+            // Atualiza a URL para refletir o curso atual
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.set('curso', trilha);
+                if (videoId === null || videoId === undefined) {
+                    url.searchParams.delete('aula');
+                }
+                window.history.replaceState({}, '', url);
+            } catch (e) {}
+
             document.getElementById('telaInicialCursos').classList.add('hidden');
             document.getElementById('telaConteudoCurso').classList.remove('hidden');
 
@@ -1876,6 +1886,15 @@
         function voltarParaInicio() {
             estado.trilhaAtiva = null;
             estado.moduloSelecionado = 'todos';
+
+            // Limpa os parâmetros da URL e volta para a raiz (/reforcamais/)
+            try {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('curso');
+                url.searchParams.delete('aula');
+                window.history.replaceState({}, '', url);
+            } catch (e) {}
+
             document.getElementById('telaConteudoCurso').classList.add('hidden');
             document.getElementById('telaInicialCursos').classList.remove('hidden');
 
