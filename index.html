@@ -49,6 +49,17 @@
             }
         }
     </script>
+    <style>
+        @keyframes starPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.42) rotate(-10deg); }
+            75% { transform: scale(0.92) rotate(4deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .animate-star-pop {
+            animation: starPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
 </head>
 <body class="bg-uni-bg text-slate-800 antialiased selection:bg-uni-vibrant selection:text-white flex flex-col min-h-screen">
 
@@ -824,9 +835,36 @@
                         Título da Videoaula
                     </h3>
                 </div>
-                <button onclick="fecharModalVideo()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors shrink-0">
-                    <i class="ph-bold ph-x text-lg"></i>
-                </button>
+
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <!-- Bloco de Avaliação por Estrelas (visível apenas para alunos identificados) -->
+                    <div id="containerAvaliacaoAula" class="hidden items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-xl">
+                        <span id="labelAvaliacaoAula" class="hidden md:inline text-[11px] font-semibold text-sky-200 select-none">
+                            Avaliar aula:
+                        </span>
+                        <div id="estrelasAvaliacaoAula" class="flex items-center gap-0.5" onmouseleave="restaurarHoverEstrelasAula()">
+                            <button type="button" onclick="avaliarAula(1)" onmouseenter="previewHoverEstrelasAula(1)" data-estrela="1" title="1 estrela — Muito fraca" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                            <button type="button" onclick="avaliarAula(2)" onmouseenter="previewHoverEstrelasAula(2)" data-estrela="2" title="2 estrelas — Regular" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                            <button type="button" onclick="avaliarAula(3)" onmouseenter="previewHoverEstrelasAula(3)" data-estrela="3" title="3 estrelas — Boa" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                            <button type="button" onclick="avaliarAula(4)" onmouseenter="previewHoverEstrelasAula(4)" data-estrela="4" title="4 estrelas — Muito boa" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                            <button type="button" onclick="avaliarAula(5)" onmouseenter="previewHoverEstrelasAula(5)" data-estrela="5" title="5 estrelas — Excelente!" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
+                                <i class="ph ph-star text-base sm:text-lg block"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="fecharModalVideo()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors shrink-0">
+                        <i class="ph-bold ph-x text-lg"></i>
+                    </button>
+                </div>
             </div>
 
             <!-- Área Principal Dividida: Vídeo (Esquerda) + Caderno de Anotações (Direita quando ativo) -->
@@ -1296,42 +1334,23 @@
     <div id="modalFeedback" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out] my-auto">
             <!-- Cabeçalho -->
-            <div class="bg-uni-dark text-white px-5 py-3.5 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span id="modalBadgeArea" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider bg-uni-vibrant text-white shrink-0"></span>
-                    <h3 id="modalTituloAula" class="font-display font-bold text-sm sm:text-base truncate">Título da Aula</h3>
-                </div>
-
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <!-- Bloco de Avaliação por Estrelas (visível apenas para alunos identificados) -->
-                    <div id="containerAvaliacaoAula" class="hidden items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-xl">
-                        <span id="labelAvaliacaoAula" class="hidden md:inline text-[11px] font-semibold text-sky-200 select-none">
-                            Avaliar aula:
-                        </span>
-                        <div id="estrelasAvaliacaoAula" class="flex items-center gap-0.5" onmouseleave="restaurarHoverEstrelasAula()">
-                            <button type="button" onclick="avaliarAula(1)" onmouseenter="previewHoverEstrelasAula(1)" data-estrela="1" title="1 estrela — Muito fraca" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
-                                <i class="ph ph-star text-base sm:text-lg block"></i>
-                            </button>
-                            <button type="button" onclick="avaliarAula(2)" onmouseenter="previewHoverEstrelasAula(2)" data-estrela="2" title="2 estrelas — Regular" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
-                                <i class="ph ph-star text-base sm:text-lg block"></i>
-                            </button>
-                            <button type="button" onclick="avaliarAula(3)" onmouseenter="previewHoverEstrelasAula(3)" data-estrela="3" title="3 estrelas — Boa" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
-                                <i class="ph ph-star text-base sm:text-lg block"></i>
-                            </button>
-                            <button type="button" onclick="avaliarAula(4)" onmouseenter="previewHoverEstrelasAula(4)" data-estrela="4" title="4 estrelas — Muito boa" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
-                                <i class="ph ph-star text-base sm:text-lg block"></i>
-                            </button>
-                            <button type="button" onclick="avaliarAula(5)" onmouseenter="previewHoverEstrelasAula(5)" data-estrela="5" title="5 estrelas — Excelente!" class="btn-estrela-aula p-0.5 text-sky-300/60 hover:text-sky-400 transition-colors cursor-pointer focus:outline-none">
-                                <i class="ph ph-star text-base sm:text-lg block"></i>
-                            </button>
-                        </div>
+            <div class="bg-gradient-to-r from-uni-dark to-uni-medium text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
+                        <i class="ph-fill ph-chat-teardrop-text text-xl text-sky-200"></i>
                     </div>
-
-                    <!-- Botão Fechar -->
-                    <button type="button" onclick="fecharModalVideo()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors shrink-0">
-                        <i class="ph-bold ph-x text-base"></i>
-                    </button>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg leading-tight">
+                            Avalie sua experiência no Reforça+
+                        </h3>
+                        <p class="text-xs text-sky-200 mt-0.5">
+                            Sua opinião ajuda a aprimorar nossos materiais de apoio
+                        </p>
+                    </div>
                 </div>
+                <button type="button" onclick="fecharModalFeedback()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="ph-bold ph-x text-base"></i>
+                </button>
             </div>
 
             <!-- Formulário -->
@@ -2333,6 +2352,7 @@
             if (!video) return;
 
             videoAtualDoModal = video;
+            inicializarAvaliacaoAula(video);
             pdfAtualDoModal = video.pdfUrl || '';
             anotacoesBaixadasNestaSessao = false;
 
@@ -2693,15 +2713,6 @@
         .notes-content { white-space: pre-wrap; font-size: 14.5px; color: #0f172a; word-wrap: break-word; }
         .footer { margin-top: 40px; padding-top: 10px; border-top: 1px solid #cbd5e1; font-size: 11px; color: #64748b; text-align: center; }
         @media print { body { padding: 16px 24px; } }
-        @keyframes starPop {
-            0% { transform: scale(1); }
-            45% { transform: scale(1.42) rotate(-10deg); }
-            75% { transform: scale(0.92) rotate(4deg); }
-            100% { transform: scale(1) rotate(0deg); }
-        }
-        .animate-star-pop {
-            animation: starPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
     </style>
 </head>
 <body>
@@ -4271,6 +4282,138 @@
             }
         });
 
+
+        /**
+         * 11. AVALIAÇÃO POR ESTRELAS NAS VIDEOAULAS -> GOOGLE SHEETS
+         */
+        let notaAtualAula = 0;
+
+        function obterChaveAvaliacaoLocal(ra, aulaId) {
+            return `reforca_av_aula_${String(ra).trim()}_${String(aulaId).trim()}`;
+        }
+
+        function inicializarAvaliacaoAula(video) {
+            const container = document.getElementById('containerAvaliacaoAula');
+            const aluno = obterAlunoSessao();
+
+            // Exibe apenas se houver um aluno identificado na sessão (com RA válido e não sendo equipe)
+            if (!aluno || !aluno.ra || aluno.isEquipe) {
+                container.classList.add('hidden');
+                container.classList.remove('flex');
+                notaAtualAula = 0;
+                return;
+            }
+
+            container.classList.remove('hidden');
+            container.classList.add('flex');
+
+            const salvo = localStorage.getItem(obterChaveAvaliacaoLocal(aluno.ra, video.id));
+            notaAtualAula = salvo ? Number(salvo) : 0;
+
+            atualizarLabelEstrelasAula(notaAtualAula, false);
+            pintarEstrelasAula(notaAtualAula, false);
+        }
+
+        function atualizarLabelEstrelasAula(nota, emHover) {
+            const label = document.getElementById('labelAvaliacaoAula');
+            if (!label) return;
+
+            const textos = {
+                1: '1/5 • Fraca',
+                2: '2/5 • Regular',
+                3: '3/5 • Boa',
+                4: '4/5 • Muito boa',
+                5: '5/5 • Excelente!'
+            };
+
+            if (emHover && nota > 0) {
+                label.textContent = textos[nota];
+                label.className = 'hidden md:inline text-[11px] font-bold text-sky-300 select-none';
+            } else if (notaAtualAula > 0) {
+                label.textContent = `Sua nota: ${notaAtualAula}/5`;
+                label.className = 'hidden md:inline text-[11px] font-bold text-sky-300 select-none';
+            } else {
+                label.textContent = 'Avaliar aula:';
+                label.className = 'hidden md:inline text-[11px] font-semibold text-sky-200 select-none';
+            }
+        }
+
+        function pintarEstrelasAula(quantidade, animarCascata) {
+            const botoes = document.querySelectorAll('#estrelasAvaliacaoAula .btn-estrela-aula');
+            botoes.forEach(btn => {
+                const valor = Number(btn.dataset.estrela);
+                const icone = btn.querySelector('i');
+                const ativa = valor <= quantidade;
+
+                if (ativa) {
+                    icone.className = 'ph-fill ph-star text-base sm:text-lg block text-sky-400 drop-shadow-[0_0_6px_rgba(56,189,248,0.65)] transition-transform duration-150';
+                } else {
+                    icone.className = 'ph ph-star text-base sm:text-lg block text-sky-300/50 transition-transform duration-150';
+                }
+
+                if (animarCascata && ativa) {
+                    icone.classList.remove('animate-star-pop');
+                    void icone.offsetWidth;
+                    icone.style.animationDelay = `${(valor - 1) * 45}ms`;
+                    icone.classList.add('animate-star-pop');
+                } else {
+                    icone.style.animationDelay = '0ms';
+                }
+            });
+        }
+
+        function previewHoverEstrelasAula(valor) {
+            pintarEstrelasAula(valor, false);
+            atualizarLabelEstrelasAula(valor, true);
+        }
+
+        function restaurarHoverEstrelasAula() {
+            pintarEstrelasAula(notaAtualAula, false);
+            atualizarLabelEstrelasAula(notaAtualAula, false);
+        }
+
+        async function avaliarAula(nota) {
+            const aluno = obterAlunoSessao();
+            const video = videoAtualDoModal;
+            if (!aluno || !aluno.ra || !video) return;
+
+            notaAtualAula = nota;
+            localStorage.setItem(obterChaveAvaliacaoLocal(aluno.ra, video.id), String(nota));
+
+            pintarEstrelasAula(nota, true);
+            atualizarLabelEstrelasAula(nota, false);
+
+            const agora = new Date();
+            const dataHora = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+            const payload = {
+                tipo: 'avaliar_aula',
+                chaveUnica: `${String(aluno.ra).trim()}_${String(video.id).trim()}`,
+                dataHora: dataHora,
+                nome: aluno.nome,
+                ra: aluno.ra,
+                cursoAluno: aluno.curso,
+                areaAula: NOMES_TRILHAS[video.area] ? NOMES_TRILHAS[video.area].label : video.area,
+                modulo: extrairModuloAula(video),
+                disciplina: video.disciplina || '',
+                aulaId: video.id,
+                tituloAula: video.titulo,
+                estrelas: nota
+            };
+
+            try {
+                await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                mostrarToast(`Avaliação registrada: ${nota} ${nota === 1 ? 'estrela' : 'estrelas'}!`);
+            } catch (err) {
+                mostrarToast('Avaliação salva localmente. Falha ao sincronizar com a planilha.');
+            }
+        }
+            
         
         // Inicialização
         window.addEventListener('DOMContentLoaded', async () => {
