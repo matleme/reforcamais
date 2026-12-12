@@ -865,9 +865,9 @@
                                     onclick="alternarPainelEmojisChat(event)"
                                     title="Inserir emoji"
                                     aria-label="Inserir emoji"
-                                    class="w-11 h-11 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-600 border border-amber-200 hover:border-amber-400 flex items-center justify-center shadow-sm transition-all active:scale-95 shrink-0 cursor-pointer"
+                                    class="w-11 h-11 rounded-full bg-uni-light hover:bg-sky-200/80 text-uni-dark border border-sky-200 hover:border-uni-vibrant flex items-center justify-center shadow-sm transition-all active:scale-95 shrink-0 cursor-pointer"
                                 >
-                                    <i class="ph-bold ph-smiley text-xl"></i>
+                                    <i class="ph-bold ph-smiley text-xl text-uni-medium"></i>
                                 </button>
                                 <button 
                                     type="submit" 
@@ -5065,9 +5065,9 @@
                 return `
                     <button 
                         type="button" 
-                        onclick="selecionarCategoriaEmojiChat('${cat.id}')" 
+                        onclick="selecionarCategoriaEmojiChat(event, '${cat.id}')" 
                         title="${escaparHTML(cat.nome)}"
-                        class="flex-1 py-1 rounded-lg text-center transition-colors cursor-pointer ${ativa ? 'bg-white shadow-2xs ring-1 ring-slate-200' : 'opacity-70 hover:opacity-100 hover:bg-white/60'}"
+                        class="flex-1 py-1 rounded-lg text-center transition-colors cursor-pointer ${ativa ? 'bg-white shadow-2xs ring-1 ring-sky-200' : 'opacity-70 hover:opacity-100 hover:bg-white/60'}"
                         style="font-family: 'Noto Color Emoji', 'Apple Color Emoji', 'Segoe UI Emoji', sans-serif;"
                     >
                         ${cat.icone}
@@ -5090,7 +5090,8 @@
             }
         }
 
-        function selecionarCategoriaEmojiChat(catId) {
+        function selecionarCategoriaEmojiChat(event, catId) {
+            if (event) event.stopPropagation();
             categoriaEmojiAtiva = catId;
             inicializarSeletorEmojisChat();
         }
