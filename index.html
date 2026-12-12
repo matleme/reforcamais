@@ -1758,7 +1758,7 @@
          * CONFIGURAÇÕES INSTITUCIONAIS (Credenciais movidas para o Apps Script)
          * =====================================================================
          */
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyvv27dpmU0s9g75abi_Q-6tA9XUW8LBFmY3hftvvD1GLGw4KdAOl6Ev8Wx-Dvfif7l4Q/exec";
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwdNcxi1w-kjkmOD4wdpUUMiqiWfC4xbz0I1nywJyMcaY1l6XvXc-UMlyYgSLahlOkyNQ/exec";
 
         /**
          * ATALHOS VISUAIS LATEX (ESTILO WORD EQUATION)
@@ -4180,9 +4180,15 @@
                 }
 
                 if (resJson && resJson.urlMidia) {
-                    novaMensagem.urlMidia = resJson.urlMidia;
-                    renderizarChatComunidade();
-                }
+                            novaMensagem.urlMidia = resJson.urlMidia;
+                            if (resJson.driveFileId) {
+                                novaMensagem.driveFileId = resJson.driveFileId;
+                                if (novaMensagem.tipoMidia === 'audio' && anexoParaEnviar && anexoParaEnviar.previewUrlLocal) {
+                                    cacheAudiosDrive.set(String(resJson.driveFileId), anexoParaEnviar.previewUrlLocal);
+                                }
+                            }
+                            renderizarChat();
+                        }
 
                 mostrarToast(`Mensagem enviada no chat de ${NOMES_TRILHAS[area].label}!`);
             } catch (e) {
@@ -4819,6 +4825,7 @@
          * =====================================================================
          */
         let midiaPendenteChat = null;
+        const cacheAudiosDrive = new Map();
         let mediaRecorderChat = null;
         let chunksAudioChat = [];
         let timerGravacaoAudio = null;
@@ -5097,16 +5104,20 @@
             // 2. Mensagem de Voz / Áudio (Player Customizado estilo WhatsApp/Telegram)
             if (msg.tipoMidia === 'audio') {
                 const audioDomId = `audio_msg_${msg.id}`;
+                const driveIdExtraido = String(msg.driveFileId || (msg.urlMidia && msg.urlMidia.startsWith('drive_audio:') ? msg.urlMidia.replace('drive_audio:', '') : '')).trim();
+                const srcInicial = (msg.urlMidia && msg.urlMidia.startsWith('data:'))
+                    ? msg.urlMidia
+                    : (cacheAudiosDrive.get(driveIdExtraido) || '');
+
                 return `
                     <div class="mt-2 max-w-sm bg-gradient-to-r from-sky-50 to-uni-bg border border-sky-200/90 rounded-2xl px-3.5 py-2.5 flex items-center gap-3 shadow-2xs">
-                        <audio id="${audioDomId}" src="${escaparHTML(msg.urlMidia)}" preload="metadata" ontimeupdate="atualizarProgressoPlayerAudio('${audioDomId}')" onended="finalizarPlayerAudio('${audioDomId}')"></audio>
+                        <audio id="${audioDomId}" data-drive-id="${escaparHTML(driveIdExtraido)}" ${srcInicial ? `src="${escaparHTML(srcInicial)}"` : ''} preload="none" ontimeupdate="atualizarProgressoPlayerAudio('${audioDomId}')" onended="finalizarPlayerAudio('${audioDomId}')"></audio>
                         
                         <button type="button" id="btn_${audioDomId}" onclick="alternarPlayAudioChat('${audioDomId}')" class="w-9 h-9 rounded-full bg-uni-vibrant hover:bg-uni-dark text-white flex items-center justify-center shadow-xs transition-colors shrink-0">
                             <i class="ph-fill ph-play text-base ml-0.5"></i>
                         </button>
 
                         <div class="flex-1 min-w-0 space-y-1">
-                            <!-- Barra de onda sonora / progresso clicável -->
                             <div onclick="buscarPosicaoAudioChat(event, '${audioDomId}')" class="h-2 bg-sky-200/80 rounded-full overflow-hidden cursor-pointer relative" title="Clique para avançar ou retroceder">
                                 <div id="prog_${audioDomId}" class="h-full bg-uni-vibrant rounded-full transition-all duration-100" style="width: 0%"></div>
                             </div>
@@ -5140,7 +5151,7 @@
             `;
         }
 
-        function alternarPlayAudioChat(audioDomId) {
+        async function alternarPlayAudioChat(audioDomId) {
             const audio = document.getElementById(audioDomId);
             const btn = document.getElementById(`btn_${audioDomId}`);
             if (!audio || !btn) return;
@@ -5154,9 +5165,47 @@
                 }
             });
 
+            // Se ainda não carregou o src do Drive, busca via Apps Script
+            if (!audio.getAttribute('src')) {
+                const driveId = audio.dataset.driveId;
+                if (!driveId) {
+                    mostrarToast('Arquivo de áudio indisponível.');
+                    return;
+                }
+
+                if (cacheAudiosDrive.has(driveId)) {
+                    audio.src = cacheAudiosDrive.get(driveId);
+                } else {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-base"></i>';
+                    try {
+                        const resp = await fetch(`${GOOGLE_SHEETS_WEBHOOK_URL.trim()}?action=media&id=${encodeURIComponent(driveId)}`);
+                        const json = await resp.json();
+                        if (json && json.status === 'ok' && json.dataUrl) {
+                            cacheAudiosDrive.set(driveId, json.dataUrl);
+                            audio.src = json.dataUrl;
+                        } else {
+                            throw new Error('Falha ao carregar mídia');
+                        }
+                    } catch (e) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="ph-fill ph-play text-base ml-0.5"></i>';
+                        mostrarToast('Não foi possível carregar o áudio.');
+                        return;
+                    } finally {
+                        btn.disabled = false;
+                    }
+                }
+            }
+
             if (audio.paused) {
-                audio.play();
-                btn.innerHTML = '<i class="ph-fill ph-pause text-base"></i>';
+                try {
+                    await audio.play();
+                    btn.innerHTML = '<i class="ph-fill ph-pause text-base"></i>';
+                } catch (err) {
+                    btn.innerHTML = '<i class="ph-fill ph-play text-base ml-0.5"></i>';
+                    mostrarToast('Não foi possível reproduzir este áudio.');
+                }
             } else {
                 audio.pause();
                 btn.innerHTML = '<i class="ph-fill ph-play text-base ml-0.5"></i>';
