@@ -4111,6 +4111,10 @@
             const dataCurta = agora.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
             const horaCurta = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
 
+            // 1. Guarda a referência da mídia ANTES de limpar o formulário
+            const midiaParaEnviar = midiaPendenteChat;
+            const temUpload = Boolean(midiaParaEnviar);
+
             const novaMensagem = {
                 tipo: 'chat',
                 id: Date.now(),
@@ -4125,16 +4129,16 @@
                 cargoEquipe: estado.equipeAtual ? estado.equipeAtual.cargo : '',
                 curtidas: 0,
                 fixada: false,
-                tipoMidia: midiaPendenteChat ? midiaPendenteChat.tipoMidia : 'texto',
-                nomeMidia: midiaPendenteChat ? midiaPendenteChat.nomeMidia : '',
-                urlMidia: midiaPendenteChat ? midiaPendenteChat.previewUrlLocal : '',
-                arquivoBase64: midiaPendenteChat ? midiaPendenteChat.base64 : '',
-                mimeType: midiaPendenteChat ? midiaPendenteChat.mimeType : '',
-                nomeArquivoOriginal: midiaPendenteChat ? midiaPendenteChat.nomeOriginal : '',
+                tipoMidia: midiaParaEnviar ? midiaParaEnviar.tipoMidia : 'texto',
+                nomeMidia: midiaParaEnviar ? midiaParaEnviar.nomeMidia : '',
+                urlMidia: midiaParaEnviar ? midiaParaEnviar.previewUrlLocal : '',
+                arquivoBase64: midiaParaEnviar ? midiaParaEnviar.base64 : '',
+                mimeType: midiaParaEnviar ? midiaParaEnviar.mimeType : '',
+                nomeArquivoOriginal: midiaParaEnviar ? midiaParaEnviar.nomeOriginal : '',
                 senhaEquipe: estado.equipeAtual ? (estado.equipeAtual.senhaModeracao || '') : ''
             };
 
-            const temUpload = Boolean(midiaPendenteChat);
+            // 2. Agora sim pode limpar o formulário visualmente
             cancelarRespostaChat();
             removerMidiaSelecionadaChat();
             bloqueioSincronizacao = true;
@@ -4162,12 +4166,16 @@
                 });
 
                 const resJson = await resposta.json();
-                if (resJson && resJson.status === 'bloqueado') {
+                if (resJson && (resJson.status === 'bloqueado' || resJson.status === 'erro_drive')) {
                     mensagensNuvemCache = mensagensNuvemCache.filter(m => m.id !== novaMensagem.id);
                     renderizarChatComunidade();
-                    mostrarToast(resJson.motivo === 'midia_restrita_equipe'
-                        ? 'O envio de mídia está restrito apenas à equipe no momento.'
-                        : 'Envio bloqueado pelo servidor.');
+                    mostrarToast(
+                        resJson.status === 'erro_drive'
+                            ? 'Erro ao salvar no Google Drive: ' + (resJson.detalhe || '')
+                            : (resJson.motivo === 'midia_restrita_equipe'
+                                ? 'O envio de mídia está restrito apenas à equipe no momento.'
+                                : 'Envio bloqueado pelo servidor.')
+                    );
                     return;
                 }
 
