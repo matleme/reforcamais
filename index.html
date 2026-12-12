@@ -834,7 +834,7 @@
                             </div>
                         </div>
 
-                        <div class="space-y-2.5 pt-1">
+                        <div class="pt-1">
                             <button 
                                 type="submit" 
                                 class="w-full bg-uni-medium hover:bg-uni-dark text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.99]"
@@ -842,20 +842,6 @@
                                 <i class="ph-bold ph-paper-plane-right text-base"></i>
                                 <span>Enviar Mensagem</span>
                             </button>
-
-                            <!-- Botão Discreto de Identificação Docente / Coordenação -->
-                            <div class="flex justify-center">
-                                <button 
-                                    type="button" 
-                                    id="btnAbrirLoginEquipe"
-                                    onclick="abrirModalLoginEquipe()" 
-                                    title="Identificação para Professores e Coordenação"
-                                    class="text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-light/70 hover:bg-uni-light px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 transition-colors"
-                                >
-                                    <i class="ph-bold ph-chalkboard-teacher"></i>
-                                    <span>Sou Professor(a)</span>
-                                </button>
-                            </div>
                         </div>
                     </form>
                 </div>
@@ -876,7 +862,16 @@
                 <span>Projeto Interno de Apoio Acadêmico — UniCesumar</span>
             </div>
             <div class="flex items-center gap-3">
-                <span>Matemática • Física • Química</span>
+                <button 
+                    type="button" 
+                    id="btnAbrirLoginEquipe"
+                    onclick="abrirModalLoginEquipe()" 
+                    title="Identificação para Professores e Coordenação"
+                    class="text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-light/70 hover:bg-uni-light px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 transition-colors"
+                >
+                    <i class="ph-bold ph-chalkboard-teacher"></i>
+                    <span>Sou Professor(a)</span>
+                </button>
                 <button 
                     onclick="abrirModalLoginAdmin()" 
                     title="Acesso Restrito — Coordenação / Mediação"
