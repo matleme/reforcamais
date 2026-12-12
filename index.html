@@ -750,7 +750,7 @@
                                 rows="3"
                                 oninput="atualizarPreviewLatexChat()"
                                 onkeydown="lidarTecladoChat(event)"
-                                placeholder="Envie sua mensagem, fórmula ou anexo PDF..."
+                                placeholder="Envie sua mensagem..."
                                 class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl p-3 outline-none resize-none transition-all"
                             ></textarea>
 
@@ -4128,7 +4128,7 @@
             const htmlOriginalBtn = btnEnviar.innerHTML;
             if (temUpload) {
                 btnEnviar.disabled = true;
-                btnEnviar.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-base"></i><span>Enviando PDF para o Drive...</span>';
+                btnEnviar.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-base"></i><span>Aguarde...</span>';
             }
 
             try {
