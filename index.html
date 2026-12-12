@@ -747,13 +747,54 @@
                             <!-- Campo de Texto da Mensagem do Chat -->
                             <textarea 
                                 id="chatTextoMensagem" 
-                                rows="4"
-                                required
+                                rows="3"
                                 oninput="atualizarPreviewLatexChat()"
                                 onkeydown="lidarTecladoChat(event)"
-                                placeholder="Envie sua mensagem."
+                                placeholder="Envie sua mensagem, fórmula, anexo ou áudio..."
                                 class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl p-3 outline-none resize-none transition-all"
                             ></textarea>
+
+                            <!-- BARRA DE MÍDIA (ANEXO + ÁUDIO ESTILO WHATSAPP/TELEGRAM) -->
+                            <div id="barraControlesMidiaChat" class="hidden flex-col gap-2">
+                                <input type="file" id="inputAnexoChat" class="hidden" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" onchange="selecionarArquivoAnexoChat(event)">
+
+                                <!-- Estado 1: Botões de Ação (Anexar / Gravar Áudio) -->
+                                <div id="botoesAcaoMidia" class="flex items-center gap-2">
+                                    <button type="button" onclick="document.getElementById('inputAnexoChat').click()" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-uni-light text-slate-700 hover:text-uni-dark border border-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                        <i class="ph-bold ph-paperclip text-base text-uni-medium"></i>
+                                        <span>Anexar (máx. 5MB)</span>
+                                    </button>
+                                    <button type="button" onclick="iniciarGravacaoAudioChat()" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-800 border border-slate-200 hover:border-emerald-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                        <i class="ph-bold ph-microphone text-base text-emerald-600"></i>
+                                        <span>Gravar Áudio (60s)</span>
+                                    </button>
+                                </div>
+
+                                <!-- Estado 2: Gravando Áudio em Tempo Real -->
+                                <div id="painelGravandoAudio" class="hidden items-center justify-between gap-2 bg-red-50 border border-red-200 px-3.5 py-2.5 rounded-xl animate-[fadeIn_0.15s_ease-out]">
+                                    <div class="flex items-center gap-2.5">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                                        <span class="font-mono font-bold text-xs text-red-700" id="cronometroGravacaoAudio">00:00 / 01:00</span>
+                                        <span class="text-[11px] text-red-600 hidden sm:inline">Gravando voz...</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" onclick="cancelarGravacaoAudioChat()" title="Descartar gravação" class="p-1.5 rounded-lg text-slate-500 hover:text-red-700 hover:bg-red-100 transition-colors">
+                                            <i class="ph-bold ph-trash text-base"></i>
+                                        </button>
+                                        <button type="button" onclick="finalizarGravacaoAudioChat()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1 shadow-xs">
+                                            <i class="ph-fill ph-stop-circle"></i> Concluir
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Estado 3: Pré-visualização do Anexo ou Áudio Pronto para Envio -->
+                                <div id="previewMidiaProntaChat" class="hidden items-center justify-between gap-2.5 bg-sky-50 border border-sky-200 px-3 py-2.5 rounded-xl">
+                                    <div id="conteudoPreviewMidiaPronta" class="flex items-center gap-2.5 min-w-0 flex-1"></div>
+                                    <button type="button" onclick="removerMidiaSelecionadaChat()" title="Remover anexo/áudio" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors shrink-0">
+                                        <i class="ph-bold ph-x text-sm"></i>
+                                    </button>
+                                </div>
+                            </div>
 
                             <!-- Pré-visualização em tempo real do LaTeX no Chat -->
                             <div id="containerPreviewLatex" class="hidden bg-sky-50/70 border border-sky-200 rounded-xl p-3 space-y-1">
@@ -837,6 +878,7 @@
                         <div class="pt-1">
                             <button 
                                 type="submit" 
+                                id="btnEnviarMensagemChat"
                                 class="w-full bg-uni-medium hover:bg-uni-dark text-white text-xs sm:text-sm font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.99]"
                             >
                                 <i class="ph-bold ph-paper-plane-right text-base"></i>
@@ -1421,6 +1463,27 @@
             <div id="conteudoAbaRelatorio" class="p-6 overflow-y-auto space-y-6 flex-1">
                 <div id="bannerStatusSheets" class="p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"></div>
 
+                <!-- CONTROLE DA CHAVE DE MÍDIA NO CHAT -->
+                <div class="p-4 rounded-xl bg-uni-bg border border-uni-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2 text-uni-dark font-display font-bold text-sm">
+                            <i class="ph-bold ph-sliders-horizontal text-uni-vibrant text-lg"></i>
+                            <span>Permissão de Anexos e Áudio no Chat</span>
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            Define quem pode enviar imagens, documentos (máx. 5MB) e mensagens de voz (máx. 60s).
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-uni-border shrink-0">
+                        <button type="button" id="btnChaveMidiaEquipe" onclick="alterarChavePermissaoMidia('equipe')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-uni-dark text-white transition-all">
+                            <i class="ph-bold ph-shield-check mr-1"></i> Apenas Equipe
+                        </button>
+                        <button type="button" id="btnChaveMidiaTodos" onclick="alterarChavePermissaoMidia('todos')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+                            <i class="ph-bold ph-users-three mr-1"></i> Liberado para Todos
+                        </button>
+                    </div>
+                </div>
+                
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                     <div class="bg-uni-bg p-4 rounded-xl border border-uni-border">
                         <span class="text-[11px] font-bold uppercase text-slate-500">Total Geral</span>
@@ -1695,7 +1758,7 @@
          * CONFIGURAÇÕES INSTITUCIONAIS (Credenciais movidas para o Apps Script)
          * =====================================================================
          */
-        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwPeHP4mNj6KzdHoZ-j-DT5DSVOOMXT78Nf2-nCl48wSM1JQWQnnRvyga5CEMhVt0lDsw/exec";
+        const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzK0ozUWexp5R0jZuCQmjA4-oRx7R2_wmTaRaBzfZdWR3DAM4Hin_sJ6l0uOlkTMRnGiA/exec";
 
         /**
          * ATALHOS VISUAIS LATEX (ESTILO WORD EQUATION)
@@ -2058,7 +2121,9 @@
             busca: '',
             filtroChat: 'todas',
             alunoAtual: null,
-            equipeAtual: null
+            equipeAtual: null,
+            permissaoMidia: 'equipe',
+            senhaAdminSessao: ''
         };
 
         const NOMES_TRILHAS = {
@@ -3161,6 +3226,7 @@
                 containerInputNome.classList.remove('hidden');
                 if (!obterAlunoSessao()) inputNome.value = '';
             }
+            atualizarVisibilidadeControlesMidia();
         }
 
         function fecharPainelSimbolos() {
@@ -3421,6 +3487,10 @@
                 if (Array.isArray(dados)) {
                     mensagensNuvemCache = mesclarMensagensNuvem(dados);
                 } else if (dados && typeof dados === 'object') {
+                    if (dados.config && dados.config.permissaoMidia) {
+                        estado.permissaoMidia = dados.config.permissaoMidia;
+                        atualizarVisibilidadeControlesMidia();
+                    }
                     if (Array.isArray(dados.chat)) {
                         mensagensNuvemCache = mesclarMensagensNuvem(dados.chat);
                     }
@@ -3768,7 +3838,8 @@
                                 </button>` : ''}
                             </div>
                         </div>
-                        <div class="mensagem-texto-latex text-xs sm:text-sm text-slate-600 leading-relaxed break-words whitespace-pre-line">${formatarLinksDeAulasNoTexto(escaparHTML(String(msg.texto)))}</div>
+                        ${msg.texto ? `<div class="mensagem-texto-latex text-xs sm:text-sm text-slate-600 leading-relaxed break-words whitespace-pre-line">${formatarLinksDeAulasNoTexto(escaparHTML(String(msg.texto)))}</div>` : ''}
+                        ${renderizarBlocoMidiaMensagem(msg)}
                         <div class="pt-1 flex items-center gap-4">
                             <button 
                                 type="button"
@@ -4012,12 +4083,112 @@
             const inputNome = document.getElementById('chatInputNome');
             const selectDisciplina = document.getElementById('chatSelectDisciplina');
             const inputTexto = document.getElementById('chatTextoMensagem');
+            const btnEnviar = document.getElementById('btnEnviarMensagemChat');
 
             const autor = estado.equipeAtual ? estado.equipeAtual.nome : inputNome.value.trim();
             const area = estado.trilhaAtiva ? estado.trilhaAtiva : selectDisciplina.value;
             const texto = inputTexto.value.trim();
 
-            if (!autor || !texto) return;
+            if (!autor) {
+                mostrarToast('Informe seu nome antes de enviar.');
+                inputNome.focus();
+                return;
+            }
+
+            if (!texto && !midiaPendenteChat) {
+                mostrarToast('Escreva uma mensagem, anexe um arquivo ou grave um áudio.');
+                inputTexto.focus();
+                return;
+            }
+
+            if (contemLinguagemInadequada(texto) || contemLinguagemInadequada(autor)) {
+                mostrarToast('Mensagem bloqueada: mantenha o respeito e a linguagem acadêmica no mural.');
+                inputTexto.focus();
+                return;
+            }
+
+            const agora = new Date();
+            const dataCurta = agora.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+            const horaCurta = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
+
+            const novaMensagem = {
+                tipo: 'chat',
+                id: Date.now(),
+                clientId: obterClientId(),
+                replyToId: respostaAlvoAtual ? respostaAlvoAtual.msgId : '',
+                replyToClientId: respostaAlvoAtual ? respostaAlvoAtual.clientId : '',
+                area: area,
+                autor: autor,
+                texto: texto,
+                horario: `${dataCurta} às ${horaCurta}`,
+                isTutor: Boolean(estado.equipeAtual),
+                cargoEquipe: estado.equipeAtual ? estado.equipeAtual.cargo : '',
+                curtidas: 0,
+                fixada: false,
+                tipoMidia: midiaPendenteChat ? midiaPendenteChat.tipoMidia : 'texto',
+                nomeMidia: midiaPendenteChat ? midiaPendenteChat.nomeMidia : '',
+                urlMidia: midiaPendenteChat ? midiaPendenteChat.previewUrlLocal : '',
+                arquivoBase64: midiaPendenteChat ? midiaPendenteChat.base64 : '',
+                mimeType: midiaPendenteChat ? midiaPendenteChat.mimeType : '',
+                nomeArquivoOriginal: midiaPendenteChat ? midiaPendenteChat.nomeOriginal : '',
+                senhaEquipe: estado.equipeAtual ? (estado.equipeAtual.senhaModeracao || '') : ''
+            };
+
+            const temUpload = Boolean(midiaPendenteChat);
+            cancelarRespostaChat();
+            removerMidiaSelecionadaChat();
+            bloqueioSincronizacao = true;
+
+            mensagensNuvemCache.push(novaMensagem);
+            inputTexto.value = '';
+            atualizarPreviewLatexChat();
+            renderizarChatComunidade({ forcarScroll: true });
+
+            const htmlOriginalBtn = btnEnviar.innerHTML;
+            if (temUpload) {
+                btnEnviar.disabled = true;
+                btnEnviar.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-base"></i><span>Enviando mídia para o Drive...</span>';
+            }
+
+            try {
+                // Remove campos pesados do objeto em memória após preparar o payload
+                const payloadEnvio = JSON.stringify(novaMensagem);
+                delete novaMensagem.arquivoBase64;
+
+                const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: payloadEnvio
+                });
+
+                const resJson = await resposta.json();
+                if (resJson && resJson.status === 'bloqueado') {
+                    mensagensNuvemCache = mensagensNuvemCache.filter(m => m.id !== novaMensagem.id);
+                    renderizarChatComunidade();
+                    mostrarToast(resJson.motivo === 'midia_restrita_equipe'
+                        ? 'O envio de mídia está restrito apenas à equipe no momento.'
+                        : 'Envio bloqueado pelo servidor.');
+                    return;
+                }
+
+                if (resJson && resJson.urlMidia) {
+                    novaMensagem.urlMidia = resJson.urlMidia;
+                    renderizarChatComunidade();
+                }
+
+                mostrarToast(`Mensagem enviada no chat de ${NOMES_TRILHAS[area].label}!`);
+            } catch (e) {
+                mostrarToast('Erro ao sincronizar com a nuvem.');
+            } finally {
+                if (temUpload) {
+                    btnEnviar.disabled = false;
+                    btnEnviar.innerHTML = htmlOriginalBtn;
+                }
+                setTimeout(() => {
+                    bloqueioSincronizacao = false;
+                }, 6000);
+            }
+        }
 
             if (contemLinguagemInadequada(texto) || contemLinguagemInadequada(autor)) {
                 mostrarToast('Mensagem bloqueada: mantenha o respeito e a linguagem acadêmica no mural.');
@@ -4207,6 +4378,7 @@
                 const resultado = await resposta.json();
 
                 if (resultado && resultado.autorizado) {
+                    estado.senhaAdminSessao = senhaDigitada;
                     fecharModalLoginAdmin();
                     abrirModalAnalytics();
                 } else {
@@ -4682,7 +4854,395 @@
             }
         }
             
-        
+        /**
+         * =====================================================================
+         * 12. SISTEMA DE ANEXOS (5MB), ÁUDIO (60s) E CHAVE DE PERMISSÃO
+         * =====================================================================
+         */
+        let midiaPendenteChat = null;
+        let mediaRecorderChat = null;
+        let chunksAudioChat = [];
+        let timerGravacaoAudio = null;
+        let segundosGravadosAudio = 0;
+
+        function atualizarVisibilidadeControlesMidia() {
+            const barraMidia = document.getElementById('barraControlesMidiaChat');
+            const btnEquipe = document.getElementById('btnChaveMidiaEquipe');
+            const btnTodos = document.getElementById('btnChaveMidiaTodos');
+
+            const liberadoParaUsuario = (estado.permissaoMidia === 'todos') || Boolean(estado.equipeAtual);
+
+            if (barraMidia) {
+                if (liberadoParaUsuario) {
+                    barraMidia.classList.remove('hidden');
+                    barraMidia.classList.add('flex');
+                } else {
+                    barraMidia.classList.add('hidden');
+                    barraMidia.classList.remove('flex');
+                    removerMidiaSelecionadaChat();
+                }
+            }
+
+            if (btnEquipe && btnTodos) {
+                if (estado.permissaoMidia === 'equipe') {
+                    btnEquipe.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-uni-dark text-white transition-all';
+                    btnTodos.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+                } else {
+                    btnTodos.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-all';
+                    btnEquipe.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+                }
+            }
+        }
+
+        async function alterarChavePermissaoMidia(novoModo) {
+            const senhaAutorizada = (estado.equipeAtual && estado.equipeAtual.senhaModeracao) || estado.senhaAdminSessao;
+            if (!senhaAutorizada) {
+                mostrarToast('Autentique-se novamente para alterar esta chave.');
+                return;
+            }
+
+            estado.permissaoMidia = novoModo;
+            atualizarVisibilidadeControlesMidia();
+
+            try {
+                const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        tipo: 'config_midia',
+                        modo: novoModo,
+                        senha: senhaAutorizada
+                    })
+                });
+                const res = await resposta.json();
+                if (res && res.status === 'config_atualizada') {
+                    mostrarToast(novoModo === 'todos'
+                        ? 'Chave alterada: Anexos e Áudio liberados para TODOS.'
+                        : 'Chave alterada: Anexos e Áudio restritos à EQUIPE.');
+                }
+            } catch (e) {
+                mostrarToast('Erro ao salvar configuração na planilha.');
+            }
+        }
+
+        function selecionarArquivoAnexoChat(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const LIMITE_5MB = 5 * 1024 * 1024;
+            if (file.size > LIMITE_5MB) {
+                mostrarToast('Arquivo excede o limite máximo de 5MB.');
+                event.target.value = '';
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Completo = e.target.result;
+                const base64Puro = base64Completo.split(',')[1];
+                const ehImagem = file.type.startsWith('image/');
+                const tamanhoFormatado = file.size < 1024 * 1024
+                    ? `${(file.size / 1024).toFixed(0)} KB`
+                    : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+
+                midiaPendenteChat = {
+                    tipoMidia: ehImagem ? 'imagem' : 'arquivo',
+                    base64: base64Puro,
+                    mimeType: file.type || 'application/octet-stream',
+                    nomeOriginal: file.name,
+                    nomeMidia: `${file.name} (${tamanhoFormatado})`,
+                    previewUrlLocal: ehImagem ? base64Completo : ''
+                };
+
+                exibirPreviewMidiaPronta();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function iniciarGravacaoAudioChat() {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                mostrarToast('Seu navegador não suporta gravação de áudio.');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                chunksAudioChat = [];
+                segundosGravadosAudio = 0;
+
+                const mimeSuportado = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+                    ? 'audio/webm;codecs=opus'
+                    : (MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' : 'audio/webm');
+
+                mediaRecorderChat = new MediaRecorder(stream, { mimeType: mimeSuportado });
+
+                mediaRecorderChat.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) chunksAudioChat.push(e.data);
+                };
+
+                mediaRecorderChat.onstop = () => {
+                    stream.getTracks().forEach(track => track.stop());
+                    clearInterval(timerGravacaoAudio);
+
+                    if (chunksAudioChat.length === 0) return;
+
+                    const blobAudio = new Blob(chunksAudioChat, { type: mimeSuportado });
+                    const duracaoStr = formatarTempoAudio(segundosGravadosAudio);
+                    const extensao = mimeSuportado.includes('mp4') ? 'm4a' : 'webm';
+
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const dataUrl = e.target.result;
+                        midiaPendenteChat = {
+                            tipoMidia: 'audio',
+                            base64: dataUrl.split(',')[1],
+                            mimeType: mimeSuportado,
+                            nomeOriginal: `audio_reforcamais.${extensao}`,
+                            nomeMidia: duracaoStr,
+                            previewUrlLocal: dataUrl
+                        };
+                        exibirPreviewMidiaPronta();
+                    };
+                    reader.readAsDataURL(blobAudio);
+                };
+
+                mediaRecorderChat.start();
+
+                document.getElementById('botoesAcaoMidia').classList.add('hidden');
+                const painelGravando = document.getElementById('painelGravandoAudio');
+                painelGravando.classList.remove('hidden');
+                painelGravando.classList.add('flex');
+                document.getElementById('cronometroGravacaoAudio').textContent = '00:00 / 01:00';
+
+                timerGravacaoAudio = setInterval(() => {
+                    segundosGravadosAudio++;
+                    document.getElementById('cronometroGravacaoAudio').textContent = `${formatarTempoAudio(segundosGravadosAudio)} / 01:00`;
+                    if (segundosGravadosAudio >= 60) {
+                        finalizarGravacaoAudioChat();
+                        mostrarToast('Limite máximo de 60 segundos atingido.');
+                    }
+                }, 1000);
+
+            } catch (err) {
+                mostrarToast('Permissão de microfone negada ou indisponível.');
+            }
+        }
+
+        function finalizarGravacaoAudioChat() {
+            if (mediaRecorderChat && mediaRecorderChat.state !== 'inactive') {
+                mediaRecorderChat.stop();
+            }
+            const painelGravando = document.getElementById('painelGravandoAudio');
+            painelGravando.classList.add('hidden');
+            painelGravando.classList.remove('flex');
+        }
+
+        function cancelarGravacaoAudioChat() {
+            chunksAudioChat = [];
+            if (mediaRecorderChat && mediaRecorderChat.state !== 'inactive') {
+                mediaRecorderChat.onstop = () => {
+                    mediaRecorderChat.stream.getTracks().forEach(t => t.stop());
+                };
+                mediaRecorderChat.stop();
+            }
+            clearInterval(timerGravacaoAudio);
+            const painelGravando = document.getElementById('painelGravandoAudio');
+            painelGravando.classList.add('hidden');
+            painelGravando.classList.remove('flex');
+            document.getElementById('botoesAcaoMidia').classList.remove('hidden');
+        }
+
+        function exibirPreviewMidiaPronta() {
+            if (!midiaPendenteChat) return;
+
+            document.getElementById('botoesAcaoMidia').classList.add('hidden');
+            const painelGravando = document.getElementById('painelGravandoAudio');
+            painelGravando.classList.add('hidden');
+            painelGravando.classList.remove('flex');
+
+            const boxPreview = document.getElementById('previewMidiaProntaChat');
+            const conteudo = document.getElementById('conteudoPreviewMidiaPronta');
+            boxPreview.classList.remove('hidden');
+            boxPreview.classList.add('flex');
+
+            if (midiaPendenteChat.tipoMidia === 'imagem') {
+                conteudo.innerHTML = `
+                    <img src="${midiaPendenteChat.previewUrlLocal}" alt="Prévia" class="w-10 h-10 rounded-lg object-cover border border-sky-300 shrink-0">
+                    <div class="truncate text-xs">
+                        <p class="font-bold text-uni-dark truncate">${escaparHTML(midiaPendenteChat.nomeMidia)}</p>
+                        <p class="text-[10px] text-uni-medium">Imagem pronta para envio</p>
+                    </div>
+                `;
+            } else if (midiaPendenteChat.tipoMidia === 'audio') {
+                conteudo.innerHTML = `
+                    <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <i class="ph-fill ph-microphone text-base"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <audio controls src="${midiaPendenteChat.previewUrlLocal}" class="h-8 w-full max-w-[220px]"></audio>
+                    </div>
+                `;
+            } else {
+                conteudo.innerHTML = `
+                    <div class="w-9 h-9 rounded-lg bg-uni-medium text-white flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-file-text text-lg"></i>
+                    </div>
+                    <div class="truncate text-xs">
+                        <p class="font-bold text-uni-dark truncate">${escaparHTML(midiaPendenteChat.nomeMidia)}</p>
+                        <p class="text-[10px] text-uni-medium">Documento pronto para envio</p>
+                    </div>
+                `;
+            }
+        }
+
+        function removerMidiaSelecionadaChat() {
+            midiaPendenteChat = null;
+            const input = document.getElementById('inputAnexoChat');
+            if (input) input.value = '';
+            const boxPreview = document.getElementById('previewMidiaProntaChat');
+            if (boxPreview) {
+                boxPreview.classList.add('hidden');
+                boxPreview.classList.remove('flex');
+            }
+            const botoes = document.getElementById('botoesAcaoMidia');
+            if (botoes) botoes.classList.remove('hidden');
+        }
+
+        function formatarTempoAudio(segundos) {
+            const min = String(Math.floor(segundos / 60)).padStart(2, '0');
+            const seg = String(Math.floor(segundos % 60)).padStart(2, '0');
+            return `${min}:${seg}`;
+        }
+
+        /**
+         * RENDERIZAÇÃO UX DE ANEXOS E PLAYER DE ÁUDIO ESTILO WHATSAPP / TELEGRAM
+         */
+        function renderizarBlocoMidiaMensagem(msg) {
+            if (!msg.tipoMidia || msg.tipoMidia === 'texto' || !msg.urlMidia) return '';
+
+            // 1. Imagem anexada (Thumbnail clicável + badge)
+            if (msg.tipoMidia === 'imagem') {
+                return `
+                    <div class="mt-2 group relative inline-block max-w-xs sm:max-w-sm rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xs">
+                        <a href="${escaparHTML(msg.urlMidia)}" target="_blank" rel="noopener noreferrer" title="Abrir imagem em tamanho original">
+                            <img src="${escaparHTML(msg.urlMidia)}" alt="${escaparHTML(msg.nomeMidia || 'Imagem anexada')}" loading="lazy" class="max-h-60 w-auto object-cover group-hover:scale-[1.02] transition-transform duration-200">
+                            <div class="px-2.5 py-1.5 bg-white/95 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                                <span class="truncate font-medium"><i class="ph-bold ph-image text-uni-vibrant mr-1"></i>${escaparHTML(msg.nomeMidia || 'Imagem')}</span>
+                                <span class="text-uni-medium font-bold shrink-0">Ampliar</span>
+                            </div>
+                        </a>
+                    </div>
+                `;
+            }
+
+            // 2. Mensagem de Voz / Áudio (Player Customizado estilo WhatsApp/Telegram)
+            if (msg.tipoMidia === 'audio') {
+                const audioDomId = `audio_msg_${msg.id}`;
+                return `
+                    <div class="mt-2 max-w-sm bg-gradient-to-r from-sky-50 to-uni-bg border border-sky-200/90 rounded-2xl px-3.5 py-2.5 flex items-center gap-3 shadow-2xs">
+                        <audio id="${audioDomId}" src="${escaparHTML(msg.urlMidia)}" preload="metadata" ontimeupdate="atualizarProgressoPlayerAudio('${audioDomId}')" onended="finalizarPlayerAudio('${audioDomId}')"></audio>
+                        
+                        <button type="button" id="btn_${audioDomId}" onclick="alternarPlayAudioChat('${audioDomId}')" class="w-9 h-9 rounded-full bg-uni-vibrant hover:bg-uni-dark text-white flex items-center justify-center shadow-xs transition-colors shrink-0">
+                            <i class="ph-fill ph-play text-base ml-0.5"></i>
+                        </button>
+
+                        <div class="flex-1 min-w-0 space-y-1">
+                            <!-- Barra de onda sonora / progresso clicável -->
+                            <div onclick="buscarPosicaoAudioChat(event, '${audioDomId}')" class="h-2 bg-sky-200/80 rounded-full overflow-hidden cursor-pointer relative" title="Clique para avançar ou retroceder">
+                                <div id="prog_${audioDomId}" class="h-full bg-uni-vibrant rounded-full transition-all duration-100" style="width: 0%"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
+                                <span id="tempo_${audioDomId}">00:00</span>
+                                <span>${escaparHTML(msg.nomeMidia || 'Áudio')}</span>
+                            </div>
+                        </div>
+
+                        <button type="button" id="vel_${audioDomId}" onclick="alternarVelocidadeAudioChat('${audioDomId}')" title="Velocidade de reprodução" class="px-1.5 py-0.5 rounded-md bg-white border border-sky-200 text-[10px] font-bold text-uni-dark hover:bg-sky-100 transition-colors shrink-0">
+                            1x
+                        </button>
+                    </div>
+                `;
+            }
+
+            // 3. Documento / Arquivo Geral (Cartão de Download estilo Telegram)
+            return `
+                <a href="${escaparHTML(msg.urlMidia)}" target="_blank" rel="noopener noreferrer" class="mt-2 max-w-sm flex items-center gap-3 p-3 rounded-xl bg-uni-bg hover:bg-uni-light/70 border border-uni-border hover:border-uni-vibrant transition-all group">
+                    <div class="w-10 h-10 rounded-xl bg-uni-medium group-hover:bg-uni-dark text-white flex items-center justify-center shrink-0 transition-colors">
+                        <i class="ph-bold ph-file-arrow-down text-xl"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-uni-dark truncate group-hover:text-uni-vibrant">${escaparHTML(msg.nomeMidia || 'Documento Anexo')}</p>
+                        <p class="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                            <span>Clique para abrir ou baixar</span>
+                            <i class="ph-bold ph-arrow-square-out"></i>
+                        </p>
+                    </div>
+                </a>
+            `;
+        }
+
+        function alternarPlayAudioChat(audioDomId) {
+            const audio = document.getElementById(audioDomId);
+            const btn = document.getElementById(`btn_${audioDomId}`);
+            if (!audio || !btn) return;
+
+            // Pausa qualquer outro áudio em reprodução
+            document.querySelectorAll('audio[id^="audio_msg_"]').forEach(outro => {
+                if (outro.id !== audioDomId && !outro.paused) {
+                    outro.pause();
+                    const outroBtn = document.getElementById(`btn_${outro.id}`);
+                    if (outroBtn) outroBtn.innerHTML = '<i class="ph-fill ph-play text-base ml-0.5"></i>';
+                }
+            });
+
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = '<i class="ph-fill ph-pause text-base"></i>';
+            } else {
+                audio.pause();
+                btn.innerHTML = '<i class="ph-fill ph-play text-base ml-0.5"></i>';
+            }
+        }
+
+        function atualizarProgressoPlayerAudio(audioDomId) {
+            const audio = document.getElementById(audioDomId);
+            const prog = document.getElementById(`prog_${audioDomId}`);
+            const tempo = document.getElementById(`tempo_${audioDomId}`);
+            if (!audio || !prog || !tempo) return;
+
+            const perc = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+            prog.style.width = `${perc}%`;
+            tempo.textContent = formatarTempoAudio(audio.currentTime);
+        }
+
+        function finalizarPlayerAudio(audioDomId) {
+            const btn = document.getElementById(`btn_${audioDomId}`);
+            const prog = document.getElementById(`prog_${audioDomId}`);
+            const tempo = document.getElementById(`tempo_${audioDomId}`);
+            if (btn) btn.innerHTML = '<i class="ph-fill ph-play text-base ml-0.5"></i>';
+            if (prog) prog.style.width = '0%';
+            if (tempo) tempo.textContent = '00:00';
+        }
+
+        function buscarPosicaoAudioChat(event, audioDomId) {
+            const audio = document.getElementById(audioDomId);
+            if (!audio || !audio.duration) return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            const cliqueX = event.clientX - rect.left;
+            audio.currentTime = (cliqueX / rect.width) * audio.duration;
+        }
+
+        function alternarVelocidadeAudioChat(audioDomId) {
+            const audio = document.getElementById(audioDomId);
+            const btnVel = document.getElementById(`vel_${audioDomId}`);
+            if (!audio || !btnVel) return;
+
+            const velocidades = [1, 1.5, 2];
+            const idxAtual = velocidades.indexOf(audio.playbackRate);
+            const proxima = velocidades[(idxAtual + 1) % velocidades.length];
+            audio.playbackRate = proxima;
+            btnVel.textContent = `${proxima}x`;
+        }
         // Inicialização
         window.addEventListener('DOMContentLoaded', async () => {
             obterClientId();
