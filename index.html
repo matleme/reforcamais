@@ -1163,7 +1163,7 @@
                 </div>
 
                 <!-- Coluna Lateral: Bloco de Anotações Rápidas (Oculta por padrão) -->
-                <div id="painelAnotacoesAula" class="hidden flex-col justify-between bg-slate-50 border-t lg:border-t-0 lg:border-l border-uni-border p-4 sm:p-5 space-y-3 max-h-[82vh] overflow-y-auto">
+                <div id="painelAnotacoesAula" class="hidden flex-col justify-between bg-slate-50 border-t lg:border-t-0 lg:border-l border-uni-border p-4 sm:p-5 space-y-3 max-h-[82vh] overflow-y-auto scrollbar-azul">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between gap-2 border-b border-uni-border pb-2.5">
                             <div class="flex items-center gap-2 text-uni-dark">
@@ -1217,37 +1217,39 @@
                             </button>
                         </div>
 
-                        <!-- Painel 1 (Notas): Caracteres Matemáticos Diretos -->
-                        <div id="painelSimbolosNotas" class="hidden grid-cols-8 gap-1 bg-white p-2 rounded-xl border border-uni-border animate-[fadeIn_0.15s_ease-out]">
-                            <button type="button" onclick="inserirSimboloNotas('∫')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Integral">∫</button>
-                            <button type="button" onclick="inserirSimboloNotas('∑')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Somatório">∑</button>
-                            <button type="button" onclick="inserirSimboloNotas('√')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Raiz">√</button>
-                            <button type="button" onclick="inserirSimboloNotas('π')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Pi">π</button>
-                            <button type="button" onclick="inserirSimboloNotas('Δ')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Delta">Δ</button>
-                            <button type="button" onclick="inserirSimboloNotas('→')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Reação / Tende a">→</button>
-                            <button type="button" onclick="inserirSimboloNotas('²')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Ao quadrado">²</button>
-                            <button type="button" onclick="inserirSimboloNotas('³')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Ao cubo">³</button>
-                            <button type="button" onclick="inserirSimboloNotas('∞')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Infinito">∞</button>
-                            <button type="button" onclick="inserirSimboloNotas('±')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Mais ou menos">±</button>
-                            <button type="button" onclick="inserirSimboloNotas('≈')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Aproximadamente">≈</button>
-                            <button type="button" onclick="inserirSimboloNotas('≤')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Menor ou igual">≤</button>
-                            <button type="button" onclick="inserirSimboloNotas('≥')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Maior ou igual">≥</button>
-                            <button type="button" onclick="inserirSimboloNotas('≠')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Diferente">≠</button>
-                            <button type="button" onclick="inserirSimboloNotas('∂')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Derivada parcial">∂</button>
-                            <button type="button" onclick="inserirSimboloNotas('∇')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Gradiente / Nabla">∇</button>
-                            <button type="button" onclick="inserirSimboloNotas('θ')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Teta">θ</button>
-                            <button type="button" onclick="inserirSimboloNotas('λ')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Lambda">λ</button>
-                            <button type="button" onclick="inserirSimboloNotas('∈')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Pertence">∈</button>
-                            <button type="button" onclick="inserirSimboloNotas('∉')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Não pertence">∉</button>
-                            <button type="button" onclick="inserirSimboloNotas('∪')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="União">∪</button>
-                            <button type="button" onclick="inserirSimboloNotas('∩')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Interseção">∩</button>
-                            <button type="button" onclick="inserirSimboloNotas('∀')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Para todo">∀</button>
-                            <button type="button" onclick="inserirSimboloNotas('∃')" class="h-7 flex items-center justify-center rounded-md bg-uni-bg hover:bg-uni-light text-uni-dark font-mono text-xs font-bold border border-slate-200" title="Existe">∃</button>
+                        <!-- Painel 1 (Notas): Caracteres Matemáticos Diretos (padrão azul unificado, 6 colunas, 3 linhas exatas) -->
+                        <div id="painelSimbolosNotas" class="hidden space-y-1.5 bg-sky-50/70 p-2 rounded-xl border border-sky-200 animate-[fadeIn_0.15s_ease-out]">
+                            <div class="grid grid-cols-6 gap-1.5 max-h-[132px] overflow-y-auto scrollbar-azul pr-1">
+                                <button type="button" onclick="inserirSimboloNotas('∫')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Integral">∫</button>
+                                <button type="button" onclick="inserirSimboloNotas('∑')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Somatório">∑</button>
+                                <button type="button" onclick="inserirSimboloNotas('√')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Raiz">√</button>
+                                <button type="button" onclick="inserirSimboloNotas('π')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Pi">π</button>
+                                <button type="button" onclick="inserirSimboloNotas('Δ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Delta">Δ</button>
+                                <button type="button" onclick="inserirSimboloNotas('→')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Reação / Tende a">→</button>
+                                <button type="button" onclick="inserirSimboloNotas('²')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Ao quadrado">²</button>
+                                <button type="button" onclick="inserirSimboloNotas('³')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Ao cubo">³</button>
+                                <button type="button" onclick="inserirSimboloNotas('∞')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Infinito">∞</button>
+                                <button type="button" onclick="inserirSimboloNotas('±')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Mais ou menos">±</button>
+                                <button type="button" onclick="inserirSimboloNotas('≈')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Aproximadamente">≈</button>
+                                <button type="button" onclick="inserirSimboloNotas('≤')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Menor ou igual">≤</button>
+                                <button type="button" onclick="inserirSimboloNotas('≥')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Maior ou igual">≥</button>
+                                <button type="button" onclick="inserirSimboloNotas('≠')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Diferente">≠</button>
+                                <button type="button" onclick="inserirSimboloNotas('∂')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Derivada parcial">∂</button>
+                                <button type="button" onclick="inserirSimboloNotas('∇')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Gradiente / Nabla">∇</button>
+                                <button type="button" onclick="inserirSimboloNotas('θ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Teta">θ</button>
+                                <button type="button" onclick="inserirSimboloNotas('λ')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Lambda">λ</button>
+                                <button type="button" onclick="inserirSimboloNotas('∈')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Pertence">∈</button>
+                                <button type="button" onclick="inserirSimboloNotas('∉')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Não pertence">∉</button>
+                                <button type="button" onclick="inserirSimboloNotas('∪')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="União">∪</button>
+                                <button type="button" onclick="inserirSimboloNotas('∩')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Interseção">∩</button>
+                                <button type="button" onclick="inserirSimboloNotas('∀')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Para todo">∀</button>
+                                <button type="button" onclick="inserirSimboloNotas('∃')" class="h-10 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark font-mono text-sm font-bold border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all cursor-pointer" title="Existe">∃</button>
+                            </div>
                         </div>
 
-                        <!-- Painel 2 (Notas): Atalhos LaTeX Visuais -->
-                        <div id="painelAtalhosLatexNotas" class="hidden space-y-1.5 bg-sky-50/90 p-2 rounded-xl border border-sky-200 animate-[fadeIn_0.15s_ease-out]">
-                            <div id="gridAtalhosLatexNotas" class="grid grid-cols-4 gap-1">
+                        <!-- Painel 2 (Notas): Atalhos LaTeX Visuais (5 colunas, 3 linhas exatas, scroll azul) -->
+                        <div id="painelAtalhosLatexNotas" class="hidden space-y-1.5 bg-sky-50/70 p-2 rounded-xl border border-sky-200 animate-[fadeIn_0.15s_ease-out]">
+                            <div id="gridAtalhosLatexNotas" class="grid grid-cols-5 gap-1.5 max-h-[132px] overflow-y-auto scrollbar-azul pr-1">
                                 <!-- Renderizado via JS com KaTeX -->
                             </div>
                         </div>
@@ -1281,7 +1283,7 @@
                                 <span class="flex items-center gap-1"><i class="ph-bold ph-eye"></i> Pré-visualização</span>
                                 <span id="avisoCifraoLatexNotas" class="hidden text-amber-600 font-semibold normal-case">Feche o $</span>
                             </div>
-                            <div id="conteudoPreviewLatexNotas" class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words whitespace-pre-line max-h-32 overflow-y-auto"></div>
+                            <div id="conteudoPreviewLatexNotas" class="text-xs sm:text-sm text-slate-800 leading-relaxed break-words whitespace-pre-line max-h-32 overflow-y-auto scrollbar-azul pr-1"></div>
                         </div>
                     </div>
                     <!-- Rodapé do Caderno: Limpar + Download PDF -->
@@ -2821,13 +2823,12 @@
             if (oculto) {
                 document.getElementById('painelAtalhosLatexNotas').classList.add('hidden');
                 document.getElementById('iconeSetaLatexNotas').classList.remove('rotate-180');
+                document.getElementById('btnToggleAtalhosLatexNotas').setAttribute('aria-expanded', 'false');
                 painel.classList.remove('hidden');
-                painel.classList.add('grid');
                 seta.classList.add('rotate-180');
                 btn.setAttribute('aria-expanded', 'true');
             } else {
                 painel.classList.add('hidden');
-                painel.classList.remove('grid');
                 seta.classList.remove('rotate-180');
                 btn.setAttribute('aria-expanded', 'false');
             }
@@ -2842,8 +2843,8 @@
             if (oculto) {
                 const pSimb = document.getElementById('painelSimbolosNotas');
                 pSimb.classList.add('hidden');
-                pSimb.classList.remove('grid');
                 document.getElementById('iconeSetaSimbolosNotas').classList.remove('rotate-180');
+                document.getElementById('btnToggleSimbolosNotas').setAttribute('aria-expanded', 'false');
                 renderizarGridAtalhosLatexNotas();
                 painel.classList.remove('hidden');
                 seta.classList.add('rotate-180');
@@ -2864,7 +2865,7 @@
                     type="button" 
                     onclick="inserirAtalhoLatexNotas(${idx})" 
                     title="${escaparHTML(item.titulo)} — Insere: ${escaparHTML(item.snippet)}"
-                    class="h-10 px-1 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark border border-sky-200/80 hover:border-uni-vibrant transition-all overflow-hidden"
+                    class="h-10 px-1 flex items-center justify-center rounded-lg bg-white hover:bg-sky-100/80 text-uni-dark border border-sky-200/80 hover:border-uni-vibrant shadow-2xs transition-all overflow-hidden cursor-pointer"
                 >
                     <span class="latex-btn-preview-notas text-[11px] pointer-events-none" data-latex="${escaparHTML(item.preview)}">${escaparHTML(item.preview)}</span>
                 </button>
