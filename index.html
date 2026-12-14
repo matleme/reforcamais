@@ -949,7 +949,7 @@
             <div class="flex items-center gap-2">
                 <span class="font-display font-bold text-uni-dark text-sm">REFORÇA+</span>
                 <span>•</span>
-                <span>Projeto Interno de Apoio Acadêmico — UniCesumar</span>
+                <span> UniCesumar</span>
             </div>
             <div class="flex items-center gap-3">
                 <button 
@@ -1393,12 +1393,12 @@
 
             <form onsubmit="validarLoginEquipe(event)" class="p-5 space-y-4">
                 <p class="text-xs text-slate-500 leading-relaxed">
-                    Insira sua senha institucional para publicar respostas no chat com o selo oficial de <strong>Professor(a)</strong> ou <strong>Coordenação</strong>.
+                    Insira sua credencial institucional de <strong>Professor(a)</strong> ou <strong>Coordenação</strong>.
                 </p>
 
                 <div class="space-y-1.5">
                     <label for="inputSenhaEquipe" class="block text-xs font-bold text-uni-dark">
-                        Senha Institucional da Equipe
+                        Credencial Institucional da Equipe
                     </label>
                     <input 
                         type="password" 
@@ -1442,7 +1442,7 @@
 
             <form onsubmit="validarLoginAdmin(event)" class="p-5 space-y-4">
                 <p class="text-xs text-slate-500 leading-relaxed">
-                    Área exclusiva para mediadores e coordenação do projeto <strong>Reforça+</strong>. Insira a senha administrativa para visualizar os relatórios e configurar a planilha.
+                    Área exclusiva da coordenação do projeto <strong>Reforça+</strong>.
                 </p>
 
                 <div class="space-y-1.5">
@@ -3365,7 +3365,7 @@
                 atualizarInterfaceEquipeChat();
                 atualizarBadgeAlunoHeader();
                 renderizarChatComunidade();
-                mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})! Acesso total liberado.`);
+                mostrarToast(`Identificado(a) como ${conta.nome} (${conta.cargo})!`);
             } catch (e) {
                 erroEl.textContent = 'Erro de conexão com o servidor. Tente novamente.';
                 erroEl.classList.remove('hidden');
