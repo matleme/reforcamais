@@ -610,7 +610,7 @@
                     <div>
                         <div class="flex items-center gap-2.5">
                             <h2 id="chatTituloPrincipal" class="font-display font-bold text-lg sm:text-xl text-white">
-                                Chat
+                                Chat do REFORÇA<span class="text-sky-300">+</span> 
                             </h2>
                             <span id="chatContadorMensagens" class="px-2.5 py-0.5 rounded-full bg-white/15 text-sky-100 text-xs font-semibold">
                                 0 mensagens
@@ -669,7 +669,7 @@
                     <form onsubmit="enviarMensagemChat(event)" class="space-y-4">
                         <div class="flex items-center gap-2 text-uni-dark">
                             <i class="ph-bold ph-pencil-simple-line text-lg text-uni-vibrant"></i>
-                            <h3 class="font-display font-bold text-sm sm:text-base">Participar da Discussão</h3>
+                            <h3 class="font-display font-bold text-sm sm:text-base">Participe da Discussão</h3>
                         </div>
 
                         <!-- Banner de Equipe Autenticada -->
@@ -689,13 +689,13 @@
                         <!-- Nome do Participante -->
                         <div id="containerInputNomeChat" class="space-y-1">
                             <label for="chatInputNome" class="block text-xs font-semibold text-slate-600">
-                                Seu Nome / Curso
+                                Seu Nome
                             </label>
                             <input 
                                 type="text" 
                                 id="chatInputNome" 
                                 required
-                                placeholder="Ex: Ana Clara (Lic. em Química)"
+                                placeholder="Ex: Ana Clara"
                                 class="w-full text-xs sm:text-sm bg-uni-bg border border-uni-border focus:border-uni-vibrant focus:bg-white rounded-xl px-3.5 py-2.5 outline-none transition-all"
                             >
                         </div>
@@ -703,7 +703,7 @@
                         <!-- Seleção da Disciplina -->
                         <div id="chatContainerSelectDisciplina" class="space-y-1">
                             <label for="chatSelectDisciplina" class="block text-xs font-semibold text-slate-600">
-                                Área da Dúvida
+                                Seu curso
                             </label>
                             <select 
                                 id="chatSelectDisciplina"
@@ -719,7 +719,7 @@
                         <div class="space-y-2">
                             <div class="flex items-center justify-between">
                                 <label for="chatTextoMensagem" class="block text-xs font-semibold text-slate-600">
-                                    Mensagem ou Dúvida
+                                    Mensagem
                                 </label>
                                 <span class="inline-flex items-center gap-1 text-[10px] text-slate-500" title="Use cifrões para fórmulas, ex: $\frac{1}{2}$">
                                     <i class="ph-fill ph-check-circle text-emerald-500 text-xs"></i>
