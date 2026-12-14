@@ -408,18 +408,33 @@
 
                         </div>
 
-                        <!-- Botão de Avaliação centralizado abaixo da logo -->
-                        <button 
-                            type="button"
-                            onclick="abrirModalFeedback()"
-                            class="group px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/25 hover:border-sky-300/60 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
-                        >
-                            <span class="w-6 h-6 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <i class="ph-fill ph-chat-teardrop-text text-sm"></i>
-                            </span>
-                            <span>Avaliar o Reforça+</span>
-                            <i class="ph-bold ph-caret-right text-xs text-sky-300 group-hover:translate-x-0.5 transition-transform"></i>
-                        </button>
+                        <!-- Linha de Botões abaixo da logo: Avaliação + Grupos de WhatsApp -->
+                        <div class="flex items-center justify-center gap-2">
+                            <!-- Botão de Avaliação -->
+                            <button 
+                                type="button"
+                                onclick="abrirModalFeedback()"
+                                class="group px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/25 hover:border-sky-300/60 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2.5 shadow-sm transition-all cursor-pointer"
+                            >
+                                <span class="w-6 h-6 rounded-lg bg-sky-400/20 text-sky-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i class="ph-fill ph-chat-teardrop-text text-sm"></i>
+                                </span>
+                                <span>Avaliar o Reforça+</span>
+                                <i class="ph-bold ph-caret-right text-xs text-sky-300 group-hover:translate-x-0.5 transition-transform"></i>
+                            </button>
+
+                            <!-- Botão Grupos de WhatsApp (Controlado pela chave Liga/Desliga na Coordenação) -->
+                            <button 
+                                type="button"
+                                id="btnAbrirModalWhatsapp"
+                                onclick="abrirModalWhatsapp()"
+                                title="Grupos de WhatsApp dos Cursos"
+                                aria-label="Grupos de WhatsApp dos Cursos"
+                                class="group w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 active:scale-[0.98] backdrop-blur-md border border-white/25 hover:border-sky-300/60 text-sky-300 hover:text-sky-200 inline-flex items-center justify-center shadow-sm transition-all cursor-pointer shrink-0"
+                            >
+                                <i class="ph-fill ph-whatsapp-logo text-xl group-hover:scale-110 transition-transform"></i>
+                            </button>
+                        </div>
                     </div>
 
                 </div>
@@ -1516,6 +1531,27 @@
                         </button>
                     </div>
                 </div>
+
+                <!-- CONTROLE DA CHAVE DOS GRUPOS DE WHATSAPP NO BANNER -->
+                <div class="p-4 rounded-xl bg-uni-bg border border-uni-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2 text-uni-dark font-display font-bold text-sm">
+                            <i class="ph-fill ph-whatsapp-logo text-uni-vibrant text-lg"></i>
+                            <span>Botão dos Grupos de WhatsApp no Banner</span>
+                        </div>
+                        <p class="text-xs text-slate-500">
+                            Liga ou desliga a exibição do botão de acesso aos grupos de WhatsApp dos 3 cursos na tela inicial.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-uni-border shrink-0">
+                        <button type="button" id="btnChaveWhatsappLigado" onclick="alterarChaveWhatsappBanner(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-all">
+                            <i class="ph-bold ph-toggle-right mr-1"></i> Ligado
+                        </button>
+                        <button type="button" id="btnChaveWhatsappDesligado" onclick="alterarChaveWhatsappBanner(false)" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all">
+                            <i class="ph-bold ph-toggle-left mr-1"></i> Desligado
+                        </button>
+                    </div>
+                </div>
                 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                     <div class="bg-uni-bg p-4 rounded-xl border border-uni-border">
@@ -1771,6 +1807,125 @@
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 7: GRUPOS DE WHATSAPP DOS CURSOS
+    ====================================================================== -->
+    <div id="modalWhatsapp" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out] my-auto">
+            <!-- Cabeçalho -->
+            <div class="bg-gradient-to-r from-uni-dark to-uni-medium text-white px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center border border-white/20">
+                        <i class="ph-fill ph-whatsapp-logo text-xl text-sky-300"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base sm:text-lg leading-tight">
+                            Grupos de WhatsApp
+                        </h3>
+                        <p class="text-xs text-sky-200 mt-0.5">
+                            Selecione o seu curso para entrar no grupo oficial
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="fecharModalWhatsapp()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors">
+                    <i class="ph-bold ph-x text-base"></i>
+                </button>
+            </div>
+
+            <!-- Corpo com os 3 botões clicáveis -->
+            <div class="p-6 space-y-3">
+                <p class="text-xs text-slate-500 leading-relaxed pb-1">
+                    Escolha abaixo o grupo correspondente à sua licenciatura para receber avisos, links das aulas e interagir com os colegas:
+                </p>
+
+                <!-- Botão 1: Matemática -->
+                <a 
+                    href="https://chat.whatsapp.com/EM9Tb6uNmgY9PqPAIZ7Xjz" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-uni-bg hover:bg-uni-light/70 border border-uni-border hover:border-uni-vibrant transition-all"
+                >
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-uni-medium group-hover:bg-uni-vibrant group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="ph-bold ph-function text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-uni-dark group-hover:text-uni-vibrant transition-colors">
+                                Matemática
+                            </div>
+                            <div class="text-[11px] text-slate-500">
+                                Grupo de Licenciatura em Matemática
+                            </div>
+                        </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg bg-white border border-uni-border group-hover:border-uni-vibrant text-uni-medium flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </span>
+                </a>
+
+                <!-- Botão 2: Física -->
+                <a 
+                    href="https://chat.whatsapp.com/FLoMZwm69Nh8pG5eSPe3r9" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-uni-bg hover:bg-indigo-50/70 border border-uni-border hover:border-indigo-400 transition-all"
+                >
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="ph-bold ph-atom text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-uni-dark group-hover:text-indigo-700 transition-colors">
+                                Física
+                            </div>
+                            <div class="text-[11px] text-slate-500">
+                                Grupo de Licenciatura em Física
+                            </div>
+                        </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg bg-white border border-uni-border group-hover:border-indigo-400 text-indigo-700 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </span>
+                </a>
+
+                <!-- Botão 3: Química -->
+                <a 
+                    href="https://chat.whatsapp.com/Gr559vXTserKMiv9tJH6ch" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-uni-bg hover:bg-teal-50/70 border border-uni-border hover:border-teal-400 transition-all"
+                >
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                            <i class="ph-bold ph-flask text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-uni-dark group-hover:text-teal-700 transition-colors">
+                                Química
+                            </div>
+                            <div class="text-[11px] text-slate-500">
+                                Grupo de Licenciatura em Química
+                            </div>
+                        </div>
+                    </div>
+                    <span class="w-8 h-8 rounded-lg bg-white border border-uni-border group-hover:border-teal-400 text-teal-700 flex items-center justify-center shrink-0">
+                        <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                    </span>
+                </a>
+
+                <div class="pt-3 flex items-center justify-end border-t border-uni-border">
+                    <button 
+                        type="button" 
+                        onclick="fecharModalWhatsapp()" 
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors"
+                    >
+                        Fechar
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2156,6 +2311,14 @@
             alunoAtual: null,
             equipeAtual: null,
             permissaoMidia: 'equipe',
+            whatsappAtivo: (() => {
+                try {
+                    const salvo = localStorage.getItem('reforcamais_whatsapp_ativo');
+                    return salvo === null ? true : salvo === 'true';
+                } catch (e) {
+                    return true;
+                }
+            })(),
             senhaAdminSessao: ''
         };
 
@@ -3517,9 +3680,18 @@
                 if (Array.isArray(dados)) {
                     mensagensNuvemCache = mesclarMensagensNuvem(dados);
                 } else if (dados && typeof dados === 'object') {
-                    if (dados.config && dados.config.permissaoMidia) {
-                        estado.permissaoMidia = dados.config.permissaoMidia;
-                        atualizarVisibilidadeControlesMidia();
+                    if (dados.config) {
+                        if (dados.config.permissaoMidia) {
+                            estado.permissaoMidia = dados.config.permissaoMidia;
+                            atualizarVisibilidadeControlesMidia();
+                        }
+                        if (typeof dados.config.whatsappAtivo !== 'undefined') {
+                            estado.whatsappAtivo = (dados.config.whatsappAtivo === true || String(dados.config.whatsappAtivo).toLowerCase() === 'true' || dados.config.whatsappAtivo === 'ligado');
+                            try {
+                                localStorage.setItem('reforcamais_whatsapp_ativo', String(estado.whatsappAtivo));
+                            } catch (e) {}
+                            atualizarVisibilidadeBotaoWhatsapp();
+                        }
                     }
                     if (Array.isArray(dados.chat)) {
                         mensagensNuvemCache = mesclarMensagensNuvem(dados.chat);
@@ -4531,6 +4703,7 @@
                 { id: 'modalIdentificacao', fechar: () => fecharModalIdentificacao() },
                 { id: 'modalVideo', fechar: () => fecharModalVideo(false) },
                 { id: 'modalFeedback', fechar: () => fecharModalFeedback() },
+                { id: 'modalWhatsapp', fechar: () => fecharModalWhatsapp() },
                 { id: 'modalLoginEquipe', fechar: () => fecharModalLoginEquipe() },
                 { id: 'modalLoginAdmin', fechar: () => fecharModalLoginAdmin() },
                 { id: 'modalAnalytics', fechar: () => fecharModalAnalytics() }
@@ -4688,6 +4861,7 @@
                     'modalIdentificacao',
                     'modalVideo',
                     'modalFeedback',
+                    'modalWhatsapp',
                     'modalLoginEquipe',
                     'modalLoginAdmin',
                     'modalAnalytics'
@@ -5159,11 +5333,96 @@
             }
         });
 
+        /**
+         * =====================================================================
+         * 14. POP-UP DOS GRUPOS DE WHATSAPP & CHAVE LIGA/DESLIGA (COORDENAÇÃO)
+         * =====================================================================
+         */
+        function abrirModalWhatsapp() {
+            const modal = document.getElementById('modalWhatsapp');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModalWhatsapp() {
+            const modal = document.getElementById('modalWhatsapp');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('modalWhatsapp').addEventListener('click', function(e) {
+            if (e.target === this) fecharModalWhatsapp();
+        });
+
+        function atualizarVisibilidadeBotaoWhatsapp() {
+            const btnBanner = document.getElementById('btnAbrirModalWhatsapp');
+            const btnLigado = document.getElementById('btnChaveWhatsappLigado');
+            const btnDesligado = document.getElementById('btnChaveWhatsappDesligado');
+
+            if (btnBanner) {
+                if (estado.whatsappAtivo) {
+                    btnBanner.classList.remove('hidden');
+                    btnBanner.classList.add('inline-flex');
+                } else {
+                    btnBanner.classList.add('hidden');
+                    btnBanner.classList.remove('inline-flex');
+                    fecharModalWhatsapp();
+                }
+            }
+
+            if (btnLigado && btnDesligado) {
+                if (estado.whatsappAtivo) {
+                    btnLigado.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition-all';
+                    btnDesligado.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+                } else {
+                    btnDesligado.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-uni-dark text-white transition-all';
+                    btnLigado.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+                }
+            }
+        }
+
+        async function alterarChaveWhatsappBanner(ativar) {
+            const senhaAutorizada = (estado.equipeAtual && estado.equipeAtual.senhaModeracao) || estado.senhaAdminSessao;
+            if (!senhaAutorizada) {
+                mostrarToast('Autentique-se novamente para alterar esta chave.');
+                return;
+            }
+
+            estado.whatsappAtivo = Boolean(ativar);
+            try {
+                localStorage.setItem('reforcamais_whatsapp_ativo', String(estado.whatsappAtivo));
+            } catch (e) {}
+            atualizarVisibilidadeBotaoWhatsapp();
+
+            try {
+                const resposta = await fetch(GOOGLE_SHEETS_WEBHOOK_URL.trim(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        tipo: 'config_whatsapp',
+                        ativo: estado.whatsappAtivo,
+                        senha: senhaAutorizada
+                    })
+                });
+                const res = await resposta.json();
+                if (res && res.status === 'config_atualizada') {
+                    mostrarToast(estado.whatsappAtivo
+                        ? 'Chave alterada: Botão dos grupos de WhatsApp LIGADO no banner.'
+                        : 'Chave alterada: Botão dos grupos de WhatsApp DESLIGADO no banner.');
+                }
+            } catch (e) {
+                mostrarToast('Alterado localmente. Verifique a ação "config_whatsapp" no Apps Script para sincronizar na nuvem.');
+            }
+        }
+
         // Inicialização
         window.addEventListener('DOMContentLoaded', async () => {
             obterClientId();
             atualizarBadgeAlunoHeader();
             atualizarInterfaceEquipeChat();
+            atualizarVisibilidadeBotaoWhatsapp();
             preencherAutorChatSeIdentificado();
             renderizarGridAtalhosLatex();
             await carregarDadosDaPlanilha();
