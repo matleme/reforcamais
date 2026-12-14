@@ -88,13 +88,23 @@
         .animate-star-pop {
             animation: starPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
-        /* Evita o zoom automático no celular ao tocar no buscador ou no chat */
+        /* Evita o zoom automático no iOS Safari ao tocar em campos de texto */
         @media screen and (max-width: 768px) {
             input,
             textarea,
             select {
                 font-size: 16px !important;
             }
+            /* Evita que fórmulas KaTeX longas quebrem a largura da tela no celular */
+            .katex-display {
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding-bottom: 4px;
+            }
+        }
+        /* Respeita a área segura (notch e barra inferior) no iPhone */
+        body {
+            padding-bottom: env(safe-area-inset-bottom);
         }
         /* Animação do Símbolo REFORÇA+ ao passar o mouse */
         .reforca-logo-card .onda-interna,
@@ -332,12 +342,12 @@
                         </p>
                     </div>
 
-                    <!-- Coluna Direita: Identidade Visual REFORÇA+ e Botão de Avaliação abaixo -->
+                   <!-- Coluna Direita: Identidade Visual REFORÇA+ e Botão de Avaliação abaixo -->
                     <div class="shrink-0 w-full md:w-auto flex flex-col items-center gap-3">
-                        <div class="reforca-logo-card relative group flex items-center gap-4 px-6 py-5 rounded-2xl bg-white/[0.07] hover:bg-white/[0.11] transition-colors duration-300 backdrop-blur-md border border-white/15 hover:border-sky-300/35 shadow-lg cursor-pointer">
+                        <div class="reforca-logo-card relative group w-full sm:w-auto justify-center flex items-center gap-3 sm:gap-4 px-4 py-4 sm:px-6 sm:py-5 rounded-2xl bg-white/[0.07] hover:bg-white/[0.11] transition-colors duration-300 backdrop-blur-md border border-white/15 hover:border-sky-300/35 shadow-lg cursor-pointer">
                             
                             <!-- Símbolo Vetorial Interativo -->
-                            <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 drop-shadow-[0_6px_16px_rgba(56,189,248,0.35)] overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <svg class="w-14 h-14 sm:w-20 sm:h-20 shrink-0 drop-shadow-[0_6px_16px_rgba(56,189,248,0.35)] overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <defs>
                                     <linearGradient id="cruzGradiente" x1="20" y1="15" x2="80" y2="85" gradientUnits="userSpaceOnUse">
                                         <stop offset="0%" stop-color="#7DD3FC"/>
@@ -693,7 +703,7 @@
                         <!-- Preenchido via JS quando houver mensagens fixadas -->
                     </div>
 
-                    <div id="listaMensagensChat" onscroll="verificarScrollChat()" class="p-5 sm:p-6 space-y-4 max-h-[480px] overflow-y-auto scrollbar-azul flex-1">
+                    <div id="listaMensagensChat" onscroll="verificarScrollChat()" class="p-4 sm:p-6 space-y-4 max-h-[60vh] sm:max-h-[480px] overflow-y-auto scrollbar-azul flex-1">
                         <!-- Mensagens renderizadas via JavaScript -->
                     </div>
                     <button 
@@ -819,13 +829,13 @@
                             </div>
 
                             <!-- Barra de Ferramentas Matemáticas: Símbolos Diretos + Atalhos LaTeX Visuais -->
-                            <div class="flex flex-wrap items-center gap-1.5">
+                            <div class="grid grid-cols-2 gap-1.5">
                                 <button 
                                     type="button" 
                                     id="btnToggleSimbolos"
                                     onclick="alternarPainelSimbolos()" 
                                     aria-expanded="false"
-                                    class="flex-1 min-w-[140px] inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-bg hover:bg-uni-light/70 border border-uni-border px-2.5 py-1.5 rounded-lg transition-colors"
+                                    class="min-w-0 inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-uni-medium hover:text-uni-dark bg-uni-bg hover:bg-uni-light/70 border border-uni-border px-2.5 py-2 rounded-lg transition-colors"
                                 >
                                     <span class="flex items-center gap-1 truncate">
                                         <i class="ph-bold ph-math-operations text-sm shrink-0"></i>
@@ -839,7 +849,7 @@
                                     id="btnToggleAtalhosLatex"
                                     onclick="alternarPainelAtalhosLatex()" 
                                     aria-expanded="false"
-                                    class="flex-1 min-w-[140px] inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-uni-dark hover:text-uni-medium bg-uni-light/60 hover:bg-uni-light border border-sky-200 px-2.5 py-1.5 rounded-lg transition-colors"
+                                    class="min-w-0 inline-flex items-center justify-between gap-1 text-[11px] font-semibold text-uni-dark hover:text-uni-medium bg-uni-light/60 hover:bg-uni-light border border-sky-200 px-2.5 py-2 rounded-lg transition-colors"
                                 >
                                     <span class="flex items-center gap-1 truncate">
                                         <i class="ph-bold ph-function text-sm text-uni-vibrant shrink-0"></i>
@@ -891,7 +901,7 @@
 
                         <div class="pt-1 relative">
                             <!-- Painel Popup de Emojis estilo WhatsApp -->
-                            <div id="painelEmojisChat" class="hidden absolute bottom-14 left-0 z-30 w-72 sm:w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-[fadeIn_0.15s_ease-out]">
+                            <div id="painelEmojisChat" class="hidden absolute bottom-14 left-0 z-30 w-[calc(100vw-3rem)] max-w-[320px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-[fadeIn_0.15s_ease-out]">
                                 <!-- Abas de Categorias estilo WhatsApp -->
                                 <div id="abasCategoriasEmoji" class="flex items-center justify-between bg-slate-100/90 px-2 py-1.5 border-b border-slate-200 text-base">
                                     <!-- Renderizado via JS -->
@@ -1085,22 +1095,27 @@
     <!-- =====================================================================
          MODAL 2: PLAYER DE VIDEOAULA + BLOCO DE ANOTAÇÕES RÁPIDAS (SPLIT VIEW)
     ====================================================================== -->
-    <div id="modalVideo" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
-        <div id="modalVideoContainer" class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out] transition-all duration-300 my-auto">
-            <div class="bg-uni-dark text-white px-5 py-3.5 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span id="modalBadgeDisciplina" class="px-2.5 py-0.5 rounded-md bg-uni-vibrant text-[11px] font-bold uppercase tracking-wider shrink-0">
-                        Matemática
-                    </span>
-                    <h3 id="modalTituloVideo" class="font-display font-bold text-sm sm:text-base truncate">
-                        Título da Videoaula
-                    </h3>
+    <div id="modalVideo" class="fixed inset-0 z-50 hidden items-center justify-center p-2.5 sm:p-4 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
+        <div id="modalVideoContainer" class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-white/20 animate-[fadeIn_0.2s_ease-out] transition-all duration-300 my-auto max-h-[92dvh] overflow-y-auto">
+            <div class="bg-uni-dark text-white px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                <div class="flex items-center justify-between sm:justify-start gap-2.5 min-w-0 flex-1">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span id="modalBadgeDisciplina" class="px-2.5 py-0.5 rounded-md bg-uni-vibrant text-[10px] sm:text-[11px] font-bold uppercase tracking-wider shrink-0">
+                            Matemática
+                        </span>
+                        <h3 id="modalTituloVideo" class="font-display font-bold text-sm sm:text-base line-clamp-1 sm:truncate">
+                            Título da Videoaula
+                        </h3>
+                    </div>
+                    <button type="button" onclick="fecharModalVideo()" aria-label="Fechar aula" class="sm:hidden w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors shrink-0">
+                        <i class="ph-bold ph-x text-base"></i>
+                    </button>
                 </div>
 
-                <div class="flex items-center gap-2.5 shrink-0">
+                <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
                     <!-- Bloco de Avaliação por Estrelas (visível apenas para alunos identificados) -->
-                    <div id="containerAvaliacaoAula" class="hidden items-center gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-xl">
-                        <span id="labelAvaliacaoAula" class="hidden md:inline text-[11px] font-semibold text-sky-200 select-none">
+                    <div id="containerAvaliacaoAula" class="hidden items-center justify-between sm:justify-start w-full sm:w-auto gap-2 bg-white/10 border border-white/15 px-3 py-1 rounded-xl">
+                        <span id="labelAvaliacaoAula" class="text-[11px] font-semibold text-sky-200 select-none">
                             Avaliar aula:
                         </span>
                         <div id="estrelasAvaliacaoAula" class="flex items-center gap-0.5" onmouseleave="restaurarHoverEstrelasAula()">
@@ -1122,7 +1137,7 @@
                         </div>
                     </div>
 
-                    <button type="button" onclick="fecharModalVideo()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors shrink-0">
+                    <button type="button" onclick="fecharModalVideo()" aria-label="Fechar aula" class="hidden sm:flex w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 items-center justify-center text-white transition-colors shrink-0">
                         <i class="ph-bold ph-x text-lg"></i>
                     </button>
                 </div>
@@ -1156,23 +1171,23 @@
                                 Descrição detalhada do conteúdo abordado nesta aula de reforço.
                             </p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto shrink-0">
                             <button 
                                 type="button"
                                 id="btnToggleAnotacoesAula" 
                                 onclick="alternarPainelAnotacoesAula()" 
-                                class="px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold flex items-center gap-2 transition-colors"
+                                class="px-3 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                                 title="Abrir caderno de anotações com suporte a símbolos e LaTeX ao lado do vídeo"
                             >
-                                <i class="ph-bold ph-notebook text-base text-amber-600"></i>
-                                <span id="textoBtnToggleAnotacoes">Fazer Anotações</span>
+                                <i class="ph-bold ph-notebook text-base text-amber-600 shrink-0"></i>
+                                <span id="textoBtnToggleAnotacoes" class="truncate">Fazer Anotações</span>
                             </button>
-                            <button id="btnCopiarLinkAula" onclick="copiarLinkAulaAtual()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold flex items-center gap-2 transition-colors" title="Copiar link direto para compartilhar esta aula">
-                                <i class="ph-bold ph-link text-base text-uni-medium"></i>
-                                <span>Copiar Link</span>
+                            <button id="btnCopiarLinkAula" onclick="copiarLinkAulaAtual()" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors" title="Copiar link direto para compartilhar esta aula">
+                                <i class="ph-bold ph-link text-base text-uni-medium shrink-0"></i>
+                                <span class="truncate">Copiar Link</span>
                             </button>
-                            <button id="btnBaixarPdfModal" onclick="baixarMaterialSimulado()" class="px-4 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center gap-2 transition-colors">
-                                <i class="ph-bold ph-file-pdf text-base text-uni-medium"></i>
+                            <button id="btnBaixarPdfModal" onclick="baixarMaterialSimulado()" class="col-span-2 sm:col-span-1 px-4 py-2.5 rounded-xl bg-uni-light hover:bg-sky-200/70 text-uni-dark text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                                <i class="ph-bold ph-file-pdf text-base text-uni-medium shrink-0"></i>
                                 <span>Material de Apoio (PDF)</span>
                             </button>
                         </div>
@@ -1934,7 +1949,7 @@
     <!-- =====================================================================
          TOAST DE NOTIFICAÇÃO
     ====================================================================== -->
-    <div id="toastNotificacao" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-uni-dark text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-xs sm:text-sm border border-white/10">
+    <div id="toastNotificacao" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-md z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-uni-dark text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-xs sm:text-sm border border-white/10">
         <i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>
         <span id="toastTexto">Ação concluída com sucesso!</span>
     </div>
